@@ -511,6 +511,8 @@ def reset_wt(ctx):
     for root in ctx.wt_roots:  # both worktrees: the book repo and the hrlwm repo
         git(['checkout', '-q', '--', '.'], root)
         git(['clean', '-fdq'], root)
+    if getattr(ctx, 'local_requires', None):
+        wld.use_local_requires(*ctx.local_requires)
 
 
 # ---------------------------------------------------------------- tổng hợp
@@ -793,6 +795,7 @@ def main():
                 shutil.copytree(sl, os.path.join(dst, '.lake'), symlinks=True)
         wld.use_local_requires(w_world, wt_h)
         ctx = Ctx(wld.Layout(w_world, w_book, wt_h), tmp)
+        ctx.local_requires = (w_world, wt_h)  # re-applied after each reset, which restores the tracked lakefile
         ctx.wt_roots = [wt_b, wt_h]
 
         rc, o = sh(['lake', 'build'], cwd=ctx.lean, timeout=1800)

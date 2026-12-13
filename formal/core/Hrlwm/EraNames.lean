@@ -5,7 +5,7 @@ import Hrlwm.Rules
 Can chi ↔ năm: `canChi` (`CoBan`). Chiều ngược: `namCanChi`.
 
 Niên hiệu: mỗi niên hiệu có năm đầu `bat` (năm dương), số năm `soNam` và chữ Hán `cum` mà nguồn
-dùng để ghi năm đầu, cùng tệp nguồn `tep` (dưới `nghien-cuu/nguon/`). `kiemtra` đọc tệp và kiểm
+dùng để ghi năm đầu, cùng tệp nguồn `tep` (dưới `packs/dai-viet-1516-1631/sources/`). `kiemtra` đọc tệp và kiểm
 rằng `cum` nằm dưới đúng đầu mục có năm `bat` (`kiemCumTrongNguon`).
 
 Mọi năm `bat` đã kiểm theo corpus (toàn thư, cương mục, bản kỷ tục biên). Ngoại lệ:

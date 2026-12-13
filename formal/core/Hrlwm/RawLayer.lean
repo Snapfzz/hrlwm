@@ -1,11 +1,11 @@
 import Hrlwm.Sha1
 import Std.Data.HashMap
 /-!
-# Tầng thô: `nghien-cuu/ban-ghi/ban-ghi.tsv`
+# Tầng thô: `packs/dai-viet-1516-1631/records/records.tsv`
 
 Đọc bản ghi tầng thô lúc chạy (không `include_str`, file ~15 MB), kiểm cấu trúc và năm,
-rồi kiểm từng bản ghi khớp dòng gốc trong `nghien-cuu/nguon/` bằng SHA-1 (`Hrlwm.Sha1`).
-Mô tả cột và quy tắc sinh: `nghien-cuu/ban-ghi/README.md`, `tools/cat-ban-ghi.py`.
+rồi kiểm từng bản ghi khớp dòng gốc trong `packs/dai-viet-1516-1631/sources/` bằng SHA-1 (`Hrlwm.Sha1`).
+Mô tả cột và quy tắc sinh: `packs/dai-viet-1516-1631/records/README.md`, `tools/historical/build-records.py`.
 
 ## Quy tắc đếm sổ cái tầng thô (`soTang`)
 
@@ -17,7 +17,7 @@ Mô tả cột và quy tắc sinh: `nghien-cuu/ban-ghi/README.md`, `tools/cat-ba
 5. `dinhViet` đếm trong tập đã khử trùng của mỗi tầng: `dinhViet > 0` là dính Đại Việt (2 mạnh, 1 yếu).
    Các cột `nam_nguon` và `loai` chỉ là nhãn; không có bản ghi nào bị loại vì chúng. Số chính là sổ
    cái `soTang` (mọi bản ghi đã khử trùng). `soTangLoc` là góc nhìn phụ, in bên cạnh, không thay số chính.
-6. Các tầng không cộng vào nhau và không cộng vào `tongThamSo` (tầng tinh). Ghi chú về Minh sử bảng cũ xem `Tram/SoCai.lean`.
+6. Các tầng không cộng vào nhau và không cộng vào `tongThamSo` (tầng tinh). Ghi chú về Minh sử bảng cũ nằm ở repo sách.
 -/
 namespace Hrlwm.TangTho
 

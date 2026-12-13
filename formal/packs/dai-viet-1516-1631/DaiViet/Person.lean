@@ -22,7 +22,7 @@ inductive Person where
   | tranIchTac | baY | leTac
   | trinhKiem | ngocBao | trinhCoi | trinhTung | trungHauHau | macKinhDien
   | leAnhTong | macMauHop | phanNgan | daoDuyTu | tongDucVi
-  -- vòng 9: người từ lời chép (nghien-cuu/loi-chep/de-xuat-v9.tsv); chưa có trong NhanVat
+  -- vòng 9: người từ lời chép (packs/dai-viet-1516-1631/chronicles/proposal-v9.tsv); chưa có trong NhanVat
   | leTrangTong | leDuyTan | vuTrinh
   -- vòng 10: Lê Thế Tông (Duy Đàm 維潭), tách khỏi Lê Duy Tân (維新, Lê Kính Tông) theo TT17 dòng 11, 677
   | leTheTong

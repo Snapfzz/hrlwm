@@ -4,7 +4,7 @@ import Hrlwm.RawLayer
 # Tầng lời chép (Claim)
 
 Ba tầng, xem `Hrlwm.TangTho` (thô), `DaiViet.Evidence` (sử và mốc cũ), và
-`nghien-cuu/phuong-phap/world-model-va-sang-tao.md`:
+tài liệu phương pháp của sách (repo sách):
 
 * tầng thô: bản ghi có sha1 trong `packs/dai-viet-1516-1631/records/records.tsv`;
 * tầng lời chép (file này): `LoiChep`, một câu của một nguồn, trỏ về một bản ghi thô;
@@ -20,7 +20,7 @@ Quy tắc dị bản: mốc xác lập có dị bản phải chỉ đích danh m
 Kiểm lúc chạy (`luatLoiChepTho`, cần tầng thô đã đọc và kiểm sha1): bản ghi có thật,
 nguồn khớp, trích có trong văn bản bản ghi (so chữ Hán, bỏ dấu câu và khoảng trắng),
 năm khớp. Bản ghi kiểu `nienHieu` hoặc `chuaRo` không tin được năm (năm lan theo niên hiệu,
-xem `nghien-cuu/ban-ghi/README.md`): lời chép phải khai `namSua` kèm chữ đối chiếu có trong văn.
+xem `packs/dai-viet-1516-1631/records/README.md`): lời chép phải khai `namSua` kèm chữ đối chiếu có trong văn.
 
 Phe `nguyen` là triều Nguyên (Mông Cổ), không phải họ Nguyễn. Phe Nguyễn trong `DaiViet.Evidence`
 là `Phe.nguyen`.
@@ -47,7 +47,7 @@ inductive DanhGia where
   | biKy
   deriving Repr, DecidableEq
 
-/-- Hành động quân sự (đánh, chỉ huy), gom theo `nghien-cuu/loi-chep/README.md`. -/
+/-- Hành động quân sự (đánh, chỉ huy), gom theo `packs/dai-viet-1516-1631/chronicles/README.md`. -/
 inductive DanhCach where
   | xuatQuan | thamChien | chiHuy | danhDep | tienDanh | tanCong | xamLan | tienQuan | giaoQuyen
   deriving Repr, DecidableEq
@@ -675,7 +675,7 @@ def khoangNhieuNam (ls : List LoiChep) : Nat := (ls.filter fun l => l.namTu < l.
 
 /-! ## Vòng 9: đối chiếu mệnh đề với trích, dị bản bắt buộc, neo dữ liệu (EVAL-08 việc 2, 3) -/
 
-/-- Tên Hán của từng người, để đối chiếu mệnh đề với trích. Nguồn: `nghien-cuu/ten-nguoi/ten-nguoi.tsv`
+/-- Tên Hán của từng người, để đối chiếu mệnh đề với trích. Nguồn: `packs/dai-viet-1516-1631/names/names.tsv`
 (loại tên gọi, húy, tước, miếu hiệu, thụy hiệu; không gồm tên Việt hiện đại và "đồng danh").
 Rỗng nghĩa là chưa có tên Hán trong bảng: luật báo, không đoán. -/
 def tenHan : Person → List String

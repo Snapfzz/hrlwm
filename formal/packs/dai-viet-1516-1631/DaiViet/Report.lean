@@ -179,7 +179,7 @@ def inSoCaiTho (kq : KetQuaTho) : IO Unit := do
     IO.println s!"  tầng thô {t.tang.tenTang}: {t.banGhi} bản ghi đã khử trùng sha1 ({t.trungSha1} trùng bỏ), {t.thamSo} tham số, {t.coNam} có năm{dv}"
   let loc := soTangLoc .khuVuc kq.daKiem
   IO.println s!"  khu vực đã lọc (góc nhìn phụ, số chính là dòng trên): {loc.banGhi} bản ghi loai=noi_dung, {loc.thamSo} tham số (+2 chỉ khi nam_nguon=tu_co: {loc.coNamTuCo}), dính Đại Việt mạnh {loc.dinhVietManh}, yếu {loc.dinhVietYeu}"
-  IO.println "  tham số = 3 mỗi bản ghi + 2 nếu có năm; xem Tram/TangTho.lean"
+  IO.println "  tham số = 3 mỗi bản ghi + 2 nếu có năm; xem formal/core/Hrlwm/RawLayer.lean (Hrlwm.TangTho)"
   IO.println s!"  tầng lời chép: {loiChep.length} lời chép, {4 * loiChep.length} tham số (bản ghi, mệnh đề, năm, phía; không gộp vào tầng khác)"
 
 end DaiViet

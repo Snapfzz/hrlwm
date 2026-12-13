@@ -36,3 +36,7 @@ Measure wall-clock seconds using a monotonic timer. Include committed writes in 
 
 
 The [historical pack criteria](../../plans/historical.md) are separate from software evaluation.
+
+## Historical pack evals
+
+The bench and mutation runners for the formal layer and historical packs are in [historical](historical/README.md). They measure a book world built on the core and a pack, and are separate from the engine gates above.

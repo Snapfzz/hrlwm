@@ -525,6 +525,11 @@ def loiChep : List LoiChep := [
   -- lc.v10.002: TT17 dòng 675, mục 己亥 (1599, dòng 638).
   lc "lc.v10.002" "toan-thu" "toan-thu:本紀卷之十七.txt:675" "二十四日，丑時，帝崩"
     (.mat leTheTong 1599) 1599 1599 .viet,
+  -- ---- Vòng 11: Trần Thủ Độ (陳守度), Cương mục chính biên ----
+  lc "lc.ttd.chiHuy.1224" "cuong-muc" "cuong-muc:正編_卷之五.txt:595" "以后從弟陳守度爲殿前指揮使"
+    (.phong tranThuDo "Điện tiền chỉ huy sứ" 1224) 1224 1224 .viet,
+  lc "lc.ttd.mat.1264" "cuong-muc" "cuong-muc:正編_卷之七.txt:69" "春正月，陳守度卒"
+    (.mat tranThuDo 1264) 1264 1264 .viet,
   -- ---- Vòng 11: năm mất Lê Duy Tân (維新, Kính Tông), để khoảng sống của ông có neo. ----
   -- lc.v11.001: TT18 dòng 241, mục 己未 (1619, dòng 231); đối chiếu CM31 dòng 193 (cùng năm).
   lc "lc.v11.001" "toan-thu" "toan-thu:本紀卷之十八.txt:241" "遂逼絞帝，崩後追尊爲惠皇帝，廟號敬宗"
@@ -699,6 +704,7 @@ def tenHan : Person → List String
   | .ngocBao => ["玉寶", "長公主"]
   | .tranIchTac => ["陳益稷", "益稷", "昭國王", "安南國王", "忠懿王"]
   | .leTac => ["黎崱"]
+  | .tranThuDo => ["陳守度", "守度"]
   | .leTrangTong => ["黎寧", "諱寧", "莊宗裕皇帝", "黎莊宗", "莊尊"]
   | .leDuyTan => ["維新"]
   | .leTheTong => ["維潭", "黎維潭", "世宗"]
@@ -850,6 +856,8 @@ def neoMocSu : List (String × List String) := [
   ("luyThay", ["lc.v9.084"]),
   ("duyTuMat", ["lc.v9.088"]),
   ("theTongMat", ["lc.v10.002"]),
+  ("kinhTongMat", ["lc.v11.001"]),
+  ("thuDoMat", ["lc.ttd.mat.1264"]),
   ("tranIchTacMat", ["lc.itt.mat.1329"])
 ]
 

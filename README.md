@@ -2,6 +2,8 @@
 
 **Historical Realism & Literary World Model** · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
 
+> **Status: experimental.** APIs, data formats, rules and pack contents may change without notice. The evaluation gates are not met yet. Do not use the model or its data as a verified historical reference.
+
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
 [Architecture](docs/architecture.md) · [Formal layer](formal/README.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
@@ -18,13 +20,31 @@ python3 -m venv .venv
 python -m pip install .
 ```
 
-## Historical pack and formal checks
+## First model: Vietnamese history, with its neighbours
 
-The repository also holds a Lean 4 formal layer and a first historical pack, Đại Việt 1516–1631, with sourced data and executable checks. They are independent of the engine. The checks are tests of the data against rules, not proofs of world properties. See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) and [book integration](docs/book-integration.md).
+The first world model is a model of Vietnamese history: **Đại Việt, 1516–1631**. It covers the Lê restoration, the Mạc dynasty and the early Trịnh–Nguyễn period. The model also takes in the neighbouring countries through their own sources that mention Đại Việt:
+
+| Area | Sources |
+|---|---|
+| Đại Việt | Đại Việt sử ký toàn thư, Khâm định Việt sử thông giám cương mục, Đại Nam thực lục tiền biên, Đại Nam liệt truyện tiền biên and other Vietnamese chronicles |
+| Ming China | Ming History (明史) and related Ming records, including frontier gazetteers of Guangxi, Guangdong and Yunnan |
+| Joseon Korea | Annals of the Joseon Dynasty (朝鮮王朝實錄), 1512–1638 |
+| Champa, Ryukyu | Entries in the sources above that concern Đại Việt |
+| Europe | Early printed accounts, for example Cristoforo Borri (1633), and Philippine and East Asian records in English translation |
+
+The model has three parts:
+
+- A Lean 4 formal layer: the domain-neutral core in `formal/core` and the pack in `formal/packs/dai-viet-1516-1631`. It holds real people, sourced chronicle claims with their variants, calendars and era names, leap months, geography and units.
+- The pack's data: verbatim sources and a raw layer of about 73,000 deduplicated records, each tied to its source line by sha1.
+- Executable checks over both.
+
+The checks test the data against rules; they are not proofs of world properties. The mechanical ledger counts about 325,000 parameters. That count is not audited, and the pack does not reach the one-million-value floor of [plans/historical.md](plans/historical.md).
+
+See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) (scope, provenance and the rights status of each source) and [book integration](docs/book-integration.md).
 
 ```sh
 python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
-cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check
+bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, verify, build and check
 ```
 
 The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.

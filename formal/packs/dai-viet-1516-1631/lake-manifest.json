@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "hrlwm",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../core",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "«dai-viet»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

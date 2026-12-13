@@ -1,0 +1,8 @@
+# A catalogue of books belonging to the Library Company of Philadelphia. [One line of quotation in Latin]
+# Library Company of Philadelphia.
+# 1741.
+# EEBO-TCP N03890, CC0 1.0 (Text Creation Partnership)
+# https://raw.githubusercontent.com/textcreationpartnership/N03890/master/N03890.xml
+
+## BOOKS in OCTAVO.
+Voyages and Deſcriptions, in 3 Parts, 1 A Supplement of the Voyage round the World, deſcribing the Countries of Tonquin, Achin, Malacca, &c. their Product, Inhabitants, Manners, Trade, Policy, &c. 2 Two Voyages to Campeachy, with a Deſcription of the Coaſts, Product, Inhabitants, Logwood-cutting, Trade, &c. of Jucatan, Campeachy, New-Spain. 3 A Diſcouſe of Trade, Winds, Breezes, Storms, Seaſons of the Year, Tides, and Currents of the torrid Zone throughout the World: With an Account of Natal in Africa, its Product, &c. By Capt. Dampier. Illuſtrated with Maps and Draughts. Lond. 1699. (Given by Mr. John Sober.)

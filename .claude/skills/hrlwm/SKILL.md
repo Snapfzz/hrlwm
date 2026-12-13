@@ -1,0 +1,39 @@
+---
+name: hrlwm
+description: How to build and check a historical world model for a novel or other fiction layer: the L0–L6 layers, Lean as the core, mutation benchmarks, and the rule that the author owns the big bang. Use when adding a layer to the Lean model, starting a new book that needs canon, measuring check coverage, or discussing the system's direction.
+---
+
+# HRLWM: world model for fiction
+
+The repository splits real history from fiction. Read `docs/architecture.md` (formal layer) and `docs/book-integration.md` first.
+
+- `formal/core`: domain-neutral Lean rules.
+- `formal/packs/<pack>` and `packs/<pack>`: real-history rules and data, with `PACK.md` (version, provenance, rights, counts).
+- A book keeps its fiction in its own Lean package, which requires the core and the pack.
+
+## Principles
+
+1. **The author owns the big bang.** Motive of the world, characters, voice, themes and the large ending are the author's decisions. The agent builds canon to the author's intent, catches contradictions and offers options when asked. It does not invent in the author's place.
+2. **Lean is the source of truth** for types, rules and checks. Repeated simulation (L4) does not live in Lean: a light engine produces trajectories and Lean checks them.
+3. **Do not overstate.** `native_decide` runs a Boolean function. It is an executable test, not a proof about the world. Covering 4 of 19 error kinds is 4 of 19. Say "not found", not "nobody has done this".
+4. **A new layer must be measured.** Each new layer (places, causality, false beliefs) ships with injected faults and raises at least one cell of the coverage matrix. With no injected fault the layer does not count.
+5. **Real history stays in the pack, fiction in the book.** Do not put a fictional person or a story event into a pack. If a rule cannot be split cleanly, keep it in the book and say so.
+
+## Layers
+
+L0 typed canon · L1 constraints (alive or dead, age, source, objects, who knows what: running) · L2 places, distances, seasons, logistics · L3 factions, offices, law, economy, belief · L4 causality, counterfactual simulation · L5 false beliefs, ledger of owed and paid, lines of tension · L6 tie each sentence of prose to a canon node (an LLM extracts claims, Lean checks them against L0).
+
+## Benchmark (mutation test)
+
+Inject one fault into a **copy** (never the real tree), run `lake build && lake exe check`, record caught or missed. The 19 error kinds follow ConStory-Bench: absolute time, duration, two places at once, effect without cause, causal logic, abandoned plot thread, memory, knowledge, shifting skill, forgotten skill, core rules, social norms, geography, appearance, names, numbers, narrator's view, voice, style. Runners: `quality/evals/historical/bench.py` and `mutation.py` (see `quality/evals/historical/README.md`). Use the `hrlwm-eval` skill for rounds.
+
+## Starting a new book
+
+1. The author gives the world's motive in one sentence and what must not change.
+2. Build L0 from it, then L1. Build. A fault that is an author decision goes into the author-decision list; ask.
+3. Add L2–L5 as that motive needs, each with injected faults.
+4. Write chapters only when the model is clean.
+
+## Related
+
+`hrlwm-lean`, `hrlwm-eval`.

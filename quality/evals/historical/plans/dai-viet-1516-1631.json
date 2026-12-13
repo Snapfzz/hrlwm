@@ -1,0 +1,2974 @@
+{
+ "seed": 1,
+ "so_luong": 262,
+ "ghi_chu": "Pack plan: entries on hrlwm core, pack Lean and pack data. Split from the pre-migration plan of 580 entries; ids unchanged.",
+ "ke_hoach": [
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 44,
+   "cu": "1541",
+   "moi": "1540",
+   "mo_ta": "mat 1541->1540 (macDangDung)",
+   "khoa": "macDangDung",
+   "id": "D1-001"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 49,
+   "cu": " .nguyenHoang,     sinh := some 1525, mat := some 1613, coThat := tr",
+   "moi": " .nguyenHoang,     sinh := some 1585, mat := some 1613, coThat := tr",
+   "mo_ta": "sinh 1525->1585 (nguyenHoang)",
+   "khoa": "nguyenHoang",
+   "id": "D1-002"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 59,
+   "cu": "1580, coThat := true,\n    ghi := \"Kh",
+   "moi": "1580, coThat := false,\n    ghi := \"Kh",
+   "mo_ta": "coThat đảo (macKinhDien)",
+   "khoa": "macKinhDien",
+   "id": "D1-003"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 56,
+   "cu": "   sinh := some 1550, mat := some 16",
+   "moi": "   sinh := some 1490, mat := some 16",
+   "mo_ta": "sinh 1550->1490 (trinhTung)",
+   "khoa": "trinhTung",
+   "id": "D1-004"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 46,
+   "cu": ":= some 1545, coThat",
+   "moi": ":= some 1546, coThat",
+   "mo_ta": "mat 1545->1546 (nguyenKim)",
+   "khoa": "nguyenKim",
+   "id": "D1-005"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 50,
+   "cu": ":= some 1503, mat :=",
+   "moi": ":= some 1502, mat :=",
+   "mo_ta": "sinh 1503->1502 (trinhKiem)",
+   "khoa": "trinhKiem",
+   "id": "D1-006"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 69,
+   "cu": ":= some 1254, mat :=",
+   "moi": ":= some 1194, mat :=",
+   "mo_ta": "sinh 1254->1194 (tranIchTac)",
+   "khoa": "tranIchTac",
+   "id": "D1-009"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 65,
+   "cu": "1634",
+   "moi": "1574",
+   "mo_ta": "mat 1634->1574 (daoDuyTu)",
+   "khoa": "daoDuyTu",
+   "id": "D1-010"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 62,
+   "cu": "1560",
+   "moi": "1500",
+   "mo_ta": "sinh 1560->1500 (macMauHop)",
+   "khoa": "macMauHop",
+   "id": "D1-012"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 76,
+   "cu": "1327",
+   "moi": "1387",
+   "mo_ta": "hienDen 1327->1387 (leTac)",
+   "khoa": "leTac",
+   "id": "D1-014"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 61,
+   "cu": "1532",
+   "moi": "1531",
+   "mo_ta": "sinh 1532->1531 (leAnhTong)",
+   "khoa": "leAnhTong",
+   "id": "D1-015"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 43,
+   "cu": "1445",
+   "moi": "1444",
+   "mo_ta": "hienTu 1445->1444 (tranCao)",
+   "khoa": "tranCao",
+   "id": "D1-016"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 64,
+   "cu": ":= some 1530 },\n  { ",
+   "moi": ":= some 1529 },\n  { ",
+   "mo_ta": "hienTu 1530->1529 (phanNgan)",
+   "khoa": "phanNgan",
+   "id": "D1-017"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 45,
+   "cu": "1491",
+   "moi": "1551",
+   "mo_ta": "sinh 1491->1551 (nguyenBinhKhiem)",
+   "khoa": "nguyenBinhKhiem",
+   "id": "D1-018"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 73,
+   "cu": ":= some 1286, hienDe",
+   "moi": ":= some 1226, hienDe",
+   "mo_ta": "hienTu 1286->1226 (baY)",
+   "khoa": "baY",
+   "id": "D1-019"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 66,
+   "cu": "      coThat := true,\n    ghi := \"TT",
+   "moi": "      coThat := false,\n    ghi := \"TT",
+   "mo_ta": "coThat đảo (tongDucVi)",
+   "khoa": "tongDucVi",
+   "id": "D1-020"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 54,
+   "cu": "1584",
+   "moi": "1583",
+   "mo_ta": "mat 1584->1583 (trinhCoi)",
+   "khoa": "trinhCoi",
+   "id": "D1-022"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 58,
+   "cu": "1565",
+   "moi": "1566",
+   "mo_ta": "hienDen 1565->1566 (trungHauHau)",
+   "khoa": "trungHauHau",
+   "id": "D1-023"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 51,
+   "cu": "e,      mat := some 1586, coThat",
+   "moi": "e,      mat := none, coThat",
+   "mo_ta": "mat bỏ năm (ngocBao)",
+   "khoa": "ngocBao",
+   "id": "D1-024"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 47,
+   "cu": ":= some 1550, coThat",
+   "moi": ":= some 1490, coThat",
+   "mo_ta": "mat 1550->1490 (nguyenUong)",
+   "khoa": "nguyenUong",
+   "id": "D1-031"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 44,
+   "cu": ":= some 1483, mat :=",
+   "moi": ":= some 1423, mat :=",
+   "mo_ta": "sinh 1483->1423 (macDangDung)",
+   "khoa": "macDangDung",
+   "id": "D1-034"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 49,
+   "cu": "1613, coThat := true },\n  { ai := .t",
+   "moi": "1613, coThat := false },\n  { ai := .t",
+   "mo_ta": "coThat đảo (nguyenHoang)",
+   "khoa": "nguyenHoang",
+   "id": "D1-035"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 60,
+   "cu": "1485",
+   "moi": "1425",
+   "mo_ta": "hienTu 1485->1425 (macKinhDien)",
+   "khoa": "macKinhDien",
+   "id": "D1-036"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 56,
+   "cu": "mat := some 1623",
+   "moi": "mat := none",
+   "mo_ta": "mat bỏ năm (trinhTung)",
+   "khoa": "trinhTung",
+   "id": "D1-037"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 46,
+   "cu": ":= some 1545, coThat",
+   "moi": ":= some 1544, coThat",
+   "mo_ta": "mat 1545->1544 (nguyenKim)",
+   "khoa": "nguyenKim",
+   "id": "D1-038"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 50,
+   "cu": ":= some 1570, coThat",
+   "moi": ":= some 1510, coThat",
+   "mo_ta": "mat 1570->1510 (trinhKiem)",
+   "khoa": "trinhKiem",
+   "id": "D1-039"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 69,
+   "cu": ":= some 1254, mat :=",
+   "moi": ":= some 1253, mat :=",
+   "mo_ta": "sinh 1254->1253 (tranIchTac)",
+   "khoa": "tranIchTac",
+   "id": "D1-042"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 65,
+   "cu": "1572",
+   "moi": "1632",
+   "mo_ta": "sinh 1572->1632 (daoDuyTu)",
+   "khoa": "daoDuyTu",
+   "id": "D1-043"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 62,
+   "cu": "sinh := some 1560",
+   "moi": "sinh := none",
+   "mo_ta": "sinh bỏ năm (macMauHop)",
+   "khoa": "macMauHop",
+   "id": "D1-045"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 76,
+   "cu": "1327",
+   "moi": "1326",
+   "mo_ta": "hienDen 1327->1326 (leTac)",
+   "khoa": "leTac",
+   "id": "D1-047"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 61,
+   "cu": ":= some 1573, coThat",
+   "moi": ":= some 1574, coThat",
+   "mo_ta": "mat 1573->1574 (leAnhTong)",
+   "khoa": "leAnhTong",
+   "id": "D1-048"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 43,
+   "cu": "1536",
+   "moi": "1476",
+   "mo_ta": "hienDen 1536->1476 (tranCao)",
+   "khoa": "tranCao",
+   "id": "D1-049"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 64,
+   "cu": ":= some 1530 },\n  { ",
+   "moi": ":= some 1470 },\n  { ",
+   "mo_ta": "hienTu 1530->1470 (phanNgan)",
+   "khoa": "phanNgan",
+   "id": "D1-050"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 45,
+   "cu": "mat := some 1585",
+   "moi": "mat := none",
+   "mo_ta": "mat bỏ năm (nguyenBinhKhiem)",
+   "khoa": "nguyenBinhKhiem",
+   "id": "D1-051"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 73,
+   "cu": "1306",
+   "moi": "1305",
+   "mo_ta": "hienDen 1306->1305 (baY)",
+   "khoa": "baY",
+   "id": "D1-052"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 68,
+   "cu": "hienTu := some 1573",
+   "moi": "hienTu := none",
+   "mo_ta": "hienTu bỏ năm (tongDucVi)",
+   "khoa": "tongDucVi",
+   "id": "D1-053"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 55,
+   "cu": "1518",
+   "moi": "1578",
+   "mo_ta": "hienTu 1518->1578 (trinhCoi)",
+   "khoa": "trinhCoi",
+   "id": "D1-055"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 58,
+   "cu": "1565",
+   "moi": "1505",
+   "mo_ta": "hienDen 1565->1505 (trungHauHau)",
+   "khoa": "trungHauHau",
+   "id": "D1-056"
+  },
+  {
+   "lop": "D1",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 51,
+   "cu": "    mat := some 1586, coThat := true",
+   "moi": "    mat := some 1585, coThat := true",
+   "mo_ta": "mat 1586->1585 (ngocBao)",
+   "khoa": "ngocBao",
+   "id": "D1-057"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 88,
+   "cu": "⟨\"pb.tranCao.tt\", \"TT15\", \"TT15, năm Bính Tý\", \"水棠養眞庄純美殿監陳暠作亂\",\n    \"Trần Cảo (陳暠) làm loạn ở Thủy Đường, năm 1516 (mục 丙子)\", 1516, 1516⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tranCao.tt",
+   "khoa": "pb.tranCao.tt",
+   "id": "D3-001"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 179,
+   "cu": "⟨\"pb.hoangRaBac\", \"TT17\", \"TT17, năm Quý Tỵ\", \"五月，太傅端郡公阮潢自順化親率將士象馬船\",\n    \"Tháng 5, Thái phó Đoan quận công Nguyễn Hoàng tự đem tướng sĩ, voi ngựa, thuyền từ Thuận Hóa ra\", 1593, 1593⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.hoangRaBac",
+   "khoa": "pb.hoangRaBac",
+   "id": "D3-002"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 165,
+   "cu": "⟨\"pb.anhTongMia\", \"TT17\", \"TT17, năm Quý Dậu\", \"帝避于蔗田，有僚等跪拜于田\",\n    \"Vua trốn trong ruộng mía\", 1573, 1573⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.anhTongMia",
+   "khoa": "pb.anhTongMia",
+   "id": "D3-003"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 59,
+   "cu": " := .le, bat := 1522, soNam := 11, c",
+   "moi": " := .le, bat := 1523, soNam := 11, c",
+   "mo_ta": "niên hiệu Thống Nguyên bat +1",
+   "khoa": "Thống Nguyên",
+   "id": "D3-004"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 169,
+   "cu": "]).isEmpty = false := by native_decide\nexample : (luatLienMach [{ ten := \"a\", han := \"a\", trieu := .mac, bat := 1527, soNam := 3 },\n    { ten := \"b\", han := \"b\", trieu := .mac, bat := 1530, soNam",
+   "moi": "]).isEmpty = false := by native_decide\nexample : (luatLienMach [\n    { ten := \"b\", han := \"b\", trieu := .mac, bat := 1530, soNam",
+   "mo_ta": "bỏ niên hiệu a",
+   "khoa": "a",
+   "id": "D3-005"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 114,
+   "cu": "⟨\"pb.nguyenKimMat\", \"TT16\", \"TT16, năm Ất Tỵ\", \"淦信食之中毒，及回，心悶而薨\",\n    \"Nguyễn Kim về tới nơi thì tức ngực mà mất\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.nguyenKimMat",
+   "khoa": "pb.nguyenKimMat",
+   "id": "D3-006"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 74,
+   "cu": " 1527, soNam := 3, cum := \"明德元年\",",
+   "moi": " 1527, soNam := 2, cum := \"明德元年\",",
+   "mo_ta": "niên hiệu Minh Đức soNam -1",
+   "khoa": "Minh Đức",
+   "id": "D3-007"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 81,
+   "cu": "1566",
+   "moi": "1565",
+   "mo_ta": "niên hiệu Sùng Khang bat -1",
+   "khoa": "Sùng Khang",
+   "id": "D3-008"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 60,
+   "cu": "1533",
+   "moi": "1532",
+   "mo_ta": "niên hiệu Nguyên Hòa bat -1",
+   "khoa": "Nguyên Hòa",
+   "id": "D3-009"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 177,
+   "cu": "⟨\"pb.mauHopChem\", \"TT17\", \"TT17, năm Nhâm Thìn\", \"生梟三日，斬于菩提\",\n    \"Bêu sống ba ngày, chém ở Bồ Đề\", 1592, 1592⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.mauHopChem",
+   "khoa": "pb.mauHopChem",
+   "id": "D3-010"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 67,
+   "cu": " := .le, bat := 1600, soNam := 1, cu",
+   "moi": " := .le, bat := 1599, soNam := 1, cu",
+   "mo_ta": "niên hiệu Thận Đức bat -1",
+   "khoa": "Thận Đức",
+   "id": "D3-011"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 91,
+   "cu": " 1506, soNam := 16, cum := \"正德元年\",",
+   "moi": " 1506, soNam := 15, cum := \"正德元年\",",
+   "mo_ta": "niên hiệu Chính Đức soNam -1",
+   "khoa": "Chính Đức",
+   "id": "D3-012"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 85,
+   "cu": " bat := 1591, soNam ",
+   "moi": " bat := 1590, soNam ",
+   "mo_ta": "niên hiệu Hồng Ninh bat -1",
+   "khoa": "Hồng Ninh",
+   "id": "D3-013"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 96,
+   "cu": "1621",
+   "moi": "1620",
+   "mo_ta": "niên hiệu Thiên Khải bat -1",
+   "khoa": "Thiên Khải",
+   "id": "D3-014"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 93,
+   "cu": " 1567, soNam := 6, cum := \"隆慶元年\",",
+   "moi": " 1567, soNam := 5, cum := \"隆慶元年\",",
+   "mo_ta": "niên hiệu Long Khánh soNam -1",
+   "khoa": "Long Khánh",
+   "id": "D3-015"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 108,
+   "cu": "⟨\"pb.tayDo.cm\", \"CM\", \"Chính biên XXVII, Quý Mão, bản dịch PDF tr. 638 https://cvdvn.net/wp-content/uploads/2018/03/khc3a2mc491e1bb8bnhvie1bb87tse1bbadthc3b4nggic3a1mcc6b0c6a1ngme1bba5c.pdf#page=638\",\n    \"莫總鎭宦者忠厚侯楊執一率其子弟詣軍前拜見\", \"Cương mục gắn tước Trung Hậu hầu với Dương Chấp Nhất\", 1543, 1543⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tayDo.cm",
+   "khoa": "pb.tayDo.cm",
+   "id": "D3-016"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 76,
+   "cu": " 1541, soNam := 6, cum := \"廣和元年\",",
+   "moi": " 1541, soNam := 5, cum := \"廣和元年\",",
+   "mo_ta": "niên hiệu Quảng Hòa soNam -1",
+   "khoa": "Quảng Hòa",
+   "id": "D3-017"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 185,
+   "cu": "⟨\"pb.phanNgan.dntl\", \"DNTL\", \"Tiền biên I, Canh Tý tháng 5\", \"由海道駛回順化\",\n    \"Thực lục chép Phan Ngạn và hai tướng khác phản ở cửa biển Đại An; Nguyễn Hoàng đem quân đi đánh (進討), rồi cho thuyền quân theo đường biển trở về Thuận Hóa. Sử không ghi kết quả trận đánh\", 1600, 1600⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.phanNgan.dntl",
+   "khoa": "pb.phanNgan.dntl",
+   "id": "D3-018"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 80,
+   "cu": " 1562, soNam := 4, cum := \"淳福元年\",",
+   "moi": " 1562, soNam := 3, cum := \"淳福元年\",",
+   "mo_ta": "niên hiệu Thuần Phúc soNam -1",
+   "khoa": "Thuần Phúc",
+   "id": "D3-019"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 127,
+   "cu": "⟨\"pb.uongMat.dntl\", \"DNTL\", \"Tiền biên I, mục Ất Tỵ (1545), lời hồi cố https://zh.wikisource.org/zh-hant/大南寔錄前編/卷一\",\n    \"左相浪郡公汪為檢所害\", \"Thực lục quy trách nhiệm cho Kiểm, không nêu người trực tiếp ra tay; hồi cố dưới mục 1545, không xác định năm Uông mất\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.uongMat.dntl",
+   "khoa": "pb.uongMat.dntl",
+   "id": "D3-020"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 94,
+   "cu": "⟨\"pb.tranCung.wiki\", \"ENWIKI\", \"en.wikipedia: Lê–Mạc War\", \"\",\n    \"Mạc Đăng Dung đánh tan, bắt và giết con Trần Cảo\", 1521, 1521⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tranCung.wiki",
+   "khoa": "pb.tranCung.wiki",
+   "id": "D3-021"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 171,
+   "cu": "⟨\"pb.coiMat\", \"TT17\", \"TT17, năm Giáp Thân\", \"九月四日，鄭檜卒于莫\",\n    \"Trịnh Cối mất ở đất Mạc\", 1584, 1584⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.coiMat",
+   "khoa": "pb.coiMat",
+   "id": "D3-022"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 92,
+   "cu": "= .minh, bat := 1522, soNam := 45, c",
+   "moi": "= .minh, bat := 1521, soNam := 45, c",
+   "mo_ta": "niên hiệu Gia Tĩnh bat -1",
+   "khoa": "Gia Tĩnh",
+   "id": "D3-023"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 197,
+   "cu": "⟨\"pb.duyTuMat.wiki\", \"VIWIKI\", \"vi.wikipedia: Đào Duy Từ\", \"\",\n    \"Đào Duy Từ mất năm 1634\", 1634, 1634⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.duyTuMat.wiki",
+   "khoa": "pb.duyTuMat.wiki",
+   "id": "D3-024"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 79,
+   "cu": "{ ten := \"Quang Bảo\", han := \"光寶\", trieu := .mac, bat := 1554, soNam := 8, cum := \"光寶元年\", tep := \"toan-thu-ban-ky-tuc-bien-16.txt\" },",
+   "moi": "",
+   "mo_ta": "bỏ niên hiệu Quang Bảo",
+   "khoa": "Quang Bảo",
+   "id": "D3-025"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 69,
+   "cu": "⟨\"CM\", \"Khâm định Việt sử thông giám cương mục\", .chinhSu, .nguyen, some 1884, false, \"cuong-muc\", .cm⟩,",
+   "moi": "",
+   "mo_ta": "bỏ nguồn CM",
+   "khoa": "CM",
+   "id": "D3-026"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 104,
+   "cu": "⟨\"pb.tayDoHang\", \"TT16\", \"TT16, năm Quý Mão\", \"莫將忠厚侯缺名率子弟詣軍前\",\n    \"Trung Hậu hầu (khuyết tên) dẫn con em tới trước quân. Việc đầu hàng được ghi rõ ở Cương mục\", 1543, 1543⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tayDoHang",
+   "khoa": "pb.tayDoHang",
+   "id": "D3-027"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 56,
+   "cu": "{ ten := \"Đoan Khánh\", han := \"端慶\", trieu := .le, bat := 1505, soNam := 4, cum := \"端慶元年\", tep := \"toan-thu/本紀卷之十四.txt\" },",
+   "moi": "",
+   "mo_ta": "bỏ niên hiệu Đoan Khánh",
+   "khoa": "Đoan Khánh",
+   "id": "D3-028"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 57,
+   "cu": "{ ten := \"Hồng Thuận\", han := \"洪順\", trieu := .le, bat := 1509, soNam := 7, cum := \"洪順元年\", tep := \"toan-thu/本紀卷之十四.txt\" },",
+   "moi": "",
+   "mo_ta": "bỏ niên hiệu Hồng Thuận",
+   "khoa": "Hồng Thuận",
+   "id": "D3-029"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 77,
+   "cu": "1547",
+   "moi": "1546",
+   "mo_ta": "niên hiệu Vĩnh Định bat -1",
+   "khoa": "Vĩnh Định",
+   "id": "D3-030"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 68,
+   "cu": " := .le, bat := 1600, soNam := 20, c",
+   "moi": " := .le, bat := 1601, soNam := 20, c",
+   "mo_ta": "niên hiệu Hoằng Định bat +1",
+   "khoa": "Hoằng Định",
+   "id": "D3-031"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 187,
+   "cu": "⟨\"pb.phanNganMat\", \"TT18\", \"TT18, năm Canh Tý\", \"文奎妻兵射殺彥于江中\",\n    \"Quân của vợ (Bùi) Văn Khuê bắn chết Phan Ngạn giữa sông\", 1600, 1600⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.phanNganMat",
+   "khoa": "pb.phanNganMat",
+   "id": "D3-032"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 193,
+   "cu": "⟨\"pb.trucLuy.dntl\", \"DNTL\", \"Tiền biên q.2, Canh Ngọ (năm 17, Hi Tông)\", \"庚午十七年春三月，築長育壘\",\n    \"Đắp lũy Trường Dục (1630) theo kế Đào Duy Từ\", 1630, 1630⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.trucLuy.dntl",
+   "khoa": "pb.trucLuy.dntl",
+   "id": "D3-033"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 183,
+   "cu": "⟨\"pb.phanNgan.tt\", \"TT18\", \"TT18, năm Canh Tý\", \"太尉端國公阮潢陰使薊郡公潘彥\",\n    \"Thái úy Đoan quốc công Nguyễn Hoàng ngầm sai Kế quận công Phan Ngạn (làm phản)\", 1600, 1600⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.phanNgan.tt",
+   "khoa": "pb.phanNgan.tt",
+   "id": "D3-034"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 195,
+   "cu": "⟨\"pb.nhatLe.dntl\", \"DNTL\", \"Tiền biên q.2, Tân Mùi (năm 18, Hi Tông)\", \"秋八月，日麗壘成\",\n    \"Đắp lũy Nhật Lệ (1631) theo kế Đào Duy Từ\", 1631, 1631⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.nhatLe.dntl",
+   "khoa": "pb.nhatLe.dntl",
+   "id": "D3-035"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 116,
+   "cu": "⟨\"pb.trungHauTron\", \"TT16\", \"TT16, năm Ất Tỵ\", \"忠厚侯是夜遁去，復歸于莫\",\n    \"Đêm ấy Trung Hậu hầu trốn về với Mạc\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.trungHauTron",
+   "khoa": "pb.trungHauTron",
+   "id": "D3-036"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 159,
+   "cu": "oNam := 3 } 4 = n",
+   "moi": "oNam := 2 } 4 = n",
+   "mo_ta": "niên hiệu x soNam -1",
+   "khoa": "x",
+   "id": "D3-037"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 97,
+   "cu": "1628",
+   "moi": "1627",
+   "mo_ta": "niên hiệu Sùng Trinh bat -1",
+   "khoa": "Sùng Trinh",
+   "id": "D3-038"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 66,
+   "cu": " := .le, bat := 1578, soNam := 22, c",
+   "moi": " := .le, bat := 1577, soNam := 22, c",
+   "mo_ta": "niên hiệu Quang Hưng bat -1",
+   "khoa": "Quang Hưng",
+   "id": "D3-039"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 82,
+   "cu": ":= .mac, bat := 1578, soNam := 8, cu",
+   "moi": ":= .mac, bat := 1577, soNam := 8, cu",
+   "mo_ta": "niên hiệu Diên Thành bat -1",
+   "khoa": "Diên Thành",
+   "id": "D3-040"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 181,
+   "cu": "⟨\"pb.binhAnVuong\", \"TT17\", \"TT17, năm Kỷ Hợi\", \"爲都元帥總國政尙父平安王\",\n    \"Trịnh Tùng được phong Đô nguyên súy tổng quốc chính thượng phụ Bình An vương\", 1599, 1599⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.binhAnVuong",
+   "khoa": "pb.binhAnVuong",
+   "id": "D3-041"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 63,
+   "cu": "14",
+   "moi": "13",
+   "mo_ta": "niên hiệu Chính Trị soNam -1",
+   "khoa": "Chính Trị",
+   "id": "D3-042"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 169,
+   "cu": "⟨\"pb.kinhDienMat\", \"TT17\", \"TT17, năm Canh Thìn\", \"十月，莫敬典卒\",\n    \"Tháng 10, Mạc Kính Điển mất\", 1580, 1580⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.kinhDienMat",
+   "khoa": "pb.kinhDienMat",
+   "id": "D3-043"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 125,
+   "cu": "⟨\"pb.tranIchTacMat\", \"ANCL\", \"An Nam chí lược, kanripo/KR2i0020.txt:3159 (sau 天曆戊辰, dòng 3158)\", \"明年四月薨壽七十六葬於漢陽賀家山\",\n    \"Trần Ích Tắc mất tháng 4 năm sau (1329), thọ 76 tuổi, táng ở Hán Dương\", 1329, 1329⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tranIchTacMat",
+   "khoa": "pb.tranIchTacMat",
+   "id": "D3-044"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 92,
+   "cu": "⟨\"pb.tranCung.tt\", \"TT15\", \"TT15, năm Tân Tỵ\", \"往京北諒源地方捜捕陳昇\",\n    \"Tháng 8, vua sai truy bắt 陳昇 (con Trần Cảo) ở Lương Nguyên; sử không chép việc giết\", 1521, 1521⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tranCung.tt",
+   "khoa": "pb.tranCung.tt",
+   "id": "D3-045"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 61,
+   "cu": "1549",
+   "moi": "1550",
+   "mo_ta": "niên hiệu Thuận Bình bat +1",
+   "khoa": "Thuận Bình",
+   "id": "D3-046"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 161,
+   "cu": "⟨\"pb.kiemMat\", \"TT16\", \"TT16, năm Canh Ngọ\", \"二月十八日，上相太國公鄭檢病篤\",\n    \"Ngày 18 tháng 2, Thượng tướng Thái quốc công Trịnh Kiểm bệnh nặng (mất ngày ấy)\", 1570, 1570⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.kiemMat",
+   "khoa": "pb.kiemMat",
+   "id": "D3-047"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 64,
+   "cu": "1572",
+   "moi": "1573",
+   "mo_ta": "niên hiệu Hồng Phúc bat +1",
+   "khoa": "Hồng Phúc",
+   "id": "D3-048"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 112,
+   "cu": "⟨\"pb.kim.dntl\", \"DNTL\", \"Tiền biên I, phần Triệu Tổ, Ất Tỵ tháng 5 ngày Tân Tỵ https://zh.wikisource.org/wiki/大南寔錄/大南寔錄前編/卷01\",\n    \"莫降將名忠〈缺姓〉進毒，肇祖崩\", \"Thực lục ghi hàng tướng tên Trung, khuyết họ. Chưa đồng nhất tên riêng với tước hiệu trong TT16\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.kim.dntl",
+   "khoa": "pb.kim.dntl",
+   "id": "D3-049"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 110,
+   "cu": "⟨\"pb.kim.cm\", \"CM\", \"Chính biên XXVII, Ất Tị tháng 5, bản dịch PDF tr. 638 https://cvdvn.net/wp-content/uploads/2018/03/khc3a2mc491e1bb8bnhvie1bb87tse1bbadthc3b4nggic3a1mcc6b0c6a1ngme1bba5c.pdf#page=638\",\n    \"莫降將楊執一奉邀我肇祖靖皇帝幸其營。因暑熱，以生瓜進。遇毒\", \"Cương mục gọi người mời Nguyễn Kim đến doanh ở Yên Mô là Dương Chấp Nhất\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.kim.cm",
+   "khoa": "pb.kim.cm",
+   "id": "D3-050"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 191,
+   "cu": "⟨\"pb.tungMat\", \"TT18\", \"TT18, năm Quý Hợi\", \"護王至靑威縣靑春館，王薨\",\n    \"Hộ tống vương tới quán Thanh Xuân, huyện Thanh Oai, vương (Trịnh Tùng) mất\", 1623, 1623⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tungMat",
+   "khoa": "pb.tungMat",
+   "id": "D3-051"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 106,
+   "cu": "⟨\"pb.duaDoc\", \"TT16\", \"TT16, Ất Tỵ, tháng 5 ngày 20 https://zh.wikisource.org/wiki/大越史記全書/本紀卷之十六\", \"莫降將忠厚侯陰懐貳心，邀請太宰阮淦赴本營，陰置毒于瓜中\",\n    \"Toàn thư quy hành vi hạ độc cho Trung Hậu hầu, không nêu tên riêng ở đây\", 1545, 1545⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.duaDoc",
+   "khoa": "pb.duaDoc",
+   "id": "D3-052"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 83,
+   "cu": "1586",
+   "moi": "1585",
+   "mo_ta": "niên hiệu Đoan Thái bat -1",
+   "khoa": "Đoan Thái",
+   "id": "D3-053"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 120,
+   "cu": "⟨\"pb.trangTongMat\", \"TT16\", \"TT16, năm Mậu Thân\", \"春，正月二十九日，帝崩，太子暄立\",\n    \"Ngày 29 tháng Giêng, vua (Trang Tông) mất, thái tử Huyên lên ngôi\", 1548, 1548⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.trangTongMat",
+   "khoa": "pb.trangTongMat",
+   "id": "D3-054"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 133,
+   "cu": "⟨\"pb.anhTongLen\", \"TT16\", \"TT16, năm Bính Thìn\", \"黎維邦於東山布衛郷，迎立之\",\n    \"Tìm được Lê Duy Bang ở làng Bố Vệ, Đông Sơn, rước về lập làm vua\", 1556, 1556⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.anhTongLen",
+   "khoa": "pb.anhTongLen",
+   "id": "D3-055"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 90,
+   "cu": "⟨\"pb.tranCao.wiki\", \"VIWIKI\", \"vi.wikipedia: Trần Cảo (tướng khởi nghĩa)\", \"\",\n    \"Trần Cảo dấy binh ở chùa Quỳnh Lâm, xưng dòng Trần Thái Tông; Wikipedia ghi 1515 hoặc 1516, TT15 chép 1516 (xem pb.tranCao.tt)\", 1515, 1516⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.tranCao.wiki",
+   "khoa": "pb.tranCao.wiki",
+   "id": "D3-056"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 175,
+   "cu": "⟨\"pb.thangLong1592\", \"TT17\", \"TT17, năm Nhâm Thìn\", \"遂棄昇龍城，渡珥河至菩提\",\n    \"Mạc bỏ thành Thăng Long, qua sông Nhị sang Bồ Đề\", 1592, 1592⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.thangLong1592",
+   "khoa": "pb.thangLong1592",
+   "id": "D3-057"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 129,
+   "cu": "⟨\"pb.uongMat.dnlt\", \"DNLT\", \"Tiền biên II, hoàng trưởng tử Uông https://zh.wikisource.org/wiki/大南列傳前編/卷二\",\n    \"尋爲鄭檢所害，薨。〈年缺。〉\", \"Liệt truyện ghi Uông bị Kiểm hại, khuyết năm mất\", 1549, 1556⟩,",
+   "moi": "",
+   "mo_ta": "bỏ phát biểu pb.uongMat.dnlt",
+   "khoa": "pb.uongMat.dnlt",
+   "id": "D3-058"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 67,
+   "cu": "⟨\"DNLT\", \"Đại Nam liệt truyện tiền biên, q.2–3\", .chinhSu, .nguyen, none, false, \"dnlt-tien-bien\", .khong⟩,",
+   "moi": "",
+   "mo_ta": "bỏ nguồn DNLT",
+   "khoa": "DNLT",
+   "id": "D3-059"
+  },
+  {
+   "lop": "D3",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 55,
+   "cu": "1504",
+   "moi": "1503",
+   "mo_ta": "niên hiệu Thái Trinh bat -1",
+   "khoa": "Thái Trinh",
+   "id": "D3-060"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 261,
+   "cu": "emMat\", 1570, 1570, ",
+   "moi": "emMat\", 1571, 1570, ",
+   "mo_ta": "mốc kiemMat tu +1",
+   "khoa": "kiemMat",
+   "id": "D4-001"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 256,
+   "cu": "[song macKinhDien, song trinhKiem]⟩",
+   "moi": "[song macKinhDien]⟩",
+   "mo_ta": "mốc thanPhu1555 bớt ràng buộc song trinhKiem",
+   "khoa": "thanPhu1555",
+   "id": "D4-002"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 185,
+   "cu": "uong-muc:正編_卷之二十七.txt:287\" \"秋八月登庸卒\"\n    (.mat macDangDung 1541) 1541 1541 .viet,\n  lc \"lc.mac.mat.1543.minh\" \"minh-su-an-nam\" \"minh-",
+   "moi": "uong-muc:正編_卷之二十七.txt:287\" \"秋八月登庸卒\"\n    (.mat macDangDung 1541) 1542 1541 .viet,\n  lc \"lc.mac.mat.1543.minh\" \"minh-su-an-nam\" \"minh-",
+   "mo_ta": "lời chép lc.mac.mat.1541.cm tu +1",
+   "khoa": "lc.mac.mat.1541.cm",
+   "id": "D4-003"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 241,
+   "cu": "ngMat\", 1541, 1541, ",
+   "moi": "ngMat\", 1540, 1541, ",
+   "mo_ta": "mốc macDangDungMat tu -1",
+   "khoa": "macDangDungMat",
+   "id": "D4-004"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 243,
+   "cu": "⟨\"nbkVeAm\", 1542, 1542, \"Nguyễn Bỉnh Khiêm về am Bạch Vân\", .giaThuyet, [\"pb.nbkAm.wiki\"], [song nguyenBinhKhiem]⟩,",
+   "moi": "",
+   "mo_ta": "bỏ mốc nbkVeAm",
+   "khoa": "nbkVeAm",
+   "id": "D4-005"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 163,
+   "cu": "c 1287) 1287 1287 .l",
+   "moi": "c 1287) 1288 1287 .l",
+   "mo_ta": "lời chép lc.itt.theoQuan.1287 tu +1",
+   "khoa": "lc.itt.theoQuan.1287",
+   "id": "D4-006"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 202,
+   "cu": "8 \"罷兵\") 1538 1538 .m",
+   "moi": "8 \"罷兵\") 1539 1538 .m",
+   "mo_ta": "lời chép lc.mac.tran.1538 tu +1",
+   "khoa": "lc.mac.tran.1538",
+   "id": "D4-007"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 253,
+   "cu": " năm\", .giaThuyet, [\"pb.u",
+   "moi": " năm\", .xacLap, [\"pb.u",
+   "mo_ta": "mốc nguyenUongMat tri giaThuyet->xacLap",
+   "khoa": "nguyenUongMat",
+   "id": "D4-008"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 209,
+   "cu": "ranCao .taiTongHuyen 1516) 1516 1516 .viet,\n  lc \"lc.cao.dong.minh\" ",
+   "moi": "ranCao .taiTongHuyen 1516) 1516 1515 .viet,\n  lc \"lc.cao.dong.minh\" ",
+   "mo_ta": "lời chép lc.cao.dong.cm den -1",
+   "khoa": "lc.cao.dong.cm",
+   "id": "D4-009"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 243,
+   "cu": "\" 1267, tri := .xacLap },\n  { ma := \"m",
+   "moi": "\" 1267, tri := .giaThuyet },\n  { ma := \"m",
+   "mo_ta": "mốc moc.itt.chieu tri xacLap->giaThuyet",
+   "khoa": "moc.itt.chieu",
+   "id": "D4-010"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 155,
+   "cu": "ơng\" 1285) 1285 1285 .viet,\n  lc \"lc",
+   "moi": "ơng\" 1285) 1285 1284 .viet,\n  lc \"lc",
+   "mo_ta": "lời chép lc.itt.annam.1285.cm den -1",
+   "khoa": "lc.itt.annam.1285.cm",
+   "id": "D4-011"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 244,
+   "cu": "c 1285, tri := .xacLap },\n  { ma := \"m",
+   "moi": "c 1285, tri := .giaThuyet },\n  { ma := \"m",
+   "mo_ta": "mốc moc.itt.hang tri xacLap->giaThuyet",
+   "khoa": "moc.itt.hang",
+   "id": "D4-012"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 150,
+   "cu": "hTac 1285) 1285 1285 .viet,\n  lc \"lc",
+   "moi": "hTac 1285) 1285 1284 .viet,\n  lc \"lc",
+   "mo_ta": "lời chép lc.itt.hang.tt den -1",
+   "khoa": "lc.itt.hang.tt",
+   "id": "D4-013"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 180,
+   "cu": "ang leTac 1285) 1285 1285 .viet,\n  -",
+   "moi": "ang leTac 1285) 1286 1285 .viet,\n  -",
+   "mo_ta": "lời chép lc.leTac.hang.cm tu +1",
+   "khoa": "lc.leTac.hang.cm",
+   "id": "D4-014"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 285,
+   "cu": ", 1623, 1623, \"Trịnh",
+   "moi": ", 1623, 1622, \"Trịnh",
+   "mo_ta": "mốc tungMat den -1",
+   "khoa": "tungMat",
+   "id": "D4-016"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 282,
+   "cu": "anMat\", 1600, 1600, ",
+   "moi": "anMat\", 1601, 1600, ",
+   "mo_ta": "mốc phanNganMat tu +1",
+   "khoa": "phanNganMat",
+   "id": "D4-018"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 159,
+   "cu": "ơng\" 1286) 1286 1286 .luuVong\n    (s",
+   "moi": "ơng\" 1286) 1286 1287 .luuVong\n    (s",
+   "mo_ta": "lời chép lc.itt.annam.1286.dnchl den +1",
+   "khoa": "lc.itt.annam.1286.dnchl",
+   "id": "D4-019"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 276,
+   "cu": "ương\", .xacLap, [\"pb.b",
+   "moi": "ương\", .giaThuyet, [\"pb.b",
+   "mo_ta": "mốc binhAnVuong tri xacLap->giaThuyet",
+   "khoa": "binhAnVuong",
+   "id": "D4-020"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 170,
+   "cu": "u 1286) 1286 1286 .l",
+   "moi": "u 1286) 1287 1286 .l",
+   "mo_ta": "lời chép lc.itt.trungHieu.1286 tu +1",
+   "khoa": "lc.itt.trungHieu.1286",
+   "id": "D4-021"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 174,
+   "cu": "c 1329) 1329 1329 .l",
+   "moi": "c 1329) 1328 1329 .l",
+   "mo_ta": "lời chép lc.itt.mat.1329 tu -1",
+   "khoa": "lc.itt.mat.1329",
+   "id": "D4-022"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 249,
+   "cu": " Mạc\", .xacLap, [\"pb.t",
+   "moi": " Mạc\", .giaThuyet, [\"pb.t",
+   "mo_ta": "mốc trungHauTron tri xacLap->giaThuyet",
+   "khoa": "trungHauTron",
+   "id": "D4-023"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 250,
+   "cu": "g 1541, tri := .xacLap,\n    chon := so",
+   "moi": "g 1541, tri := .giaThuyet,\n    chon := so",
+   "mo_ta": "mốc moc.mac.mat tri xacLap->giaThuyet",
+   "khoa": "moc.mac.mat",
+   "id": "D4-024"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 334,
+   "cu": "ốc vương\" 1267) 1267 1267 .viet\n\nexa",
+   "moi": "ốc vương\" 1267) 1266 1267 .viet\n\nexa",
+   "mo_ta": "lời chép x tu -1",
+   "khoa": "x",
+   "id": "D4-025"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 257,
+   "cu": ", 1556, 1556, \"Trịnh",
+   "moi": ", 1556, 1555, \"Trịnh",
+   "mo_ta": "mốc anhTongLen den -1",
+   "khoa": "anhTongLen",
+   "id": "D4-027"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 152,
+   "cu": "hTac 1285) 1285 1285 .viet,\n  -- pho",
+   "moi": "hTac 1285) 1285 1284 .viet,\n  -- pho",
+   "mo_ta": "lời chép lc.itt.hang.cm den -1",
+   "khoa": "lc.itt.hang.cm",
+   "id": "D4-028"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 268,
+   "cu": "⟨\"coiMat\", 1584, 1584, \"Trịnh Cối mất ở đất Mạc\", .xacLap, [\"pb.coiMat\"], [mat trinhCoi]⟩,",
+   "moi": "⟨\"coiMat\", 1584, 1584, \"Trịnh Cối mất ở đất Mạc\", .xacLap, [\"pb.coiMat\"], [mat trinhCoi]⟩,\n  ⟨\"coiMat\", 1584, 1584, \"Trịnh Cối mất ở đất Mạc\", .xacLap, [\"pb.coiMat\"], [mat trinhCoi]⟩,",
+   "mo_ta": "nhân đôi mốc coiMat",
+   "khoa": "coiMat",
+   "id": "D4-029"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 263,
+   "cu": "[song trinhCoi, song trinhTung, tacNhan trinhCoi]⟩",
+   "moi": "[song trinhTung, tacNhan trinhCoi]⟩",
+   "mo_ta": "mốc coiHangMac bớt ràng buộc song trinhCoi",
+   "khoa": "coiHangMac",
+   "id": "D4-030"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 270,
+   "cu": "⟨\"nbkMat\", 1585, 1585, \"Nguyễn Bỉnh Khiêm mất\", .giaThuyet, [\"pb.nbkMat.wiki\"], [mat nguyenBinhKhiem]⟩,",
+   "moi": "",
+   "mo_ta": "bỏ mốc nbkMat",
+   "khoa": "nbkMat",
+   "id": "D4-032"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 246,
+   "cu": "chon := some \"lc.itt.annam.1286.tt\",",
+   "moi": "",
+   "mo_ta": "mốc moc.itt.annam bỏ chọn dị bản",
+   "khoa": "moc.itt.annam",
+   "id": "D4-033"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 371,
+   "cu": ".xuatQuan 1557) 1557 1557 .viet,\n  -",
+   "moi": ".xuatQuan 1557) 1558 1557 .viet,\n  -",
+   "mo_ta": "lời chép lc.v9.037 tu +1",
+   "khoa": "lc.v9.037",
+   "id": "D4-051"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 497,
+   "cu": "\"\n    (.mat phanNgan 1600) 1600 1600 .viet,\n  -- lc.v9.080: DNTL 卷01",
+   "moi": "\"\n    (.mat phanNgan 1600) 1600 1599 .viet,\n  -- lc.v9.080: DNTL 卷01",
+   "mo_ta": "lời chép lc.v9.079 den -1",
+   "khoa": "lc.v9.079",
+   "id": "D4-052"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 248,
+   "cu": "[mat nguyenKim, tacNhan nguyenKim, tacNhan trungHauHau, trucTiepDuyNhat trungHauHau \"pb.duaDoc\"]⟩",
+   "moi": "[mat nguyenKim, tacNhan trungHauHau, trucTiepDuyNhat trungHauHau \"pb.duaDoc\"]⟩",
+   "mo_ta": "mốc nguyenKimMat bớt ràng buộc tacNhan nguyenKim",
+   "khoa": "nguyenKimMat",
+   "id": "D4-036"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 235,
+   "cu": "yBinh\", 1516, 1516, ",
+   "moi": "yBinh\", 1515, 1516, ",
+   "mo_ta": "mốc tranCaoDayBinh tu -1",
+   "khoa": "tranCaoDayBinh",
+   "id": "D4-037"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 248,
+   "cu": "c 1287, tri := .xacLap },\n  { ma := \"m",
+   "moi": "c 1287, tri := .giaThuyet },\n  { ma := \"m",
+   "mo_ta": "mốc moc.itt.theoQuan tri xacLap->giaThuyet",
+   "khoa": "moc.itt.theoQuan",
+   "id": "D4-038"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 289,
+   "cu": "[mat ngocBao]⟩",
+   "moi": "[]⟩",
+   "mo_ta": "mốc ngocBaoMat bớt ràng buộc mat ngocBao",
+   "khoa": "ngocBaoMat",
+   "id": "D4-039"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 286,
+   "cu": "yThay\", 1630, 1631, ",
+   "moi": "yThay\", 1631, 1631, ",
+   "mo_ta": "mốc luyThay tu +1",
+   "khoa": "luyThay",
+   "id": "D4-040"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 280,
+   "cu": "m1600\", 1600, 1600, ",
+   "moi": "m1600\", 1601, 1600, ",
+   "mo_ta": "mốc hoangVeNam1600 tu +1",
+   "khoa": "hoangVeNam1600",
+   "id": "D4-042"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 259,
+   "cu": "ấn Thuận Hóa\", .xacLap,\n    [\"pb.hoang",
+   "moi": "ấn Thuận Hóa\", .giaThuyet,\n    [\"pb.hoang",
+   "mo_ta": "mốc hoangVaoNam tri xacLap->giaThuyet",
+   "khoa": "hoangVaoNam",
+   "id": "D4-044"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 252,
+   "cu": ", 1548, 1548, \"Lê Tr",
+   "moi": ", 1548, 1549, \"Lê Tr",
+   "mo_ta": "mốc trangTongMat den +1",
+   "khoa": "trangTongMat",
+   "id": "D4-045"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 193,
+   "cu": "0) 1540 1540 .minh\n ",
+   "moi": "0) 1540 1541 .minh\n ",
+   "mo_ta": "lời chép lc.mac.hang.1540.minh den +1",
+   "khoa": "lc.mac.hang.1540.minh",
+   "id": "D4-046"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 183,
+   "cu": "oan-thu:本紀卷之十六.txt:86\" \"八月二十二日莫登庸卒\"\n    (.mat macDangDung 1541) 1541 1541 .viet,\n  lc \"lc.mac.mat.1541.cm\" \"cuong-muc\" \"cuong-muc:正編",
+   "moi": "oan-thu:本紀卷之十六.txt:86\" \"八月二十二日莫登庸卒\"\n    (.mat macDangDung 1541) 1542 1541 .viet,\n  lc \"lc.mac.mat.1541.cm\" \"cuong-muc\" \"cuong-muc:正編",
+   "mo_ta": "lời chép lc.mac.mat.1541.tt tu +1",
+   "khoa": "lc.mac.mat.1541.tt",
+   "id": "D4-047"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 244,
+   "cu": "⟨\"tayDoHang\", 1543, 1543, \"Trung Hậu hầu dẫn con em ra hàng ở Tây Đô\", .xacLap, [\"pb.tayDoHang\", \"pb.tayDo.cm\"],\n    [tacNhan trungHauHau]⟩,",
+   "moi": "",
+   "mo_ta": "bỏ mốc tayDoHang",
+   "khoa": "tayDoHang",
+   "id": "D4-048"
+  },
+  {
+   "lop": "D4",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 211,
+   "cu": "6) 1516 1516 .minh\n ",
+   "moi": "6) 1516 1515 .minh\n ",
+   "mo_ta": "lời chép lc.cao.dong.minh den -1",
+   "khoa": "lc.cao.dong.minh",
+   "id": "D4-050"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 48,
+   "cu": "Thu => \"鎭守\" | .dun",
+   "moi": "Thu => \"鎭\" | .dun",
+   "mo_ta": "tên địa lý cắt chữ cuối 鎭守",
+   "khoa": "鎭守",
+   "id": "D7-001"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 58,
+   "cu": "和榮\" => \"Hòa Vang\"\n  | \"延",
+   "moi": "和榮\" => \"\"\n  | \"延",
+   "mo_ta": "tên đọc 和榮 rỗng",
+   "khoa": "和榮",
+   "id": "D7-002"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 165,
+   "cu": "[\"Hòa Vang\", \"Điện Bàn\", \"Quảng Nam\"]",
+   "moi": "[\"Hòa Vang\", \"Quảng Nam\"]",
+   "mo_ta": "danh sách bớt \"Điện Bàn\"",
+   "khoa": "\"Hòa Vang\"",
+   "id": "D7-003"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 59,
+   "cu": "Diên Khánh",
+   "moi": "",
+   "mo_ta": "tên đọc 延慶 rỗng",
+   "khoa": "延慶",
+   "id": "D7-004"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 45,
+   "cu": "愛子江",
+   "moi": "愛子",
+   "mo_ta": "tên địa lý cắt chữ cuối 愛子江",
+   "khoa": "愛子江",
+   "id": "D7-005"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 80,
+   "cu": "hc.db\", 1604,\n  nhom",
+   "moi": "hc.db\", 1603,\n  nhom",
+   "mo_ta": "năm hc.db -1",
+   "khoa": "hc.db",
+   "id": "D7-006"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 33,
+   "cu": "some \"hoangVeNam1600\"",
+   "moi": "none",
+   "mo_ta": "bỏ địa điểm hoangVeNam1600",
+   "khoa": "hoangVeNam1600",
+   "id": "D7-007"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 32,
+   "cu": "Khang Lộc",
+   "moi": "",
+   "mo_ta": "tên đọc 康祿 rỗng",
+   "khoa": "康祿",
+   "id": "D7-008"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 57,
+   "cu": "An Nông",
+   "moi": "",
+   "mo_ta": "tên đọc 安農 rỗng",
+   "khoa": "安農",
+   "id": "D7-009"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 44,
+   "cu": "愛子〈社名",
+   "moi": "愛子〈社",
+   "mo_ta": "tên địa lý cắt chữ cuối 愛子〈社名",
+   "khoa": "愛子〈社名",
+   "id": "D7-010"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 36,
+   "cu": "Vũ Xương",
+   "moi": "",
+   "mo_ta": "tên đọc 武昌 rỗng",
+   "khoa": "武昌",
+   "id": "D7-011"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 31,
+   "cu": "肇豐\" => \"Triệu Phong\"\n  | \"康",
+   "moi": "肇豐\" => \"\"\n  | \"康",
+   "mo_ta": "tên đọc 肇豐 rỗng",
+   "khoa": "肇豐",
+   "id": "D7-012"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 49,
+   "cu": "次于",
+   "moi": "次",
+   "mo_ta": "tên địa lý cắt chữ cuối 次于",
+   "khoa": "次于",
+   "id": "D7-013"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 50,
+   "cu": "Bình Sơn",
+   "moi": "",
+   "mo_ta": "tên đọc 平山 rỗng",
+   "khoa": "平山",
+   "id": "D7-014"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 77,
+   "cu": "[\"平山\", \"慕華\", \"義江\"]",
+   "moi": "[\"平山\", \"慕華\"]",
+   "mo_ta": "danh sách bớt \"義江\"",
+   "khoa": "\"平山\"",
+   "id": "D7-015"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 50,
+   "cu": "由海道",
+   "moi": "由海",
+   "mo_ta": "tên địa lý cắt chữ cuối 由海道",
+   "khoa": "由海道",
+   "id": "D7-016"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 37,
+   "cu": "Hải Lăng",
+   "moi": "",
+   "mo_ta": "tên đọc 海陵 rỗng",
+   "khoa": "海陵",
+   "id": "D7-017"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 42,
+   "cu": "Thuận Bình",
+   "moi": "",
+   "mo_ta": "tên đọc 順平 rỗng",
+   "khoa": "順平",
+   "id": "D7-018"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 197,
+   "cu": "[\"Lê Giang\", \"Thăng Hoa\", \"Quảng Nam\"]",
+   "moi": "[\"Lê Giang\", \"Thăng Hoa\"]",
+   "mo_ta": "danh sách bớt \"Quảng Nam\"",
+   "khoa": "\"Lê Giang\"",
+   "id": "D7-019"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 60,
+   "cu": "Phú Châu",
+   "moi": "",
+   "mo_ta": "tên đọc 富洲 rỗng",
+   "khoa": "富洲",
+   "id": "D7-020"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 48,
+   "cu": "Hà Đông",
+   "moi": "",
+   "mo_ta": "tên đọc 河東 rỗng",
+   "khoa": "河東",
+   "id": "D7-021"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 118,
+   "cu": "\"廣南\" == [\"奠磐\"] &&\n    ",
+   "moi": "\"廣南\" == [] &&\n    ",
+   "mo_ta": "danh sách bớt \"奠磐\"",
+   "khoa": "\"奠磐\"",
+   "id": "D7-022"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 72,
+   "cu": "[\"武昌\", \"海陵\", \"廣田\",\n    \"香茶\", \"富榮\", \"奠磐\"]",
+   "moi": "[\"武昌\", \"海陵\", \"廣田\", \"香茶\", \"富榮\"]",
+   "mo_ta": "danh sách bớt \"奠磐\"",
+   "khoa": "\"武昌\"",
+   "id": "D7-023"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 49,
+   "cu": "Hy Giang",
+   "moi": "",
+   "mo_ta": "tên đọc 熙江 rỗng",
+   "khoa": "熙江",
+   "id": "D7-024"
+  },
+  {
+   "lop": "D7",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 83,
+   "cu": "[\"新福\", \"安農\",\n    \"和榮\", \"延慶\", \"富洲\"]",
+   "moi": "[\"新福\", \"和榮\", \"延慶\", \"富洲\"]",
+   "mo_ta": "danh sách bớt \"安農\"",
+   "khoa": "\"新福\"",
+   "id": "D7-025"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 385,
+   "cu": "ains ·) && !(truoc",
+   "moi": "ains ·) || !(truoc",
+   "mo_ta": "luatChoCanChi toán tử &&->||",
+   "khoa": "lean/Tram/BangChung.lean:luatChoCanChi",
+   "id": "L-001"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 120,
+   "cu": "a.soNam ≤ b.bat +",
+   "moi": "a.soNam < b.bat +",
+   "mo_ta": "luatLienMach toán tử ≤-><",
+   "khoa": "lean/Tram/LichPhap.lean:luatLienMach",
+   "id": "L-002"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 585,
+   "cu": "r (·.ma == \"nguyen",
+   "moi": "r (·.ma != \"nguyen",
+   "mo_ta": "banSaoMoc toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:banSaoMoc",
+   "id": "L-005"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 521,
+   "cu": "phatBieu.any fun k =",
+   "moi": "phatBieu.all fun k =",
+   "mo_ta": "mocChuaSoCap toán tử .any->.all",
+   "khoa": "lean/Tram/BangChung.lean:mocChuaSoCap",
+   "id": "L-006"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 127,
+   "cu": "r (·.ma == l.pb) w",
+   "moi": "r (·.ma != l.pb) w",
+   "mo_ta": "kiemLo toán tử ==->!=",
+   "khoa": "lean/Tram/DonVi.lean:kiemLo",
+   "id": "L-007"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 133,
+   "cu": "y (·.pb == k)) ⟨\"t",
+   "moi": "y (·.pb != k)) ⟨\"t",
+   "mo_ta": "nhap toán tử ==->!=",
+   "khoa": "lean/Tram/DonVi.lean:nhap",
+   "id": "L-008"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 530,
+   "cu": "if v.ai == p then ",
+   "moi": "if v.ai != p then ",
+   "mo_ta": "nvSai toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:nvSai",
+   "id": "L-009"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 345,
+   "cu": "oString != ma then",
+   "moi": "oString == ma then",
+   "mo_ta": "luatMa toán tử !=->==",
+   "khoa": "lean/Tram/BangChung.lean:luatMa",
+   "id": "L-012"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 563,
+   "cu": "then f m else m)).any\n    (·.ma == \"uong:khuyetNam\")\n\nexample : th",
+   "moi": "then f m else m)).any\n    (·.ma != \"uong:khuyetNam\")\n\nexample : th",
+   "mo_ta": "thuUong toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:thuUong",
+   "id": "L-013"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/CanChi.lean",
+   "dong": 153,
+   "cu": "e (hi + 1 - lo)).",
+   "moi": "e (hi + 0 - lo)).",
+   "mo_ta": "namCanChi ngưỡng 1->0",
+   "khoa": "lean/Tram/LichPhap.lean:namCanChi",
+   "id": "L-017"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 370,
+   "cu": ":' || c == ';' || ",
+   "moi": ":' || c != ';' || ",
+   "mo_ta": "canChiTrongCho toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:canChiTrongCho",
+   "id": "L-018"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 71,
+   "cu": "ength > 1 && g.no",
+   "moi": "ength > 2 && g.no",
+   "mo_ta": "cacLuatDiaLy ngưỡng 1->2",
+   "khoa": "lean/Tram/DiaLy.lean:cacLuatDiaLy",
+   "id": "L-061"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 116,
+   "cu": "mMuc == 1570 && l.ds",
+   "moi": "mMuc == 1571 && l.ds",
+   "mo_ta": "khopVan ngưỡng 1570->1571",
+   "khoa": "lean/Tram/DonVi.lean:khopVan",
+   "id": "L-022"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 133,
+   "cu": "&& rt m && rt g th",
+   "moi": "&& rt m || rt g th",
+   "mo_ta": "luatSongSong toán tử &&->||",
+   "khoa": "lean/Tram/LichPhap.lean:luatSongSong",
+   "id": "L-023"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 273,
+   "cu": "& s.nam ≤ l.namDe",
+   "moi": "& s.nam < l.namDe",
+   "mo_ta": "luatLoiChepCauTruc toán tử ≤-><",
+   "khoa": "lean/Tram/LoiChep.lean:luatLoiChepCauTruc",
+   "id": "L-025"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 364,
+   "cu": "nhungB (!p.cho.tr",
+   "moi": "nhungB (p.cho.tr",
+   "mo_ta": "luatPhatBieu toán tử !->∅",
+   "khoa": "lean/Tram/BangChung.lean:luatPhatBieu",
+   "id": "L-026"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 421,
+   "cu": " 2 &&\n        ps.any (fun p => p.ma ",
+   "moi": " 2 &&\n        ps.all (fun p => p.ma ",
+   "mo_ta": "luatMoc toán tử .any->.all",
+   "khoa": "lean/Tram/BangChung.lean:luatMoc",
+   "id": "L-029"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 311,
+   "cu": " (s.cum == \"\" || c",
+   "moi": " (s.cum != \"\" || c",
+   "mo_ta": "luatLoiChepTho toán tử ==->!=",
+   "khoa": "lean/Tram/LoiChep.lean:luatLoiChepTho",
+   "id": "L-030"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 88,
+   "cu": " (·.han == han)\n\nd",
+   "moi": " (·.han != han)\n\nd",
+   "mo_ta": "Lo.tra toán tử ==->!=",
+   "khoa": "lean/Tram/DonVi.lean:Lo.tra",
+   "id": "L-031"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 38,
+   "cu": "gThuyen || p.tu !=",
+   "moi": "gThuyen && p.tu !=",
+   "mo_ta": "GhiDiaLy.namSuKien toán tử ||->&&",
+   "khoa": "lean/Tram/DiaLy.lean:GhiDiaLy.namSuKien",
+   "id": "L-032"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 74,
+   "cu": "? (·.ma == m)\n\ndef phatBieu",
+   "moi": "? (·.ma != m)\n\ndef phatBieu",
+   "mo_ta": "traNguon toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:traNguon",
+   "id": "L-034"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Calendar.lean",
+   "dong": 209,
+   "cu": ".size < 8 then no",
+   "moi": ".size < 9 then no",
+   "mo_ta": "lichTuTsv ngưỡng 8->9",
+   "khoa": "lean/Tram/LichPhap.lean:lichTuTsv",
+   "id": "L-063"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 100,
+   "cu": " d.tren == some ph",
+   "moi": " d.tren != some ph",
+   "mo_ta": "cum toán tử ==->!=",
+   "khoa": "lean/Tram/DonVi.lean:cum",
+   "id": "L-040"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 145,
+   "cu": ".namMuc == n)).bin",
+   "moi": ".namMuc != n)).bin",
+   "mo_ta": "traNam toán tử ==->!=",
+   "khoa": "lean/Tram/DonVi.lean:traNam",
+   "id": "L-042"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 42,
+   "cu": "f 1 ≤ k && k ≤ nh.",
+   "moi": "f 1 ≤ k || k ≤ nh.",
+   "mo_ta": "namTheoNienHieu toán tử &&->||",
+   "khoa": "lean/Tram/LichPhap.lean:namTheoNienHieu",
+   "id": "L-043"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 92,
+   "cu": "c.toNat ≤ 0x9FFF)",
+   "moi": "c.toNat < 0x9FFF)",
+   "mo_ta": "laHanTu toán tử ≤-><",
+   "khoa": "lean/Tram/LoiChep.lean:laHanTu",
+   "id": "L-044"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 225,
+   "cu": "De.khoa == k)\n    ",
+   "moi": "De.khoa != k)\n    ",
+   "mo_ta": "dibanCua toán tử ==->!=",
+   "khoa": "lean/Tram/LoiChep.lean:dibanCua",
+   "id": "L-045"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Life.lean",
+   "dong": 94,
+   "cu": ".coThat && v.sinh.",
+   "moi": ".coThat || v.sinh.",
+   "mo_ta": "luatKhoangSong toán tử &&->||",
+   "khoa": "lean/Tram/NhanVat.lean:luatKhoangSong",
+   "id": "L-047"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Chronicles.lean",
+   "dong": 287,
+   "cu": "(·.khoa == m.menhD",
+   "moi": "(·.khoa != m.menhD",
+   "mo_ta": "luatMocLC toán tử ==->!=",
+   "khoa": "lean/Tram/LoiChep.lean:luatMocLC",
+   "id": "L-049"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Life.lean",
+   "dong": 81,
+   "cu": ".any",
+   "moi": ".all",
+   "mo_ta": "laNguoiThat toán tử .any->.all",
+   "khoa": "lean/Tram/NhanVat.lean:laNguoiThat",
+   "id": "L-051"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 74,
+   "cu": "   m.tu ≤ p.tu &&",
+   "moi": "   m.tu < p.tu &&",
+   "mo_ta": "kiemDiaLy toán tử ≤-><",
+   "khoa": "lean/Tram/DiaLy.lean:kiemDiaLy",
+   "id": "L-052"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Life.lean",
+   "dong": 79,
+   "cu": "? (·.ai == p)\n\ndef",
+   "moi": "? (·.ai != p)\n\ndef",
+   "mo_ta": "tra toán tử ==->!=",
+   "khoa": "lean/Tram/NhanVat.lean:tra",
+   "id": "L-055"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Evidence.lean",
+   "dong": 440,
+   "cu": "? (·.ai == p)\n  le",
+   "moi": "? (·.ai != p)\n  le",
+   "mo_ta": "luatRangBuoc toán tử ==->!=",
+   "khoa": "lean/Tram/BangChung.lean:luatRangBuoc",
+   "id": "L-056"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 106,
+   "cu": "ins ']' && s.lengt",
+   "moi": "ins ']' || s.lengt",
+   "mo_ta": "namTrongDong toán tử &&->||",
+   "khoa": "lean/Tram/LichPhap.lean:namTrongDong",
+   "id": "L-059"
+  },
+  {
+   "lop": "L",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 72,
+   "cu": "cHuyen || g.noi == [.xaAiTu, .vuXu",
+   "moi": "cHuyen || g.noi != [.xaAiTu, .vuXu",
+   "mo_ta": "cacLuatDiaLy toán tử ==->!=",
+   "khoa": "lean/Tram/DiaLy.lean:cacLuatDiaLy",
+   "id": "L-065"
+  },
+  {
+   "lop": "G",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Report.lean",
+   "dong": 382,
+   "cu": "t.tang == .khuVuc",
+   "moi": "false",
+   "mo_ta": "điều kiện t.tang == .khuVuc thành false",
+   "khoa": "if@382",
+   "id": "G-021"
+  },
+  {
+   "lop": "G",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Report.lean",
+   "dong": 306,
+   "cu": "t.tang == .khuVuc",
+   "moi": "true",
+   "mo_ta": "điều kiện t.tang == .khuVuc thành true",
+   "khoa": "if@306",
+   "id": "G-005"
+  },
+  {
+   "lop": "G",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Report.lean",
+   "dong": 133,
+   "cu": "nh.cum == \"\"",
+   "moi": "true",
+   "mo_ta": "điều kiện nh.cum == \"\" thành true",
+   "khoa": "if@133",
+   "id": "G-023"
+  },
+  {
+   "lop": "G",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Report.lean",
+   "dong": 139,
+   "cu": "nh.cum == \"\"",
+   "moi": "false",
+   "mo_ta": "điều kiện nh.cum == \"\" thành false",
+   "khoa": "if@139",
+   "id": "G-010"
+  },
+  {
+   "lop": "G",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Report.lean",
+   "dong": 45,
+   "cu": "← fp.isDir",
+   "moi": "false",
+   "mo_ta": "điều kiện ← fp.isDir thành false",
+   "khoa": "if@45",
+   "id": "G-019"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 13581,
+   "spec": {
+    "thao": "xoa",
+    "dong": 13580
+   },
+   "mo_ta": "tầng thô xoa dòng 13581",
+   "khoa": "tsv:xoa",
+   "id": "T-001"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 31615,
+   "spec": {
+    "thao": "nhan",
+    "dong": 31614
+   },
+   "mo_ta": "tầng thô nhan dòng 31615",
+   "khoa": "tsv:nhan",
+   "id": "T-002"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 24010,
+   "spec": {
+    "thao": "hoan",
+    "dong": 24009,
+    "voi": 24010
+   },
+   "mo_ta": "tầng thô hoan dòng 24010",
+   "khoa": "tsv:hoan",
+   "id": "T-003"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 71302,
+   "spec": {
+    "thao": "nam+1",
+    "dong": 71301
+   },
+   "mo_ta": "tầng thô nam+1 dòng 71302",
+   "khoa": "tsv:nam+1",
+   "id": "T-004"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 45433,
+   "spec": {
+    "thao": "nam-1",
+    "dong": 45432
+   },
+   "mo_ta": "tầng thô nam-1 dòng 45433",
+   "khoa": "tsv:nam-1",
+   "id": "T-005"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 53334,
+   "spec": {
+    "thao": "kieu",
+    "dong": 53333
+   },
+   "mo_ta": "tầng thô kieu dòng 53334",
+   "khoa": "tsv:kieu",
+   "id": "T-006"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 71034,
+   "spec": {
+    "thao": "sha1",
+    "dong": 71033
+   },
+   "mo_ta": "tầng thô sha1 dòng 71034",
+   "khoa": "tsv:sha1",
+   "id": "T-007"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 6734,
+   "spec": {
+    "thao": "van",
+    "dong": 6733
+   },
+   "mo_ta": "tầng thô van dòng 6734",
+   "khoa": "tsv:van",
+   "id": "T-008"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 68205,
+   "spec": {
+    "thao": "xoa",
+    "dong": 68204
+   },
+   "mo_ta": "tầng thô xoa dòng 68205",
+   "khoa": "tsv:xoa",
+   "id": "T-009"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 54891,
+   "spec": {
+    "thao": "nhan",
+    "dong": 54890
+   },
+   "mo_ta": "tầng thô nhan dòng 54891",
+   "khoa": "tsv:nhan",
+   "id": "T-010"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 19507,
+   "spec": {
+    "thao": "hoan",
+    "dong": 19506,
+    "voi": 19507
+   },
+   "mo_ta": "tầng thô hoan dòng 19507",
+   "khoa": "tsv:hoan",
+   "id": "T-011"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 64640,
+   "spec": {
+    "thao": "nam+1",
+    "dong": 64639
+   },
+   "mo_ta": "tầng thô nam+1 dòng 64640",
+   "khoa": "tsv:nam+1",
+   "id": "T-012"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 30305,
+   "spec": {
+    "thao": "nam-1",
+    "dong": 30304
+   },
+   "mo_ta": "tầng thô nam-1 dòng 30305",
+   "khoa": "tsv:nam-1",
+   "id": "T-013"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 44140,
+   "spec": {
+    "thao": "kieu",
+    "dong": 44139
+   },
+   "mo_ta": "tầng thô kieu dòng 44140",
+   "khoa": "tsv:kieu",
+   "id": "T-014"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 29578,
+   "spec": {
+    "thao": "sha1",
+    "dong": 29577
+   },
+   "mo_ta": "tầng thô sha1 dòng 29578",
+   "khoa": "tsv:sha1",
+   "id": "T-015"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 17192,
+   "spec": {
+    "thao": "van",
+    "dong": 17191
+   },
+   "mo_ta": "tầng thô van dòng 17192",
+   "khoa": "tsv:van",
+   "id": "T-016"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 11007,
+   "spec": {
+    "thao": "xoa",
+    "dong": 11006
+   },
+   "mo_ta": "tầng thô xoa dòng 11007",
+   "khoa": "tsv:xoa",
+   "id": "T-017"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 69128,
+   "spec": {
+    "thao": "nhan",
+    "dong": 69127
+   },
+   "mo_ta": "tầng thô nhan dòng 69128",
+   "khoa": "tsv:nhan",
+   "id": "T-018"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 800,
+   "spec": {
+    "thao": "hoan",
+    "dong": 799,
+    "voi": 800
+   },
+   "mo_ta": "tầng thô hoan dòng 800",
+   "khoa": "tsv:hoan",
+   "id": "T-019"
+  },
+  {
+   "lop": "T",
+   "kieu": "tsv",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/records/records.tsv",
+   "dong": 66939,
+   "spec": {
+    "thao": "nam+1",
+    "dong": 66938
+   },
+   "mo_ta": "tầng thô nam+1 dòng 66939",
+   "khoa": "tsv:nam+1",
+   "id": "T-020"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/sources/kanripo/KR2k0008.txt",
+   "dong": 145,
+   "spec": {
+    "thao": "lat-chu-so",
+    "dong": 145
+   },
+   "mo_ta": "nguồn kanripo/KR2k0008.txt dòng 145 lật chữ số",
+   "khoa": "nguon-ref",
+   "id": "T-036"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/sources/kanripo/KR2l0010.txt",
+   "dong": 608,
+   "spec": {
+    "thao": "lat-chu-so",
+    "dong": 608
+   },
+   "mo_ta": "nguồn kanripo/KR2l0010.txt dòng 608 lật chữ số",
+   "khoa": "nguon-ref",
+   "id": "T-037"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/sources/kanripo/KR2b0037.txt",
+   "dong": 1471,
+   "spec": {
+    "thao": "lat-chu-so",
+    "dong": 1471
+   },
+   "mo_ta": "nguồn kanripo/KR2b0037.txt dòng 1471 lật chữ số",
+   "khoa": "nguon-ref",
+   "id": "T-038"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/sources/kanripo/KR2i0020.txt",
+   "dong": 74,
+   "spec": {
+    "thao": "lat-chu-so",
+    "dong": 74
+   },
+   "mo_ta": "nguồn kanripo/KR2i0020.txt dòng 74 lật chữ số",
+   "khoa": "nguon-ref",
+   "id": "T-039"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/sources/kanripo/KR2d0017.txt",
+   "dong": 418,
+   "spec": {
+    "thao": "lat-chu-so",
+    "dong": 418
+   },
+   "mo_ta": "nguồn kanripo/KR2d0017.txt dòng 418 lật chữ số",
+   "khoa": "nguon-ref",
+   "id": "T-040"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 27,
+   "spec": {
+    "thao": "xoa",
+    "dong": 26
+   },
+   "mo_ta": "văn hóa bỏ dòng 27",
+   "khoa": "vanhoa",
+   "id": "T-026"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 34,
+   "spec": {
+    "thao": "xoa",
+    "dong": 33
+   },
+   "mo_ta": "văn hóa bỏ dòng 34",
+   "khoa": "vanhoa",
+   "id": "T-027"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 25,
+   "spec": {
+    "thao": "xoa",
+    "dong": 24
+   },
+   "mo_ta": "văn hóa bỏ dòng 25",
+   "khoa": "vanhoa",
+   "id": "T-028"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 12,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 11,
+    "cot": 5
+   },
+   "mo_ta": "văn hóa cột nam_som_nhat +1 dòng 12",
+   "khoa": "vanhoa",
+   "id": "T-029"
+  },
+  {
+   "lop": "T",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 11,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 10,
+    "cot": 5
+   },
+   "mo_ta": "văn hóa cột nam_som_nhat +1 dòng 11",
+   "khoa": "vanhoa",
+   "id": "T-030"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 126,
+   "cu": "let dong := if r.dong ≥ 1 then [] else [s!\"banGhiDongKhongHopLe:{r.ma}\"]",
+   "moi": "let dong : List String := []",
+   "mo_ta": "bỏ kiểm dòng hợp lệ",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-001"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 118,
+   "cu": "let kieu := if kieuBiet.contains r.kieuMuc then [] else [s!\"banGhiKieu:{r.ma}: '{r.kieuMuc}'\"]",
+   "moi": "let kieu : List String := []",
+   "mo_ta": "bỏ kiểm kiểu mức",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-002"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 129,
+   "cu": "let lo := if loaiBiet.contains r.loai then [] else [s!\"banGhiLoai:{r.ma}: '{r.loai}'\"]",
+   "moi": "let lo : List String := []",
+   "mo_ta": "bỏ kiểm loại",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-003"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 124,
+   "cu": "(if namOk a && namOk b then [] else [s!\"banGhiNamNgoaiKhoang:{r.ma}\"])",
+   "moi": "([] : List String)",
+   "mo_ta": "bỏ kiểm năm ngoài khoảng",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-004"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 153,
+   "cu": "if r.dong ≤ d0 then loi := loi.push s!\"banGhiThuTu:{r.ma}\"",
+   "moi": "if r.dong < d0 then loi := loi.push s!\"banGhiThuTu:{r.ma}\"",
+   "mo_ta": "thứ tự dòng: ≤ thành <",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-005"
+  },
+  {
+   "lop": "TR",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/RawLayer.lean",
+   "dong": 139,
+   "cu": "if thay.contains r.ma then loi := loi.push s!\"banGhiTrung:{r.ma}\"",
+   "moi": "if false then loi := loi.push s!\"banGhiTrung:{r.ma}\"",
+   "mo_ta": "bỏ kiểm mã trùng",
+   "khoa": "TR:TangTho.lean",
+   "id": "TR-006"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 166,
+   "cu": "if nChu < 6 then",
+   "moi": "if nChu < 0 then",
+   "mo_ta": "câu trích quá ngắn: không báo",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-001"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 170,
+   "cu": "if mucs.isEmpty then",
+   "moi": "if false then",
+   "mo_ta": "bỏ báo trích không có trong nguyên văn",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-002"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 172,
+   "cu": "else if k == KieuMuc.khong || mucs.all (hopNam p.tu p.den) then []",
+   "moi": "else if mucs.all (hopNam p.tu p.den) then []",
+   "mo_ta": "bỏ nhánh kiểu khong",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-003"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 154,
+   "cu": "| some (.nam y) => decide (tu ≤ y ∧ y ≤ den)",
+   "moi": "| some (.nam y) => decide (tu < y ∧ y ≤ den)",
+   "mo_ta": "năm khai: cận dưới ≤ thành <",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-004"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 153,
+   "cu": "| some (.canChi c) => (List.range (den + 1 - tu)).any fun i => canChiHan (tu + i) == c",
+   "moi": "| some (.canChi c) => (List.range (den + 1 - tu)).all fun i => canChiHan (tu + i) == c",
+   "mo_ta": "can chi: any thành all",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-005"
+  },
+  {
+   "lop": "DC",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 64,
+   "cu": "if s == \"元\" then some 1",
+   "moi": "if s == \"元\" then some 2",
+   "mo_ta": "số 元 đọc thành 2",
+   "khoa": "DC:DoiChieu.lean",
+   "id": "DC-006"
+  },
+  {
+   "lop": "LP",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 47,
+   "cu": "if 1 ≤ k && k ≤ nh.soNam then some (nh.bat + k - 1) else none",
+   "moi": "if 1 ≤ k && k ≤ nh.soNam + 1 then some (nh.bat + k - 1) else none",
+   "mo_ta": "niên hiệu: vượt số năm một năm",
+   "khoa": "LP:LichPhap.lean",
+   "id": "LP-001"
+  },
+  {
+   "lop": "LP",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/LeapMonths.lean",
+   "dong": 228,
+   "cu": "if ds.length == 77 && phu then [] else",
+   "moi": "if ds.length == 77 then [] else",
+   "mo_ta": "bảng tháng nhuận: bỏ kiểm trùng năm",
+   "khoa": "LP:LichPhap.lean",
+   "id": "LP-002"
+  },
+  {
+   "lop": "LP",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/LeapMonths.lean",
+   "dong": 233,
+   "cu": "if 1 ≤ t && t ≤ 12 && d.tep != \"\" && d.dong > 0 then []",
+   "moi": "if 1 ≤ t && t ≤ 12 && d.dong > 0 then []",
+   "mo_ta": "bỏ kiểm tệp nguồn tháng nhuận",
+   "khoa": "LP:LichPhap.lean",
+   "id": "LP-003"
+  },
+  {
+   "lop": "LP",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Calendar.lean",
+   "dong": 171,
+   "cu": "if t == 0 || t > 12 then \"\" else",
+   "moi": "if t == 0 then \"\" else",
+   "mo_ta": "tháng 13 không bị loại",
+   "khoa": "LP:LichPhap.lean",
+   "id": "LP-004"
+  },
+  {
+   "lop": "LP",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/EraNames.lean",
+   "dong": 133,
+   "cu": "if b.thangBat == 0 then a.bat + a.soNam == b.bat",
+   "moi": "if b.thangBat == 0 then a.bat + a.soNam + 1 == b.bat",
+   "mo_ta": "niên hiệu liền mạch lệch một năm",
+   "khoa": "LP:LichPhap.lean",
+   "id": "LP-005"
+  },
+  {
+   "lop": "NN",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/language/banned-words.tsv",
+   "dong": 103,
+   "spec": {
+    "thao": "xoa",
+    "dong": 102
+   },
+   "mo_ta": "tu-cam.tsv bỏ dòng 103",
+   "khoa": "NN:xoa",
+   "id": "NN-007"
+  },
+  {
+   "lop": "VH",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/culture/culture-catalog.tsv",
+   "dong": 2,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 1,
+    "cot": 5
+   },
+   "mo_ta": "danh-muc-van-hoa.tsv cột nam_som_nhat +1 dòng 2",
+   "khoa": "VH:cot+1",
+   "id": "VH-005"
+  },
+  {
+   "lop": "TN",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/names/names.tsv",
+   "dong": 48,
+   "spec": {
+    "thao": "xoa",
+    "dong": 47
+   },
+   "mo_ta": "ten-nguoi.tsv bỏ dòng 48",
+   "khoa": "TN:xoa",
+   "id": "TN-005"
+  },
+  {
+   "lop": "TN",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/names/names.tsv",
+   "dong": 2,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 1,
+    "cot": 4
+   },
+   "mo_ta": "ten-nguoi.tsv cột nam_tu +1 dòng 2",
+   "khoa": "TN:cot+1",
+   "id": "TN-006"
+  },
+  {
+   "lop": "DL",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/geography/places.tsv",
+   "dong": 20,
+   "spec": {
+    "thao": "xoa",
+    "dong": 19
+   },
+   "mo_ta": "dia-diem.tsv bỏ dòng 20",
+   "khoa": "DL:xoa",
+   "id": "DL-005"
+  },
+  {
+   "lop": "DL",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/geography/travel-days.tsv",
+   "dong": 2,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 1,
+    "cot": 6
+   },
+   "mo_ta": "ngay-duong.tsv cột ngay_toi_thieu +1 dòng 2",
+   "khoa": "DL:cot+1",
+   "id": "DL-006"
+  },
+  {
+   "lop": "LP",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/calendar/leap-months.tsv",
+   "dong": 40,
+   "spec": {
+    "thao": "xoa",
+    "dong": 39
+   },
+   "mo_ta": "thang-nhuan.tsv bỏ dòng 40",
+   "khoa": "LP:xoa",
+   "id": "LP-006"
+  },
+  {
+   "lop": "LP",
+   "kieu": "tep",
+   "tep": "hrlwm:packs/dai-viet-1516-1631/calendar/leap-months.tsv",
+   "dong": 2,
+   "spec": {
+    "thao": "cot+1",
+    "dong": 1,
+    "cot": 3
+   },
+   "mo_ta": "thang-nhuan.tsv cột dong +1 dòng 2",
+   "khoa": "LP:cot+1",
+   "id": "LP-007"
+  }
+ ]
+}

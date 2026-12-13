@@ -1,0 +1,96 @@
+nguoi	ten	ten_viet	loai_ten	nam_tu	nam_den	nguon	locator	trang_thai	ghi
+nguoi-tranCao	陳暠	Trần Cảo	tên gọi trong sử	1516		toan-thu	toan-thu/本紀卷之十五.txt:232	verified	TT15 dòng 212 (đầu mục 丙子 1516): 僭號天應, chiếm kinh thành. NhanVat ghi 'TT15: đi tu, biệt tích' nhưng dòng 235 chép 暠 chạy về 諒源; chưa thấy chữ 僧/出家 gắn với 暠. Năm mất không có trong nguồn đã tải; NhanVat hienDen 1536 mâu thuẫn với văn bản KR2b0038 (dòng 537: 奔竄老撾 '今二十年') và ban-ghi (1539). | qd-v01-20: người này (1516) là người truyện dùng; niên hiệu 天應 theo Toàn thư (dòng 232).
+nguoi-tranCao	陳暠	Trần Cảo	tên Minh sử (tự xưng)			minh-su-ky-su-ban-mat-22	minh-su-ky-su-ban-mat-22/_goc.txt:127	verified	Biểu 安南國先臣陳日煃三世嫡孫臣陳暠 (Minh bản kỷ 22, ghi nguồn ở dòng này).
+nguoi-tranCao	僭號天應		niên hiệu tự xưng	1516		toan-thu	toan-thu/本紀卷之十五.txt:232	verified	
+nguoi-tranCao1427	陳暠	Trần Cảo	tên gọi trong sử (người thứ nhất, 1427–28)	1427	1428	toan-thu	toan-thu/本紀卷之十.txt:157	verified	qd-v01-20: tách hai người đồng danh. 陳暠 này là người Lê Lợi đón lập (TT10); truyện dùng 陳暠 1516 (nguoi-tranCao, niên hiệu 天應). | TT10 (dưới đầu mục 太祖高皇帝, không có năm can-chi trong dòng đã đọc): 帝得陳暠, 立之; 胡翁 giả danh. Không gộp với 陳暠 của TT15 cho đến khi có năm.
+nguoi-tranCao	Trần Cảo	Trần Cảo	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán; chỉ là phiên âm.
+nguoi-tranThang	陳昇	Trần Thăng	tên gọi (con 陳暠)	1516		kanripo	kanripo/KR2k0054.txt:4050	verified	Dòng 4050: 正德十一年 黎賙 bị 逆臣 陳暠 與 其子 陳昇 弑. Đây là con, không phải tên khác của 陳暠. danh-muc ghi chưa đối chiếu: nay có nguồn.
+nguoi-tranThang	陳昇	Trần Thăng	tên gọi (cùng cha truy bắt)			toan-thu	toan-thu/本紀卷之十五.txt:405	verified	Dòng 405: 往京北諒源地方捜捕陳昇 (cùng lúc với 陳暠).
+nguoi-tranThang	Trần Thăng	Trần Thăng	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-tranIchTac	陳益稷	Trần Ích Tắc	húy	1267	1329	kanripo	kanripo/KR2i0020.txt:3135	verified	Lập 1267 (TT5 dòng 422 = 丁卯十年 1267; 428 封弟益稷為昭國王). Mất 1329: KR2i0020.txt:3159 (明年四月薨 壽七十六) — dòng có chữ 薨 nhưng không có tên, nên tên ở dòng 3135. Thứ bậc mâu thuẫn: TT5:428 '益稷上皇次子' / KR2i0020:3135 '太王第五子'.
+nguoi-tranIchTac	昭國王		tước	1267		toan-thu	toan-thu/本紀卷之五.txt:428	verified	Dòng 422 đầu mục 1267.
+nguoi-tranIchTac	安南國王		tước	1286		kanripo	kanripo/KR2i0020.txt:1079	verified	丙戌春三月 制封陳益稷為安南國王 (theo 安南志略). NhanVat ghi 1285/1286 là dị bản.
+nguoi-tranIchTac	忠懿王		thụy hiệu (truy)	1329		kanripo	kanripo/KR2i0020.txt:3160	verified	追謚忠懿王 (湖廣行省奏聞).
+nguoi-tranIchTac	Trần Ích Tắc	Trần Ích Tắc	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-baY	伯懿	Bá Ý	tên gọi (長子 益稷)	1286		kanripo	kanripo/KR2i0020.txt:3140	verified	Dòng 3140: 賜錢五萬緡長子伯懿授嘉議大夫. Chữ Hán theo nguồn là 懿, không phải 意 (chữ 伯意 không có trong nguồn đã tải).
+nguoi-baY	Bá Ý	Bá Ý	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-leTac	黎崱	Lê Tắc	tên gọi (đầu hàng Nguyên 1285)	1285	1307	toan-thu	toan-thu/本紀卷之五.txt:632	verified	Dòng 624 đầu mục 乙酉七年 1285: 黎崱 cùng 鍵 挈家降元. 1307: KR2i0020.txt:3151 丁未秋 遣 黎崱 進表. Đồng nhất TT5 黎崱 với tác giả An Nam chí lược là suy luận (cùng tên, cùng hàng Nguyên); chưa có dòng nào nêu chức tác giả. Mất không rõ.
+nguoi-leTac	黎崱	Lê Tắc	tên sách (tác giả An Nam chí lược)			kanripo	kanripo/KR2m0014.txt:925	verified	Mục lục: 黎崱安南志畧二十卷.
+nguoi-leTac	Lê Tắc	Lê Tắc	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macDangDung	莫登庸	Mạc Đăng Dung	tên gọi		1541	toan-thu	toan-thu/本紀卷之十六.txt:86	verified	Dòng 80 đầu mục 辛丑九年 1541; dòng 86: 八月二十二日 莫登庸卒.
+nguoi-macDangDung	仁國公		tước	1521		toan-thu	toan-thu/本紀卷之十五.txt:394	verified	Dòng 392 đầu mục 辛巳 1521: 封莫登庸為仁國公. Giữ đến khi mất không có dòng xác nhận riêng.
+nguoi-macDangDung	平章軍國重事		tước	1524		toan-thu	toan-thu/本紀卷之十五.txt:470	verified	Dòng 468 đầu mục 甲申 1524: 進封 平章軍國重事 太傅 仁國公.
+nguoi-macDangDung	Mạc Đăng Dung	Mạc Đăng Dung	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macDangDoanh	莫方瀛	Mạc Đăng Doanh	tên gọi (chỉ Minh/Kanripo)	1539	1540	kanripo	kanripo/KR2k0037.txt:1737	verified	Dòng 1737: 十八年七月 莫方瀛 上表乞降 (嘉靖 18 = 1539); 十九年春正月 方瀛卒 (1540). Toàn thư không ghi tên này.
+nguoi-macDangDoanh	Mạc Đăng Doanh	Mạc Đăng Doanh	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macPhucHai	莫福海	Mạc Phúc Hải	tên gọi		1546	toan-thu	toan-thu/本紀卷之十六.txt:133	verified	Dòng 129 đầu mục 丙午十四年 1546; dòng 133: 五月初八日 莫福海卒. Năm nhận không rõ từ đoạn đã đọc.
+nguoi-macPhucHai	Mạc Phúc Hải	Mạc Phúc Hải	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macPhucNguyen	莫福源	Mạc Phúc Nguyên	tên gọi		1561	toan-thu	toan-thu/本紀卷之十六.txt:290	verified	Dòng 282 đầu mục 辛酉四年 1561; dòng 290: 十二月 莫福源卒, 子茂洽立.
+nguoi-macPhucNguyen	Mạc Phúc Nguyên	Mạc Phúc Nguyên	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macMauHop	莫茂洽	Mạc Mậu Hợp	tên gọi	1561	1592	toan-thu	toan-thu/本紀卷之十六.txt:295	verified	Dòng 295 (正月 sau dòng 290): 莫茂洽 年幼 嗣位, năm nhận là đầu 1562 hoặc cuối 1561, chưa đối chiếu header. Kết thúc: TT17 dòng 342 (壬辰洪寧三年 1592) chép 莫僣 kết thúc. NhanVat 'chém cuối năm Nhâm Thìn' chưa thấy chữ 斬 cạnh tên; TT18:32 (dưới đầu mục 1600) chép 捉得茂洽母.
+nguoi-macMauHop	Mạc Mậu Hợp	Mạc Mậu Hợp	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-macKinhDien	莫敬典	Mạc Kính Điển	tên gọi		1580	toan-thu	toan-thu/本紀卷之十七.txt:108	verified	Dòng 96 đầu mục 庚辰三年 1580; dòng 108: 十月 莫敬典卒.
+nguoi-macKinhDien	謙王		tước	1555		toan-thu	toan-thu/本紀卷之十六.txt:203	verified	Dòng 201 đầu mục 乙卯七年 1555: 莫使謙王莫敬典 將兵 入寇淸華.
+nguoi-macKinhDien	Mạc Kính Điển	Mạc Kính Điển	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-nguyenKim	阮淦	Nguyễn Kim	húy	1532	1545	toan-thu	toan-thu/本紀卷之十六.txt:124	verified	1532: dòng 615 (dưới đầu mục 壬辰 1532 ở dòng 605): 黎朝舊臣安淸侯阮淦 尊立 昭宗 之子 寧 于 哀牢. 1545: dòng 120 đầu mục 乙巳十三年 1545; dòng 124: 五月二十日 淦 中毒 薨.
+nguoi-nguyenKim	興國公		tước	1533	1545	toan-thu	toan-thu/本紀卷之十六.txt:18	verified	Dòng 16 đầu mục 癸巳元和元年 1533: 尊大將軍阮淦爲尙父太師興國公. Dòng 380 (TT17) truy tặng 太宰太師興國公.
+nguoi-nguyenKim	安淸侯		tước	1532		toan-thu	toan-thu/本紀卷之十五.txt:615	verified	Tước trước 1532.
+nguoi-nguyenKim	肇祖靖皇帝		miếu hiệu (đời sau tôn)			cuong-muc	cuong-muc/正編_卷之二十八.txt:101	verified	Cương mục chép 我肇祖靖皇帝 cho 阮淦.
+nguoi-nguyenKim	昭勳輔哲靖公		thụy hiệu (truy tặng)			toan-thu	toan-thu/本紀卷之十七.txt:380	verified	Truy tặng: 命 阮茂宣 齎勅 追贈 加封 太宰太師興國公 阮淦 爲 昭勳輔哲靖公. Năm không có trong dòng đã đọc.
+nguoi-nguyenKim	Nguyễn Kim	Nguyễn Kim	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-nguyenHoang	阮潢	Nguyễn Hoàng	húy	1569	1613	toan-thu	toan-thu/本紀卷之十六.txt:370	verified	1569: dòng 364 đầu mục 己巳十二年 1569; dòng 370: 順化鎭守端郡公 阮潢 入朝. Mất 1613: dòng 135 đầu mục 癸丑十四年 1613; dòng 143 (toan-thu/本紀卷之十八.txt:143): 六月 順廣太尉端國公 阮潢 卒.
+nguoi-nguyenHoang	端郡公		tước	1569		toan-thu	toan-thu/本紀卷之十六.txt:370	verified	
+nguoi-nguyenHoang	端國公		tước	1600		toan-thu	toan-thu/本紀卷之十八.txt:18	verified	Dòng 14 đầu mục 庚子 1600: 太尉端國公 阮潢 (dòng 18).
+nguoi-nguyenHoang	嘉裕		miếu hiệu (太祖嘉裕皇帝, đời sau tôn)			cuong-muc	cuong-muc/正編_卷之二十八.txt:101	verified	Dòng 101: 我太祖嘉裕皇帝 領兵征討 進封端郡公. DNTL dùng 太祖嘉裕皇后 (dnlt-tien-bien/卷1.txt:13) cho vợ.
+nguoi-nguyenHoang	Nguyễn Hoàng	Nguyễn Hoàng	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-nguyenUong	朗郡公汪		tên gọi (thiếu họ 阮)	1558		cuong-muc	cuong-muc/正編_卷之二十八.txt:101	verified	Dòng 91 đầu mục 戊午 正治元年 1558; dòng 101: 朗郡公汪 làm 左相, bị hại sau khi 靖皇帝 mất. NhanVat ghi mất 1550: không có trong nguồn. Chưa chốt danh tính với 阮汪; cùng chữ 汪 với 社汪 (TT17:623) và 汪文盛 (Minh).
+nguoi-nguyenUong	阮汪		tên gọi			—	—	unverified	grep 0 kết quả trong nguồn đã tải (unverified).
+nguoi-nguyenUong	Nguyễn Uông	Nguyễn Uông	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-nguyenBinhKhiem	阮秉謙	Nguyễn Bỉnh Khiêm	tên gọi (đỗ 會試 1535)	1535		toan-thu	toan-thu/本紀卷之十六.txt:31	verified	Dòng 29 đầu mục 乙未三年 1535: 莫開會試科 賜 阮秉謙 ... 進士及第. Không có năm mất trong nguồn đã tải; NhanVat 1585 chưa có nguồn. Tránh nhầm 阮秉德 (TT15:168) và 阮秉和 (TT14:246).
+nguoi-nguyenBinhKhiem	Nguyễn Bỉnh Khiêm	Nguyễn Bỉnh Khiêm	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán (có trong danh-muc.tsv, không phải nguồn văn).
+nguoi-trinhKiem	鄭檢	Trịnh Kiểm	húy		1570	toan-thu	toan-thu/本紀卷之十六.txt:385	verified	Mất 1570: dòng 379 đầu mục 庚午十三年 1570; dòng 385: 二月十八日 上相太國公 鄭檢 薨. Trong Toàn thư còn 'Trịnh Kiểm' được ghi qua các tước dưới đây.
+nguoi-trinhKiem	翼郡公		tước	1539		toan-thu	toan-thu/本紀卷之十六.txt:63	verified	qd-v01-10: phong 1539 theo Toàn thư. Dòng 61 đầu mục 己亥 1539; dòng 63: 帝封大將軍鄭檢爲翼郡公. Dòng 126 (đầu mục 1545) chỉ gọi 翼郡公 là tước đã có; bảng tước cũ ghi 1545 bị bỏ (NT1).
+nguoi-trinhKiem	諒國公		tước	1551		toan-thu	toan-thu/本紀卷之十六.txt:177	verified	Dòng 173 đầu mục 辛亥三年 1551: 太師諒國公鄭檢. Dòng 208 (1556): 太師諒國公鄭檢.
+nguoi-trinhKiem	上相太國公		tước	1570		toan-thu	toan-thu/本紀卷之十六.txt:385	verified	
+nguoi-trinhKiem	明康太王		tôn hiệu truy tôn	1570		toan-thu	toan-thu/本紀卷之十六.txt:385	verified	Truy tôn 追尊爲明康太王.
+nguoi-trinhKiem	忠勳		thụy hiệu (謚忠勳)	1570		toan-thu	toan-thu/本紀卷之十六.txt:385	verified	謚忠勳 (cùng dòng 385).
+nguoi-trinhKiem	Trịnh Kiểm	Trịnh Kiểm	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-trinhTung	鄭松	Trịnh Tùng	tên gọi	1565		toan-thu	toan-thu/本紀卷之十六.txt:332	verified	Dòng 326 đầu mục 乙丑八年 1565: 世子鄭檜, 鄭松皆從行. Không có năm mất trong đoạn đã đọc; NhanVat 1623 chưa đối chiếu.
+nguoi-trinhTung	左相鄭松		tước	1573		toan-thu	toan-thu/本紀卷之十七.txt:19	verified	Dòng 15 đầu mục 癸酉嘉泰元年 1573: 左相鄭松 (dòng 19, 21).
+nguoi-trinhTung	次子松		ghi chú thứ bậc (DNTL)			dntl-tien-bien	dntl-tien-bien/卷01.txt:59	verified	DNTL: 次子松 (玉寶所生) 襲. TT17:158 ghi 長子 là 鄭檜 (俊德侯 1570, TT16:385): hai nguồn lệch về thứ bậc anh/em.
+nguoi-trinhTung	Trịnh Tùng	Trịnh Tùng	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-trinhCoi	鄭檜	Trịnh Cối	tên gọi	1565	1584	toan-thu	toan-thu/本紀卷之十七.txt:158	verified	1565: dòng 332 世子鄭檜 (đầu mục 326 = 1565). Mất 1584: dòng 154 đầu mục 甲申七年 1584; dòng 158: 九月四日 鄭檜卒于莫.
+nguoi-trinhCoi	俊德侯		tước	1570		toan-thu	toan-thu/本紀卷之十六.txt:385	verified	Dòng 385: 詔長子俊德侯鄭檜 (1570).
+nguoi-trinhCoi	忠良侯		tước (sau khi 降 Mạc)		1584	toan-thu	toan-thu/本紀卷之十七.txt:158	verified	初檜降莫，賜爵忠良侯，後陞忠郡公. Năm 降 không có trong dòng đã đọc.
+nguoi-trinhCoi	忠郡公		tước (sau khi 降 Mạc)		1584	toan-thu	toan-thu/本紀卷之十七.txt:158	verified	
+nguoi-trinhCoi	Trịnh Cối	Trịnh Cối	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-ngocBao	玉寶	Ngọc Bảo	tên gọi (皇女/長公主, vợ 鄭檢)		1586	dnlt-tien-bien	dnlt-tien-bien/卷2.txt:333	verified	DNTL 卷2:333: 皇女玉寶, 太祖皇帝姊也, 適鄭檢 ... 丙戌秋 鄭宮災 薨 (丙戌 = 1586).
+nguoi-ngocBao	長公主		tước	1558		cuong-muc	cuong-muc/正編_卷之二十八.txt:101	verified	Dòng 91 đầu mục 戊午 1558: 遂因長公主玉寶求鎭其地.
+nguoi-ngocBao	Ngọc Bảo	Ngọc Bảo	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-leNinh	諱寧	Lê Ninh	húy	1533	1548	toan-thu	toan-thu/本紀卷之十六.txt:11	verified	Dòng 11: 諱寧，又諱㫬，在位十六年. Năm nhận 1533 (đầu mục 癸巳元和元年 1533, dòng 16). Năm mất 1548 suy từ 16 năm trị vì, chưa có năm mất trong nguồn.
+nguoi-leNinh	莊宗裕皇帝		tôn hiệu (miếu 莊宗, thụy 裕皇帝)	1533	1548	toan-thu	toan-thu/本紀卷之十六.txt:9	verified	Tiêu đề mục.
+nguoi-leNinh	黎寧	Lê Ninh	tên gọi (vua, Minh sử)			minh-su-ban-ky-17	minh-su-ban-ky-17/_goc.txt:4	verified	Dòng 4: 十六年春二月壬子 安南黎寧遣使告莫登庸之難 (嘉靖 16 = 1537). Không được nhầm với 黎寧 thí sinh 1478 (dòng TT13:196).
+nguoi-leNinh	黎莊宗		miếu hiệu			cuong-muc	cuong-muc/正編_卷之二十七.txt:9	verified	Đầu mục CM27: 起庚辰黎昭宗光紹五年盡戊申黎莊宗元和十六年.
+nguoi-leNinh	莊尊		tên gọi (DNTL)			dntl-tien-bien	dntl-tien-bien/卷01.txt:21	verified	DNTL: 迎立黎昭尊之少子寧為帝，紀元元和，是為莊尊.
+nguoi-leNinh	Lê Ninh	Lê Ninh	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-leNinh	Lê Trang Tông	Lê Trang Tông	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-leNinh-thiSinh	黎寧		tên thí sinh (khác vua Lê Trang Tông)	1478		toan-thu	toan-thu/本紀卷之十三.txt:196	verified	Dòng 189 đầu mục 戊戌九年 1478: 取其合格黎寧等 (注: 安樂受益人, 憲之祖). Dòng 349 (1482): 以黎寧爲戸部左侍郁. KHÔNG gộp với nguoi-leNinh.
+nguoi-leAnhTong	黎維邦	Lê Duy Bang	húy (英宗)	1556		kanripo	kanripo/KR4h0152.txt:540	verified	KR4h0152:540: 鄭檢 立 黎寵 ... 復立 其宗人 黎維邦. TT16:215 ghi 英宗峻皇帝 諱維邦 在位十六年 (đầu mục 1556, dòng 205). Năm mất: NhanVat 1573, nhưng TT17:15–19 chép 洪福皇帝 播遷 vào 癸酉 1573 mà không ghi là năm mất. Chưa khớp.
+nguoi-leAnhTong	英宗峻皇帝		tôn hiệu (miếu 英宗, thụy 峻皇帝)	1556		toan-thu	toan-thu/本紀卷之十六.txt:214	verified	Tiêu đề mục TT16 (英宗 là miếu hiệu, 峻皇帝 là thụy; suy từ cấu trúc tiêu đề).
+nguoi-leAnhTong	黎英宗		miếu hiệu			cuong-muc	cuong-muc/正編_卷之二十八.txt:9	verified	Đầu mục CM28: 起己酉黎中宗順平元年盡壬申黎英宗洪福元年.
+nguoi-leAnhTong	Lê Anh Tông	Lê Anh Tông	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-leAnhTong	Lê Duy Bang	Lê Duy Bang	tên Việt hiện đại (danh-muc)			—	—	unverified	Không có trong nguồn Hán; danh-muc ghi cần đối chiếu.
+nguoi-leTheTong	維潭	Lê Duy Đàm	húy (世宗)	1567		toan-thu	toan-thu/本紀卷之十七.txt:11	verified	TT17:11 ghi 諱維潭，英宗第五子; sinh 正治十年 = 1567 (dòng 13). Vòng 10 (qd-v01-11): tách khỏi Lê Duy Tân (維新, TT17:677).
+nguoi-leTheTong	世宗毅皇帝		tôn hiệu (miếu 世宗, thụy 毅皇帝)	1599		toan-thu	toan-thu/本紀卷之十七.txt:9	verified	Tiêu đề mục TT17 (==世宗毅皇帝==); tôn hiệu sau khi mất 1599.
+nguoi-leTheTong	Lê Thế Tông	Lê Thế Tông	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-trungHauHau	忠厚侯		tước (Hán gốc của 'Trung Hậu hầu')	1532	1545	toan-thu	toan-thu/本紀卷之十五.txt:611	verified	1532 (đầu mục 605 壬辰): 登瀛勅賜中人忠厚侯缺姓名. 1543 (TT16:110): 莫將忠厚侯缺名 率子弟 詣軍前. 1545 (TT16:124): 莫降將忠厚侯 置毒 阮淦. Gộp với 楊執一 (CM) là suy luận, chưa chốt.
+nguoi-trungHauHau	Trung Hậu hầu	Trung Hậu hầu	tên Việt hiện đại (NhanVat)			—	—	unverified	Dịch của 忠厚侯. Không có trong nguồn Hán dạng này.
+nguoi-duongChapNhat	楊執一	Dương Chấp Nhất	tên gọi (宦者)	1532		cuong-muc	cuong-muc/正編_卷之二十七.txt:205	verified	Dòng 203 (đầu mục 壬辰 1532): 登瀛遣宦者楊執一. Dòng 313 (1543): 莫宦者忠厚侯楊執一 降. Danh-muc ghi CM 'mời Nguyễn Kim đến doanh Yên Mô': chưa đối chiếu dòng.
+nguoi-duongChapNhat	忠厚侯		tước (đồng tước với 忠厚侯 của Toàn thư)	1543		cuong-muc	cuong-muc/正編_卷之二十七.txt:313	verified	Cương mục gọi 莫宦者忠厚侯楊執一. Toàn thư không đặt tên cho 忠厚侯.
+nguoi-duongChapNhat	Dương Chấp Nhất	Dương Chấp Nhất	tên Việt hiện đại (danh-muc)			—	—	unverified	Không có trong nguồn Hán.
+nguoi-phanNgan	潘彥	Phan Ngạn	tên gọi		1600	toan-thu	toan-thu/本紀卷之十八.txt:18	verified	Dòng 14 đầu mục 庚子 1600. Năm mất 1600 là NhanVat; dòng đã đọc không có chữ 卒/殺 gắn với 潘彥.
+nguoi-phanNgan	薊郡公		tước			toan-thu	toan-thu/本紀卷之十八.txt:18	verified	
+nguoi-phanNgan	Phan Ngạn	Phan Ngạn	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-daoDuyTu	陶維慈	Đào Duy Từ	tên gọi (DNTL)		1634	dnlt-tien-bien	dnlt-tien-bien/卷3.txt:46	verified	DNTL 卷3:46 陶維慈，清化玉山人. Dòng 56: 甲戌冬 維慈 病劇 ... 尋卒，年六十有三 (甲戌 = 1634). Tuổi 63 suy sinh ~1572 (NhanVat 1572 khớp).
+nguoi-daoDuyTu	Đào Duy Từ	Đào Duy Từ	tên Việt hiện đại			—	—	unverified	Không có trong nguồn Hán.
+nguoi-tongDucVi	Tống Đức Vị	Tống Đức Vị	tên Việt hiện đại			—	—	unverified	Không tìm thấy chữ Hán trong nguồn (thử 宋德 / 德味 / 德位 / 德魏: 0). Không đặt Hán.

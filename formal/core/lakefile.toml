@@ -1,0 +1,5 @@
+name = "hrlwm"
+defaultTargets = ["Hrlwm"]
+
+[[lean_lib]]
+name = "Hrlwm"

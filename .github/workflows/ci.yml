@@ -32,3 +32,27 @@ jobs:
           assert version("hrlwm") == hrlwm.__version__
           assert hrlwm.Drift.loads(Path("drift.st").read_bytes()).predict(3) == 9
           PY
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan with the pinned toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat formal/core/lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            formal/core/.lake
+            formal/packs/dai-viet-1516-1631/.lake
+          key: lake-${{ hashFiles('formal/core/lean-toolchain', 'formal/**/*.lean', 'formal/**/lakefile.toml', 'formal/**/lake-manifest.json') }}
+          restore-keys: lake-
+      - name: Build core
+        run: cd formal/core && lake build
+      - name: Build pack
+        run: cd formal/packs/dai-viet-1516-1631 && lake build
+      - name: Pack check (fails on any error)
+        run: cd formal/packs/dai-viet-1516-1631 && lake exe check

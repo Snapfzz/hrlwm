@@ -1,0 +1,166 @@
+"""World instance configuration for the historical bench and mutation runners.
+
+A "world" is a book-side Lean package that consumes the hrlwm core and a historical pack. This module finds it,
+finds the two repositories involved, and resolves the file paths that eval cases mention.
+
+Layout the runners expect:
+
+    <hrlwm repo>/formal/core                         Lean package `hrlwm` (lib Hrlwm)
+    <hrlwm repo>/formal/packs/<pack>                 Lean package of the pack (lib DaiViet)
+    <hrlwm repo>/packs/<pack>                        pack data
+    <world dir>/                                     Lean package of the world, with `book.json`
+    <world dir>/.hrlwm  ->  <hrlwm repo>             symlink (untracked, git-ignored)
+
+`book.json`:  {"id": "mortal-world", "book": ".."}   `book` is the book directory, relative to the world dir.
+
+The world dir comes from `--world PATH` or the env var HRLWM_WORLD. The runners load this file by path because they
+run with `python3 -I`, which keeps the script directory out of sys.path.
+
+Path rules. Old eval cases name files the way the pre-split monorepo laid them out (`core/lean/Hrlwm/X.lean`,
+`instances/<id>/lean/MortalWorld/X.lean`, `instances/<id>/research/...`, and older `lean/Tram/...`). `candidates`
+maps each such path to the current files. When one old file was split, several candidates come back and the caller
+picks the one that contains the anchor exactly once.
+"""
+import json
+import os
+import subprocess
+import sys
+
+PACK = "dai-viet-1516-1631"
+PACK_LIB = "DaiViet"
+BOOK_FILES = ("dan-y.md", "bien-kich.md", "dao-dien.md")
+# Lean modules that moved to the pack. A value with several entries means the old file was split.
+LEAN_PACK = {
+    "Chronicles": ["Chronicles"], "Geography": ["Geography"], "Units": ["Units"], "MingHistory": ["MingHistory"],
+}
+LEAN_SPLIT = {  # old module -> [world file, pack file...]
+    "Evidence": ["world:MortalWorld/Evidence.lean", f"pack:{PACK_LIB}/Evidence.lean"],
+    "SceneCalendar": ["world:MortalWorld/SceneCalendar.lean", f"pack:{PACK_LIB}/LeapMonths.lean"],
+    "People": ["world:MortalWorld/People.lean", f"pack:{PACK_LIB}/Person.lean"],
+}
+PACK_DATA_TOP = ("sources", "records", "calendar", "chronicles", "culture", "economy", "geography", "language", "names")
+PACK_DATA_WORLD = ("world/beliefs.tsv", "world/factions.tsv")
+
+
+def _arg(name):
+    for i, a in enumerate(sys.argv):
+        if a == name and i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def world_dir():
+    w = _arg("--world") or os.environ.get("HRLWM_WORLD")
+    if not w:
+        raise SystemExit("[STOP] give the world directory with --world PATH or HRLWM_WORLD")
+    w = os.path.abspath(w)
+    if not os.path.isfile(os.path.join(w, "book.json")):
+        raise SystemExit(f"[STOP] {w} has no book.json")
+    return w
+
+
+def config(world):
+    with open(os.path.join(world, "book.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def book_dir(world):
+    return os.path.normpath(os.path.join(world, config(world)["book"]))
+
+
+def hrlwm_repo(world):
+    """Real path of the hrlwm checkout the world links to (the `.hrlwm` symlink)."""
+    link = os.path.join(world, ".hrlwm")
+    if not os.path.exists(link):
+        raise SystemExit(f"[STOP] {link} is missing: link the hrlwm checkout there (see docs/book-integration.md)")
+    return os.path.realpath(link)
+
+
+def git_top(path):
+    r = subprocess.run(["git", "-C", path, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"[STOP] {path} is not in a git repo")
+    return r.stdout.strip()
+
+
+def is_book_file(rel):
+    rel = rel.replace("\\", "/")
+    return rel.startswith("hoi-vi/") or rel in BOOK_FILES
+
+
+class Layout:
+    """Absolute roots for one set of checkouts (the real ones, or the temporary worktrees)."""
+
+    def __init__(self, world, book, hr):
+        self.world, self.book, self.hr = world, book, hr
+        self.core = os.path.join(hr, "formal", "core")
+        self.pack_lean = os.path.join(hr, "formal", "packs", PACK)
+        self.pack_data = os.path.join(hr, "packs", PACK)
+
+    def _tok(self, t):
+        kind, rel = t.split(":", 1)
+        return os.path.join({"world": self.world, "pack": self.pack_lean, "core": self.core,
+                             "data": self.pack_data}[kind], rel)
+
+    def _map(self, rel):
+        """Old package-relative path -> list of current absolute paths."""
+        rel = rel.replace("\\", "/")
+        if rel.startswith("core/lean/"):
+            return [os.path.join(self.core, rel[len("core/lean/"):])]
+        if rel.startswith("hrlwm:"):
+            return [os.path.join(self.hr, rel[len("hrlwm:"):])]
+        parts = rel.split("/")
+        if rel.startswith("instances/") and len(parts) > 3:
+            sub = "/".join(parts[2:])
+            if sub.startswith("lean/MortalWorld/"):
+                m = sub[len("lean/MortalWorld/"):]
+                name = m[:-len(".lean")] if m.endswith(".lean") else None
+                if m == "ming-history.tsv":
+                    return [os.path.join(self.pack_lean, PACK_LIB, m)]
+                if name in LEAN_PACK:
+                    return [os.path.join(self.pack_lean, PACK_LIB, name + ".lean")]
+                if name in LEAN_SPLIT:
+                    return [self._tok(t) for t in LEAN_SPLIT[name]]
+                return [os.path.join(self.world, "MortalWorld", m)]
+            if sub == "lean/Check.lean":
+                return [os.path.join(self.world, "Check.lean"), os.path.join(self.pack_lean, PACK_LIB, "Report.lean"),
+                        os.path.join(self.pack_lean, "Check.lean")]
+            if sub.startswith("lean/counterexamples/"):
+                r = sub[len("lean/"):]
+                return [os.path.join(self.world, r), os.path.join(self.pack_lean, r)]
+            if sub.startswith("lean/"):
+                return [os.path.join(self.world, sub[len("lean/"):])]
+            if sub.startswith("research/"):
+                r = sub[len("research/"):]
+                if r.split("/")[0] in PACK_DATA_TOP or r in PACK_DATA_WORLD:
+                    return [os.path.join(self.pack_data, r)]
+                return [os.path.join(self.world, "research", r)]
+            return [os.path.join(self.world, sub)]  # eval/, diagrams/, tools/, book.json
+        return None
+
+    def candidates(self, rel, aliases):
+        rel = rel.replace("\\", "/")
+        if is_book_file(rel):
+            return [os.path.join(self.book, rel)]
+        m = self._map(rel)
+        if m is not None:
+            return m
+        if rel in aliases["files"]:
+            out = []
+            for x in aliases["files"][rel]:
+                out += self._map(x) or [os.path.join(self.world, x)]
+            return out
+        for a, b in sorted(aliases["prefixes"].items(), key=lambda kv: -len(kv[0])):
+            if rel.startswith(a):
+                return self._map(b + rel[len(a):]) or [os.path.join(self.world, b + rel[len(a):])]
+        return [os.path.join(self.world, rel)]
+
+
+def aliases(world):
+    p = os.path.join(world, "eval", "path-aliases.json")
+    if not os.path.isfile(p):
+        return {"files": {}, "prefixes": {}}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)

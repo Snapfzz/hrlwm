@@ -22,7 +22,7 @@ import csv, datetime, hashlib, json, re, sys, time, urllib.error, urllib.parse, 
 from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 NGHI = 1.5
 
 

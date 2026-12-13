@@ -17,7 +17,7 @@ from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources' / 'eebo'
 URL = 'https://raw.githubusercontent.com/textcreationpartnership/{0}/master/{0}.xml'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 NS = '{http://www.tei-c.org/ns/1.0}'
 TU_KHOA = re.compile(r'\bcochin[\s-]*chin|\bcauchin|\bcochinchin|\bton[qk]u?in\b|\btun[qk]u?in\b|\btonchin|\btunchin|\bcambo[iy]a\b|\bcambod|\bcamboja|'
                      r'\bchampa\b|\btsiampa|\bciampa\b|\bfaifo\b|\bannam\b|\banam\b|\blanchang|\blangiens', re.I)

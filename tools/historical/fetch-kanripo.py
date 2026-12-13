@@ -16,7 +16,7 @@ import csv, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.req
 from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources' / 'kanripo'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 TU_KHOA = re.compile('安南|交阯|交趾|莫登庸|莫方瀛|莫福海|莫宏瀷|莫茂洽|莫敬|莫正中|黎寧|黎維|黎惟|黎譓|黎譽|鄭檢|阮潢|阮淦|都統使司|鎮南關|欽州|思明府')
 CUA_SO = 3
 

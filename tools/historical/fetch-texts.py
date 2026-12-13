@@ -12,7 +12,7 @@ import csv, datetime, hashlib, re, sys, time, urllib.request
 from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources' / 'van-ban'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 TU_KHOA = re.compile(r'\bcochin[\s-]*chin|\bcauchin|\bcochinchin|\bton[qk]u?in\b|\btun[qk]u?in\b|\btonchin|\bcambo[iy]a\b|\bcambod|'
                      r'\bcamboja|\bchampa\b|\bciampa\b|\bquinam\b|\bfaifo\b|\bannam\b|\banam\b|\blanchang|\blaos\b|\bsinoa\b|\bkeccio\b|\bcachao\b', re.I)
 

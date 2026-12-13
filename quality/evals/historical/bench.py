@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -357,13 +358,74 @@ def run_raw(ctx, it):
     return evaluate(it, tong, loi, code, '')
 
 
+LOOSE = False          # set from --loose: van_rieng scoring counts every [LỖI] (old behaviour)
+_CTL = {}              # control runs, keyed by (hoi, control text)
+_CTL_LOCK = threading.Lock()
+
+
+def _loi_dong(out, duong):
+    """The `[LỖI]` lines of a `check --van` output, with the draft path replaced by `<F>` so two runs compare."""
+    return [l.strip().replace(duong, '<F>') for l in out.splitlines() if '[LỖI]' in l]
+
+
+def van_nen(van):
+    """The control draft of a van_rieng case: only its heading (everything up to and including the first `---` line;
+    without one, the first three lines). It carries the case's chapter title but none of the case's prose."""
+    dong = van.split('\n')
+    for i, l in enumerate(dong):
+        if l.strip() == '---':
+            return '\n'.join(dong[:i + 1]) + '\n'
+    return '\n'.join(dong[:3]) + '\n'
+
+
+def loi_nen(ctx, hoi, van):
+    """`[LỖI]` lines (path-normalised) of the control draft of `van`, cached. These are errors that exist without the prose:
+    data-load errors, "checked sentence no longer in the text", heading rules."""
+    nen = van_nen(van)
+    key = (hoi, nen)
+    with _CTL_LOCK:
+        if key in _CTL:
+            return _CTL[key]
+    draft = os.path.join(ctx.tmp, 'nhap', 'nen_' + hashlib.sha1(repr(key).encode('utf-8')).hexdigest()[:16] + '.md')
+    open(draft, 'w', encoding='utf-8').write(nen)
+    code, tong, out, loi = chay_kiemtra(ctx, ['--van', draft, '--hoi', str(hoi)])
+    res = _loi_dong(out, draft) if tong >= 0 else None
+    with _CTL_LOCK:
+        _CTL[key] = res
+    return res
+
+
+def loi_gan_voi_van(dong_ca, dong_nen):
+    """Multiset difference: the case's `[LỖI]` lines minus the control's. What is left appears only because of the prose."""
+    con = {}
+    for l in dong_nen:
+        con[l] = con.get(l, 0) + 1
+    ra = []
+    for l in dong_ca:
+        if con.get(l, 0) > 0:
+            con[l] -= 1
+        else:
+            ra.append(l)
+    return ra
+
+
 def run_van(ctx, it):
-    """Văn riêng: ghi văn (payload.van) vào thư mục tạm ngoài repo, soát như một hồi (payload.hoi)."""
+    """Văn riêng: ghi văn (payload.van) vào thư mục tạm ngoài repo, soát như một hồi (payload.hoi).
+    Strict (default): only `[LỖI]` lines that the control draft (same heading, no prose) does not also give count, so a
+    pre-existing error is neither a false alarm on a clean case nor a catch on a case without `expected.code`.
+    `--loose`: every `[LỖI]` counts, as before."""
     p = it['payload']
     draft = os.path.join(ctx.tmp, 'nhap', it['id'].replace('/', '_') + '_van.md')
     open(draft, 'w', encoding='utf-8').write(p['van'])
     code, tong, out, loi = chay_kiemtra(ctx, ['--van', draft, '--hoi', str(p['hoi'])])
-    return evaluate(it, tong, loi, code, '')
+    if LOOSE or tong < 0:
+        return evaluate(it, tong, loi, code, '')
+    nen = loi_nen(ctx, p['hoi'], p['van'])
+    if nen is None:  # control did not run: attribution impossible, fall back to counting every error
+        r = evaluate(it, tong, loi, code, '')
+        r['detail'] = '(không tách được lỗi nền) ' + r.get('detail', '')
+        return r
+    return evaluate(it, tong, loi, code, '', gan=loi_gan_voi_van(_loi_dong(out, draft), nen), n_nen=len(nen))
 
 
 def run_query(ctx, it, xuat_obj):
@@ -389,8 +451,10 @@ def run_query(ctx, it, xuat_obj):
             'expected_value': want, 'got': got}
 
 
-def evaluate(it, tong, loi, code, build_note):
-    """Đối chiếu kết quả với expected. tong = -1 nếu không đọc được TỔNG."""
+def evaluate(it, tong, loi, code, build_note, gan=None, n_nen=0):
+    """Đối chiếu kết quả với expected. tong = -1 nếu không đọc được TỔNG.
+    `gan` (van_rieng, strict): the `[LỖI]` lines attributable to the case's prose; then it alone decides "có lỗi" and
+    the code match, and `n_nen` pre-existing errors are reported in the detail only."""
     exp = it['expected']
     verdict = exp['verdict']
     base = {'id': it['id'], 'family': it['family'], 'kind': it['kind'], 'source': it['source'],
@@ -399,6 +463,12 @@ def evaluate(it, tong, loi, code, build_note):
         base.update(outcome='loi_chay', detail='không đọc được TỔNG từ check')
         return base
     co_loi = tong > 0
+    if gan is not None:
+        co_loi = bool(gan)
+        loi = gan
+        nen_ghi = f' (lỗi nền bỏ qua: {n_nen})' if n_nen else ''
+    else:
+        nen_ghi = ''
     if verdict == 'catch':
         if co_loi:
             text = build_note + ' ' + ' '.join(loi)
@@ -409,12 +479,12 @@ def evaluate(it, tong, loi, code, build_note):
                 co_ma = bool(exp.get('code')) or any('[LỖI]' in l for l in loi)
                 base.update(outcome='bat', co_ma=co_ma, detail=' | '.join(loi[:3]))
         else:
-            base.update(outcome='lot', detail='không có lỗi nào được báo')
+            base.update(outcome='lot', detail='không có lỗi nào được báo' + (' gắn với văn' if gan is not None else '') + nen_ghi)
     elif verdict == 'clean':
         if co_loi:
-            base.update(outcome='bao_dong_gia', detail=' | '.join(loi[:3]))
+            base.update(outcome='bao_dong_gia', detail=' | '.join(loi[:3]) + nen_ghi)
         else:
-            base.update(outcome='sach', detail='0 lỗi')
+            base.update(outcome='sach', detail='0 lỗi' + (' gắn với văn' if gan is not None else '') + nen_ghi)
     else:
         base.update(outcome='loi_chay', detail='expected lạ: ' + verdict)
     return base
@@ -786,7 +856,8 @@ def main():
     ap.add_argument('--loose', action='store_true',
                     help='chấm lỏng như cũ: bị bắt là tính bắt (không đòi mã), neo hỏng bị loại khỏi số đếm')
     args = ap.parse_args()
-    global RED_TEAM
+    global RED_TEAM, LOOSE
+    LOOSE = args.loose
     if args.red_team:
         RED_TEAM = os.path.abspath(args.red_team)
 

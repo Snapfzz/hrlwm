@@ -1,0 +1,34 @@
+name: Core evaluation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: rustup default stable
+      - run: python -m pip install 'maturin>=1.9,<2'
+      - run: cargo fmt --check
+      - run: make check demo wheel
+      - run: python -m examples.optimize
+      - run: python -m benchmarks.capacity
+      - name: Verify installed wheel against Rust CLI
+        run: |
+          cargo build --locked --release --bin hrlwm-engine
+          python -m pip install --no-deps dist/*.whl
+          printf '1 5\n2 7\n' | target/release/hrlwm-engine fit "$RUNNER_TEMP/drift.st"
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          import hrlwm
+          assert version("hrlwm") == hrlwm.__version__
+          assert hrlwm.Drift.loads(Path("drift.st").read_bytes()).predict(3) == 9
+          PY

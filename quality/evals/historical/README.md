@@ -6,6 +6,8 @@ Runners that measure a Lean world model built on `formal/core` and a historical 
 |---|---|
 | `world.py` | Finds the world directory, the two repositories and the file layout; maps old case paths to current files |
 | `bench.py` | HRLWM Bench: gold cases per family (G0, G1, ...) plus red team; sensitivity and specificity with Wilson intervals |
+| `seal.py` | Seals held-out files (one sha256 file per family) and checks them, and checks that dev and held-out share no case id or payload |
+| `pack-world/` | A world with no book: a Lake package that builds the pack's own `check`, plus the bench cases for the core and pack rules (G0, G1, G2, G7) |
 | `mutation.py` | Runs a committed mutation plan; reports killed and surviving mutants |
 | `plans/dai-viet-1516-1631.json` | Mutation plan for core, pack Lean and pack data (262 entries) |
 | `records/` | Old evaluation reports EVAL-02 to EVAL-09, kept verbatim (Vietnamese) |
@@ -13,6 +15,17 @@ Runners that measure a Lean world model built on `formal/core` and a historical 
 ## World directory
 
 A world is a Lean package with `book.json` (`{"id": "...", "book": ".."}`), a `.hrlwm` symlink to this repository, and an `eval/` directory with `bench/G<n>/dev.jsonl`, `red-team/`, `mutation/plan.json` and `path-aliases.json`. See [book integration](../../../docs/book-integration.md). Pass it with `--world DIR` or `HRLWM_WORLD`.
+
+### Pack world (no book)
+
+`pack-world/` is the smallest world: `book.json` has `"book": null`, its `lakefile.toml` requires `formal/core` and the pack by relative path, and its `check` is `DaiViet.chayKiemGoi`, the function the pack's own `check` calls. It has no chapters and no story rules, so it measures only the core and pack rules. Cases name current hrlwm paths relative to the repository root (`formal/packs/...`, `formal/core/...`, `packs/...`); `world.py` takes any case path that starts with `formal/` or `packs/` as such. The runner makes one worktree, of this repository (the world lives inside it, so `--hrlwm` is not needed), and builds the world from it.
+
+```sh
+cd quality/evals/historical/pack-world && lake build && lake exe check       # TỔNG: 0
+python3 -I quality/evals/historical/bench.py --world quality/evals/historical/pack-world --out OUT
+```
+
+`check` takes `--data DIR` and `--ban-ghi FILE` (a copy of the raw layer). `lake exe export` prints the real-person table for the `query_xuat` cases. Every case carries `provenance`: `moved` (copied from the book's case of that id in `eval/bench/<family>/dev.jsonl`, paths rewritten, the book's copy untouched) or `kit-authored` (a clean case written by the kit, label `kit-author`, not reviewed by a second person). Cases that the book catches with a book rule and the pack alone does not catch are in `pending.jsonl` (never loaded) with the reason.
 
 ## Bench
 
@@ -25,6 +38,8 @@ The runner checks out the committed HEAD of this repository and of the book repo
 Case files name files in the layout they were written for (`core/lean/Hrlwm/X.lean`, `instances/<id>/lean/MortalWorld/X.lean`, `instances/<id>/research/...`, and older `lean/Tram/...`). `world.py` maps them to the current files; when an old file was split, the runner picks the candidate that contains the anchor exactly once.
 
 ### Options
+
+`--split held-out` needs `--held-out-dir DIR` (outside the repository). Before it runs a family the runner checks the file against its sealed hash (`eval/bench/<family>/held-out.sha256`, written by `seal.py`; the older single `eval/bench/held-out.sha256` is still read) and that it shares no case id or payload with dev. Only families with a sealed hash are run.
 
 `--hrlwm PATH` (or env `HRLWM_REPO`) measures that hrlwm checkout instead of the one the world's `.hrlwm` symlink points to; the symlink is not changed. `--no-gate` prints the gate lines but exits 0. `--loose` scores the old way.
 

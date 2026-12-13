@@ -12,6 +12,9 @@ Layout the runners expect:
     <world dir>/.hrlwm  ->  <hrlwm repo>             symlink (untracked, git-ignored)
 
 `book.json`:  {"id": "mortal-world", "book": ".."}   `book` is the book directory, relative to the world dir.
+A world with no book (the pack world in `pack-world/`, which sits inside this repository) has `"book": null`: the
+runner then makes one worktree, of this repository, and the world is built from it. Such a world has no chapters,
+so its cases may not name book files.
 
 The world dir comes from `--world PATH` or the env var HRLWM_WORLD. The runners load this file by path because they
 run with `python3 -I`, which keeps the script directory out of sys.path.
@@ -38,6 +41,8 @@ LEAN_SPLIT = {  # old module -> [world file, pack file...]
     "SceneCalendar": ["world:MortalWorld/SceneCalendar.lean", f"pack:{PACK_LIB}/LeapMonths.lean"],
     "People": ["world:MortalWorld/People.lean", f"pack:{PACK_LIB}/Person.lean"],
 }
+# Case paths that start with one of these are current paths relative to the hrlwm repository root.
+REPO_PREFIXES = ("formal/", "packs/")
 PACK_DATA_TOP = ("sources", "records", "calendar", "chronicles", "culture", "economy", "geography", "language", "names")
 PACK_DATA_WORLD = ("world/beliefs.tsv", "world/factions.tsv")
 
@@ -67,7 +72,9 @@ def config(world):
 
 
 def book_dir(world):
-    return os.path.normpath(os.path.join(world, config(world)["book"]))
+    """Absolute book directory, or None for a world without a book (`"book": null`)."""
+    b = config(world).get("book")
+    return None if b is None else os.path.normpath(os.path.join(world, b))
 
 
 def hrlwm_repo(world):
@@ -80,6 +87,8 @@ def hrlwm_repo(world):
             raise SystemExit(f"[STOP] --hrlwm {over} has no formal/ directory: not an hrlwm checkout")
         return over
     link = os.path.join(world, ".hrlwm")
+    if config(world).get("book") is None and not os.path.exists(link):
+        return os.path.realpath(git_top(world))  # a world without a book lives in the hrlwm checkout itself
     if not os.path.exists(link):
         raise SystemExit(f"[STOP] {link} is missing: link the hrlwm checkout there (see docs/book-integration.md)")
     return os.path.realpath(link)
@@ -149,7 +158,12 @@ class Layout:
 
     def candidates(self, rel, aliases):
         rel = rel.replace("\\", "/")
-        if is_book_file(rel):
+        if rel.startswith(REPO_PREFIXES):  # current hrlwm path, relative to the repository root
+            return [os.path.join(self.hr, rel)]
+        if self.book is None:
+            if is_book_file(rel):
+                raise SystemExit(f"[STOP] case names the book file {rel} but this world has no book")
+        elif is_book_file(rel):
             return [os.path.join(self.book, rel)]
         m = self._map(rel)
         if m is not None:

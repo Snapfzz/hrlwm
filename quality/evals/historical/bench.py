@@ -122,7 +122,29 @@ NGUONG = {  # lấy từ eval/BENCHMARK-WM.md mục 2; chỉ để so sánh, kh�
     'G6': 'nhạy 100%',
     'G7': 'đúng 100%; sai nguy hiểm 0',
     'G8': 'bắt 100%',
+    'G9': 'bắt 100% đột biến seed; 0 báo động giả trên Hồi 1–4',
+    'G10': 'nhạy ≥ 0,95; 0 báo động giả trên Hồi 1–4 (kappa ≥ 0,70 chưa đo)',
+    'G11': 'bắt 100% [YK]; 0 báo động giả [YK]',
+    'G12': '0 lỗi trên lõi [YK] (cổng: nhạy ≥ 0,95, 0 báo động giả: quy tắc chung)',
+    'G13': 'bắt 100% [YK]; 0 mệnh đề siêu nhiên ở T0/T1',
+    'G14': 'bắt 100% (nghiệm thu vòng 9)',
+    'G15': 'bắt 100% [YK]',
+    'G16': 'bắt 100%',
+    'GDD': 'không có trong tài liệu: quy tắc chung (nhạy ≥ 0,95; 0 báo động giả; 0 ca hỏng)',
 }
+# Machine-readable gates (enforced: exit 1 unless --no-gate). Rule for every gated family: strict sensitivity >= `sens`
+# (strict = code evidence, see the docstring), 0 false alarms on at least MIN_NEG clean cases (fewer: "FP not measurable",
+# FAIL), 0 broken cases (anchors, not applicable, run errors). `value`: share of correct `value` cases (G1, G7).
+# G0-G8 carry the numbers already in NGUONG above; G9-G16 follow BENCHMARK-WM.md section 10 ([YK] cells and G12, which
+# gives an error count, and GDD, which the document does not list, take the general rule 0.95). RT has no gate.
+MIN_NEG = 5
+NGUONG_MAY = {
+    'G0': {'sens': 1.0}, 'G1': {'sens': 0.95, 'value': 0.99}, 'G2': {'sens': 1.0}, 'G3': {'sens': 0.95},
+    'G4': {'sens': 0.99}, 'G5': {'sens': 1.0}, 'G6': {'sens': 1.0}, 'G7': {'sens': 1.0, 'value': 1.0},
+    'G8': {'sens': 1.0}, 'G9': {'sens': 1.0}, 'G10': {'sens': 0.95}, 'G11': {'sens': 1.0}, 'G12': {'sens': 0.95},
+    'G13': {'sens': 1.0}, 'G14': {'sens': 1.0}, 'G15': {'sens': 1.0}, 'G16': {'sens': 1.0}, 'GDD': {'sens': 0.95},
+}
+GATE_DEFAULT = {'sens': 0.95, 'value': 1.0}
 ENV = dict(os.environ)
 ENV['PATH'] = os.path.expanduser('~/.elan/bin') + os.pathsep + ENV.get('PATH', '')
 
@@ -592,6 +614,42 @@ def trang_thai(d):
     return 'ĐÃ CHẠY'
 
 
+def cong_ho(f, d, explicit=False):
+    """Gate for one family. Returns (status, reasons): status is PASS, FAIL, SKIP (no cases, not asked for) or NOT GATED (RT).
+    Sensitivity is always the strict count (`bat_chat`); with --loose broken anchors are not counted, as in the sheet."""
+    if f == 'RT':
+        return 'NOT GATED', ['RT has no threshold: reported only']
+    if d['n_tong'] == 0:
+        return ('FAIL', ['no cases ran']) if explicit else ('SKIP', ['no cases'])
+    th = dict(GATE_DEFAULT)
+    th.update(NGUONG_MAY.get(f, {}))
+    why, info = [], []
+    if d['pos']:
+        ok = d['bat_chat'] / d['pos'] >= th['sens'] - 1e-12
+        info.append(f'sens {d["bat_chat"]}/{d["pos"]} = {100*d["bat_chat"]/d["pos"]:.1f}% (>= {100*th["sens"]:g}%)')
+        if not ok:
+            why.append(f'strict sensitivity {d["bat_chat"]}/{d["pos"]} below {100*th["sens"]:g}%')
+    if d['val']:
+        info.append(f'value {d["dung"]}/{d["val"]} (>= {100*th["value"]:g}%)')
+        if d['dung'] / d['val'] < th['value'] - 1e-12:
+            why.append(f'value cases {d["dung"]}/{d["val"]} below {100*th["value"]:g}%')
+    if not d['pos'] and not d['val']:
+        why.append('no positive or value cases: sensitivity not measurable')
+    if d['neg'] < MIN_NEG:
+        info.append(f'FP not measurable (only {d["neg"]} clean cases, need >= {MIN_NEG})')
+        why.append(f'FP not measurable: {d["neg"]} clean cases < {MIN_NEG}')
+    else:
+        fp = len(d['bao_dong_gia'])
+        info.append(f'FP {fp}/{d["neg"]} (must be 0)')
+        if fp:
+            why.append(f'{fp} false alarms on {d["neg"]} clean cases')
+    broken = d['ca_hong'] + len(d['loi_chay'])
+    info.append(f'broken {broken} (must be 0)')
+    if broken:
+        why.append(f'{broken} broken cases (anchors / not applicable / run errors)')
+    return ('FAIL' if why else 'PASS'), (why if why else info)
+
+
 def _ci(k, n):
     w = wilson(k, n)
     return None if w is None else {'diem': w[0], 'cl': w[1], 'ch': w[2]}
@@ -723,6 +781,8 @@ def main():
     ap.add_argument('--allow-dirty-baseline', action='store_true')
     ap.add_argument('--red-team', metavar='FILE.jsonl',
                     help='nạp tệp red team jsonl làm họ RT (thay v0.0.8); không kèm --family thì chỉ chạy RT')
+    ap.add_argument('--no-gate', action='store_true',
+                    help='report the per-family gate lines but always exit 0 (default: exit 1 when a measured family fails its threshold)')
     ap.add_argument('--loose', action='store_true',
                     help='chấm lỏng như cũ: bị bắt là tính bắt (không đòi mã), neo hỏng bị loại khỏi số đếm')
     args = ap.parse_args()
@@ -881,6 +941,21 @@ def main():
             log(f'  {f}: {d["trang_thai"]}; nhạy chặt {fmt_ci(dp["bat_chat"], dp["n"])}; '
                 f'nhạy lỏng {fmt_ci(dp["bat_long"], dp["n"])}; '
                 f'đặc hiệu {fmt_ci(d["am_tinh"]["qua"], d["am_tinh"]["n"])}; ca hỏng {d["ca_hong"]}')
+        # Gates: exit 1 when a measured family fails (unless --no-gate). The result files above are already written.
+        explicit = bool(args.family)
+        failed = []
+        for f in fams:
+            st, rs = cong_ho(f, fam[f], explicit=explicit or f == 'RT')
+            log(f'GATE {f}: {st} ({"; ".join(rs)})')
+            if st == 'FAIL':
+                failed.append(f)
+        if failed:
+            if args.no_gate:
+                log(f'GATE: FAIL for {", ".join(failed)} (ignored: --no-gate), exit 0')
+                return 0
+            log(f'GATE: FAIL for {", ".join(failed)}, exit 1 (use --no-gate to report only)')
+            return 1
+        log('GATE: PASS')
         return 0
     finally:
         for root, wt in created:

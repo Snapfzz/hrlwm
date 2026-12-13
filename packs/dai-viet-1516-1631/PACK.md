@@ -7,8 +7,8 @@
 | Versioning | Independent of the engine and of the Lean core. Bump the pack version when data or rules change. |
 | Scope | Đại Việt (Lê, Mạc and the Trịnh–Nguyễn period), 1516–1631 inclusive, with the neighbouring Ming, Champa, Joseon, Ryukyu and European sources that mention it. Real history only. |
 | Lean | `formal/packs/dai-viet-1516-1631` (package `dai-viet`, library `DaiViet`, depends on `formal/core`) |
-| Data | this directory |
-| Check | `cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check` (exit 0, last line `TỔNG: 0 lỗi (...)`) |
+| Data | this directory, not committed. Release asset `dai-viet-1516-1631-<version>.tar.xz` on the GitHub release `pack-dai-viet-1516-1631-v<version>`; name, URL and sha256 in `pack.lock.json`. Get it with `python3 -I tools/historical/pack.py fetch`. |
+| Check | `python3 -I tools/historical/pack.py fetch && cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check` (exit 0, last line `TỔNG: 0 lỗi (...)`) |
 
 ## What the pack contains
 

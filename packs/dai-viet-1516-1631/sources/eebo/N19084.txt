@@ -1,8 +1,0 @@
-# The path to riches. An inquiry into the origin and use of money; and into the principles of stocks and banks. : To which are subjoined some thoughts respecting a bank for the Commonwealth. / By a citizen of Massachusetts. ; [Four lines of verse]
-# Sullivan, James, 1744-1808.
-# MDCCXCII. [1792]
-# EEBO-TCP N19084, CC0 1.0 (Text Creation Partnership)
-# https://raw.githubusercontent.com/textcreationpartnership/N19084/master/N19084.xml
-
-## AN INQUIRY, &c.
-WHEN metals were firſt introduced into commerce as money, their value was determined by their weight alone. There was no ſtamp of public authority upon them, expreſſive of their relative value ariſing from their weight and fineneſs. Abraham gave an hundred ſhekels of ſilver for a ſepulchre, and weighed them before all the people. In ſome countries, where gold and ſilver are uſed as money to this day, they are cut in pieces and paſſed by weight. This is practiſed in ſome parts of China, in Tonquin, and in Abyſſinia.

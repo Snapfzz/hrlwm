@@ -47,7 +47,7 @@ path = ".hrlwm/formal/packs/dai-viet-1516-1631"
 
 ## Pack data at run time
 
-The pack's Lean reads its tables from files, not from the build. The book's executables take the checkout root from `HRLWM_ROOT` (default `.hrlwm`) and read `packs/<pack>/` below it. With a git require, set `HRLWM_ROOT` to a checkout at the pinned revision, for example `.lake/packages/hrlwm` when Lake clones the repository.
+The pack's Lean reads its tables from files, not from the build. The book's executables take the checkout root from `HRLWM_ROOT` (default `.hrlwm`) and read `packs/<pack>/` below it. With a git require, set `HRLWM_ROOT` to a checkout at the pinned revision, for example `.lake/packages/hrlwm` when Lake clones the repository. Pack data is not committed: run `python3 -I <checkout>/tools/historical/pack.py fetch` once in that checkout to download the release asset pinned by `packs/<pack>/pack.lock.json`.
 
 ## Python tools
 

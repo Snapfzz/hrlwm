@@ -288,17 +288,22 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
 
 def tao_ban_sao(live, dst: Path):
     """Private copy: dst/hrlwm (formal, packs), dst/book (hoi-vi, book files, world); returns its Layout."""
+    rc = subprocess.run([sys.executable, "-I", os.path.join(live.hr, "tools", "historical", "pack.py"), "verify",
+                         "--pack", wld.PACK], cwd=live.hr).returncode
+    if rc != 0:
+        raise SystemExit("[STOP] pack data does not match pack.lock.json (run tools/historical/pack.py fetch)")
     if dst.exists():
         shutil.rmtree(dst)
     hr = dst / "hrlwm"
     for d in ("formal", "packs"):
-        shutil.copytree(os.path.join(live.hr, d), hr / d, symlinks=True)
+        shutil.copytree(os.path.join(live.hr, d), hr / d, symlinks=True, ignore=shutil.ignore_patterns(".cache"))
     bk = dst / "book"
     bk.mkdir(parents=True)
     # the world sits inside the book dir; keep its place relative to the book dir
     wrel = os.path.relpath(live.world, live.book)
     shutil.copytree(live.world, bk / wrel, symlinks=True, ignore=shutil.ignore_patterns(".hrlwm"))
     os.symlink(str(hr), str(bk / wrel / ".hrlwm"))
+    wld.use_local_requires(str(bk / wrel), str(hr))
     shutil.copytree(os.path.join(live.book, "hoi-vi"), bk / "hoi-vi", symlinks=False)
     for f in wld.BOOK_FILES:
         if os.path.isfile(os.path.join(live.book, f)):

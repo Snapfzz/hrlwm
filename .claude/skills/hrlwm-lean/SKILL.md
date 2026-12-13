@@ -13,6 +13,7 @@ Work goes through Lean first. Lean does not judge style. It keeps the world from
 # once per machine, if ~/.elan is missing
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
 export PATH=$HOME/.elan/bin:$PATH
+python3 -I tools/historical/pack.py fetch   # pack data (not committed; release asset pinned by pack.lock.json)
 cd formal/packs/dai-viet-1516-1631   # the pack; requires ../../core (package `hrlwm`)
 lake build                            # theorems and examples (native_decide: runs a Boolean function)
 lake exe check                        # prints the report; exit 1 if any rule reports an error
@@ -22,7 +23,7 @@ A book's world is its own Lake package (see `docs/book-integration.md`). There, 
 
 Read the **exit code**, not the summary line. The "N errors" line counts only some groups; other failures still exit 1.
 
-Rebuild the raw layer (deterministic): `python3 tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950] or a non-monotone source. Never edit `records.tsv` by hand.
+Rebuild the raw layer (deterministic): `python3 tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950] or a non-monotone source. Never edit `records.tsv` by hand. After any data change, publish a new pack version: `python3 -I tools/historical/pack.py build --version X.Y.Z` writes `dist/packs/<pack>-X.Y.Z.tar.xz` and a new `pack.lock.json`; commit the lock, attach the archive to the release `pack-<pack>-vX.Y.Z`.
 
 ## Where things live
 

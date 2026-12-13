@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Pack data is no longer committed. `packs/dai-viet-1516-1631/` keeps `PACK.md` and `pack.lock.json`; the data (427 files, 39.4 MB) ships as the reproducible archive `dai-viet-1516-1631-0.1.0.tar.xz` (8.1 MB) on the release `pack-dai-viet-1516-1631-v0.1.0`. `tools/historical/pack.py` builds, fetches and verifies it; CI, the bench and the mutation runner check the data against the lock. Earlier commits, including `v0.2.0`, still contain the data in history.
+
 ## 0.2.0 — 2026-12-13
 
 A milestone release. It ships the formal layer and the first historical pack as they stand; it does not claim that the pack's evaluation gates pass. The last complete measurements are in `quality/evals/historical/records`: on the bench families measured in full, no family reaches sensitivity 0.95 with zero false positives, and the full mutation run, the held-out set and the red team have not been repeated on this layout.

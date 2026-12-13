@@ -42,6 +42,7 @@ thư mục tạm ngoài repo), rồi đối chiếu mã trên đầu ra đó. Kh
 """
 import argparse
 import datetime
+import glob
 import hashlib
 import json
 import math
@@ -88,9 +89,12 @@ WORLD = wld.world_dir()
 INST_ID = wld.config(WORLD)['id']
 INST = WORLD
 HRLWM = wld.hrlwm_repo(WORLD)
-BOOK = wld.book_dir(WORLD)
+BOOK = wld.book_dir(WORLD)  # None for a world without a book (pack-world)
 REPO = HRLWM
 ALIASES = wld.aliases(WORLD)
+_sp2 = importlib.util.spec_from_file_location('seal', os.path.join(HERE, 'seal.py'))
+SEAL = importlib.util.module_from_spec(_sp2)
+_sp2.loader.exec_module(SEAL)
 LIVE = wld.Layout(WORLD, BOOK, HRLWM)
 BENCH = os.path.join(INST, 'eval', 'bench')
 
@@ -108,10 +112,11 @@ def kham_pha_ho():
 
 
 FAMILIES = kham_pha_ho()
-FAMILIES = FAMILIES + ['RT']  # RT: ca red team (mặc định v0.0.8, hoặc --red-team), họ riêng, không gộp vào họ G
+SEALED = {}  # families with a sealed held-out file, filled when --split held-out is checked
 RED_TEAM = os.path.join(INST, 'eval', 'red-team', 'v0.0.8.jsonl')  # mặc định; --red-team ghi đè
+# RT: ca red team (mặc định v0.0.8, hoặc --red-team), họ riêng, không gộp vào họ G. A world with no red-team file has no RT.
+FAMILIES = FAMILIES + (['RT'] if os.path.isfile(RED_TEAM) else [])
 KINDS = {'inject_text', 'edit_file', 'raw_copy', 'query_xuat', 'van_rieng'}
-HELD_OUT_FAMILIES = ['G0', 'G1', 'G2', 'G3', 'G4', 'G7', 'G8']
 NGUONG = {  # lấy từ eval/BENCHMARK-WM.md mục 2; chỉ để so sánh, không phải điều kiện ĐẠT
     'RT': 'không có ngưỡng: ca chọn để chui lỗ (red team), không phải điểm đo chung; chỉ báo nhạy và đặc hiệu riêng',
     'G0': 'toàn bộ ca đúng',
@@ -185,28 +190,49 @@ def fmt_ci(k, n):
 
 # ---------------------------------------------------------------- nạp ca
 
-def kiem_sha_held_out(held_dir):
-    """Kiểm sha256 tập held-out so với eval/bench/held-out.sha256. Lỗi thì dừng."""
-    sha_file = os.path.join(BENCH, 'held-out.sha256')
-    if not os.path.isfile(sha_file):
-        raise SystemExit('[DỪNG] thiếu eval/bench/held-out.sha256')
-    listed = {}
-    for line in open(sha_file, encoding='utf-8'):
-        line = line.strip()
-        if not line or line.startswith('#'):
+def doc_sha_held_out():
+    """Sealed held-out hashes: {family: (sha256, file name)}. Two sources: one file per family,
+    `eval/bench/<family>/held-out.sha256` (one line `<sha256>  <family>.jsonl`, written by seal.py), and the old single
+    file `eval/bench/held-out.sha256` (one such line per family), kept for compatibility. A family in both must agree."""
+    out = {}
+    for src in [os.path.join(BENCH, 'held-out.sha256')] + [os.path.join(BENCH, f, 'held-out.sha256') for f in FAMILIES]:
+        if not os.path.isfile(src):
             continue
-        h, name = line.split(None, 1)
-        listed[name.strip()] = h
+        for line in open(src, encoding='utf-8'):
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            h, name = line.split(None, 1)
+            name = name.strip()
+            fam = name[:-len('.jsonl')] if name.endswith('.jsonl') else name
+            if fam in out and out[fam][0] != h:
+                raise SystemExit(f'[DỪNG] hai sha256 khác nhau cho họ {fam}: {src}')
+            out[fam] = (h, name)
+    return out
+
+
+def kiem_sha_held_out(held_dir, fams):
+    """Check the held-out files of the families to run against their sealed sha256, and their disjointness from dev.
+    Any failure stops the run. Returns the families that have a seal."""
+    sealed = doc_sha_held_out()
+    if not sealed:
+        raise SystemExit('[DỪNG] không có sha256 held-out (eval/bench/<họ>/held-out.sha256 hoặc eval/bench/held-out.sha256)')
     if not os.path.isdir(held_dir):
         raise SystemExit(f'[DỪNG] không có thư mục held-out: {held_dir}')
-    for name, h in listed.items():
+    for f in fams:
+        if f == 'RT' or f not in sealed:
+            continue
+        h, name = sealed[f]
         path = os.path.join(held_dir, name)
         if not os.path.isfile(path):
             raise SystemExit(f'[DỪNG] thiếu tệp held-out {name}')
         got = hashlib.sha256(open(path, 'rb').read()).hexdigest()
         if got != h:
             raise SystemExit(f'[DỪNG] sha256 không khớp {name}: {got} ≠ {h}')
-    return listed
+        problems = SEAL.disjoint(os.path.join(BENCH, f, 'dev.jsonl'), path)
+        if problems:
+            raise SystemExit(f'[DỪNG] held-out {name} không tách khỏi dev:\n  ' + '\n  '.join(problems))
+    return sealed
 
 
 def nap_red_team():
@@ -245,7 +271,7 @@ def nap_ca(split, fams, held_dir):
         if split == 'dev':
             path = os.path.join(BENCH, f, 'dev.jsonl')
         else:
-            if f not in HELD_OUT_FAMILIES:
+            if f not in SEALED:
                 out[f] = []
                 continue
             path = os.path.join(held_dir, f + '.jsonl')
@@ -344,7 +370,7 @@ def run_raw(ctx, it):
         return {'id': it['id'], 'family': it['family'], 'kind': it['kind'], 'outcome': 'khong_ap_dung',
                 'detail': f'mã {p["ma"]} xuất hiện {len(hit)} lần', 'source': it['source']}
     cols = lines[hit[0]].split('\t')
-    ten = ['ma', 'nguon', 'tep', 'dong', 'nam_tu', 'nam_den', 'kieu_muc', 'tang', 'van', 'sha1', 'dinh_viet']
+    ten = ['ma', 'nguon', 'tep', 'dong', 'nam_tu', 'nam_den', 'kieu_muc', 'tang', 'van', 'sha1', 'dinh_viet', 'nam_nguon', 'loai']
     for t in thay:
         c = ten.index(t['cot'])
         if cols[c] != t['cu']:
@@ -871,18 +897,26 @@ def main():
     if args.split == 'held-out':
         if not args.held_out_dir:
             raise SystemExit('[DỪNG] held-out cần --held-out-dir')
-        kiem_sha_held_out(args.held_out_dir)
+        SEALED.update(kiem_sha_held_out(args.held_out_dir, fams))
     held_dir = args.held_out_dir or ''
 
     # Uncommitted changes in the inputs? Only HEAD is measured, in both repositories.
     BROOT = wld.git_top(WORLD)
     HROOT = wld.git_top(HRLWM)
     wprefix = os.path.relpath(WORLD, BROOT)
-    bprefix = os.path.relpath(BOOK, BROOT)
-    if bprefix.startswith('..') or wprefix.startswith('..'):
-        raise SystemExit(f'[STOP] book directory {BOOK} is outside its git repo')
+    if BOOK is None:
+        # No book: the world lives inside the hrlwm repository and is measured from the same worktree.
+        if os.path.realpath(BROOT) != os.path.realpath(HROOT):
+            raise SystemExit(f'[STOP] world {WORLD} is not in the hrlwm checkout {HROOT} (a world without a book must be)')
+        bprefix = None
+        dirty_paths = [(HROOT, ['formal', 'packs', wprefix])]
+    else:
+        bprefix = os.path.relpath(BOOK, BROOT)
+        if bprefix.startswith('..') or wprefix.startswith('..'):
+            raise SystemExit(f'[STOP] book directory {BOOK} is outside its git repo')
+        dirty_paths = [(BROOT, [bprefix]), (HROOT, ['formal', 'packs'])]
     dirty = []
-    for root, paths in ((BROOT, [bprefix]), (HROOT, ['formal', 'packs'])):
+    for root, paths in dirty_paths:
         rc, st = git(['status', '--porcelain', '--untracked-files=no', '--'] + paths, root)
         if st.strip():
             dirty.append(f'{root}:\n{st.strip()}')
@@ -892,14 +926,17 @@ def main():
         return 2
     rc, head_b = git(['rev-parse', 'HEAD'], BROOT)
     rc, head_h = git(['rev-parse', 'HEAD'], HROOT)
-    head = head_b.strip()[:12] + '+hrlwm:' + head_h.strip()[:12]
+    head = 'hrlwm:' + head_h.strip()[:12] if BOOK is None else head_b.strip()[:12] + '+hrlwm:' + head_h.strip()[:12]
 
     tmp = tempfile.mkdtemp(prefix='hrlwm-bench-')
     wt_b = os.path.join(tmp, 'book-wt')
     wt_h = os.path.join(tmp, 'hrlwm-wt')
     created = []
     try:
-        for root, wt, sparse in ((BROOT, wt_b, ['/' + bprefix + '/']), (HROOT, wt_h, ['/formal/', '/packs/'])):
+        trees = [(HROOT, wt_h, ['/formal/', '/packs/'] + (['/' + wprefix + '/'] if BOOK is None else []))]
+        if BOOK is not None:
+            trees.insert(0, (BROOT, wt_b, ['/' + bprefix + '/']))
+        for root, wt, sparse in trees:
             rc, o = git(['worktree', 'add', '--no-checkout', '--detach', wt, 'HEAD'], root)
             if rc != 0:
                 raise SystemExit('[STOP] git worktree add: ' + o)
@@ -916,9 +953,10 @@ def main():
             raise SystemExit('[STOP] pack data does not match pack.lock.json (run tools/historical/pack.py fetch):\n' + o)
         dst = os.path.join(wt_h, 'packs', wld.PACK)
         shutil.copytree(os.path.join(HROOT, 'packs', wld.PACK), dst, symlinks=True, dirs_exist_ok=True)
-        w_world = os.path.join(wt_b, wprefix)
-        w_book = os.path.join(wt_b, bprefix)
-        os.symlink(wt_h, os.path.join(w_world, '.hrlwm'))
+        w_world = os.path.join(wt_h if BOOK is None else wt_b, wprefix)
+        w_book = None if BOOK is None else os.path.join(wt_b, bprefix)
+        if BOOK is not None:  # a book world reaches the pack data through this link; the pack world uses relative paths
+            os.symlink(wt_h, os.path.join(w_world, '.hrlwm'))
         # copy the build caches so the baseline build is incremental
         for src, dst in ((LIVE.core, os.path.join(wt_h, 'formal', 'core')),
                          (LIVE.pack_lean, os.path.join(wt_h, 'formal', 'packs', wld.PACK)),
@@ -929,7 +967,7 @@ def main():
         wld.use_local_requires(w_world, wt_h)
         ctx = Ctx(wld.Layout(w_world, w_book, wt_h), tmp)
         ctx.local_requires = (w_world, wt_h)  # re-applied after each reset, which restores the tracked lakefile
-        ctx.wt_roots = [wt_b, wt_h]
+        ctx.wt_roots = [wt_h] if BOOK is None else [wt_b, wt_h]
 
         rc, o = sh(['lake', 'build'], cwd=ctx.lean, timeout=1800)
         if rc != 0:
@@ -945,7 +983,10 @@ def main():
         rc, xo = sh([ctx.xuat], cwd=ctx.lean, timeout=600)
         xuat_obj = json.loads(xo)
         # Đối chiếu phiên bản xuất ra với mã nguồn của chính bản sao này.
-        with open(os.path.join(ctx.lean, 'MortalWorld', 'Version.lean'), encoding='utf-8') as fpb:
+        vfiles = sorted(glob.glob(os.path.join(ctx.lean, '*', 'Version.lean')))  # MortalWorld/ or PackWorld/
+        if not vfiles:
+            raise SystemExit(f'[DỪNG] không có <thư mục>/Version.lean trong {ctx.lean}')
+        with open(vfiles[0], encoding='utf-8') as fpb:
             m_pb = re.search(r'def phienBan : String := "([^"]+)"', fpb.read())
         if not m_pb or m_pb.group(1) != xuat_obj['phienBan']:
             raise SystemExit(f'[DỪNG] phiên bản xuất ra {xuat_obj["phienBan"]} khác mã nguồn '

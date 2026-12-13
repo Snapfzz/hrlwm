@@ -303,6 +303,7 @@ def tao_ban_sao(live, dst: Path):
     wrel = os.path.relpath(live.world, live.book)
     shutil.copytree(live.world, bk / wrel, symlinks=True, ignore=shutil.ignore_patterns(".hrlwm"))
     os.symlink(str(hr), str(bk / wrel / ".hrlwm"))
+    wld.use_local_requires(str(bk / wrel), str(hr))
     shutil.copytree(os.path.join(live.book, "hoi-vi"), bk / "hoi-vi", symlinks=False)
     for f in wld.BOOK_FILES:
         if os.path.isfile(os.path.join(live.book, f)):

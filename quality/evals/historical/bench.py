@@ -791,6 +791,7 @@ def main():
             sl = os.path.join(src, '.lake')
             if os.path.isdir(sl):
                 shutil.copytree(sl, os.path.join(dst, '.lake'), symlinks=True)
+        wld.use_local_requires(w_world, wt_h)
         ctx = Ctx(wld.Layout(w_world, w_book, wt_h), tmp)
         ctx.wt_roots = [wt_b, wt_h]
 

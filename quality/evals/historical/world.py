@@ -164,3 +164,41 @@ def aliases(world):
         return {"files": {}, "prefixes": {}}
     with open(p, encoding="utf-8") as f:
         return json.load(f)
+
+
+PACK_PKG = "dai-viet"
+
+
+def use_local_requires(world, hr):
+    """In a private copy of a world: point its `hrlwm` and pack requires at the hrlwm copy `hr` (path requires).
+
+    A book pins hrlwm with a git require, so Lake builds the clone under `.lake/packages`, not the copy the runner
+    edits. Without this, a case that edits `formal/...` in the copy would not reach the build and would be scored as
+    missed. The live world is never touched. Returns the names of the requires that were rewritten.
+    """
+    import re
+    lf = os.path.join(world, "lakefile.toml")
+    with open(lf, encoding="utf-8") as f:
+        text = f.read()
+    target = {"hrlwm": os.path.join(hr, "formal", "core"), PACK_PKG: os.path.join(hr, "formal", "packs", PACK)}
+    done = []
+
+    def block(m):
+        body = m.group(0)
+        nm = re.search(r'^\s*name\s*=\s*"([^"]+)"', body, re.M)
+        if not nm or nm.group(1) not in target:
+            return body
+        done.append(nm.group(1))
+        return f'[[require]]\nname = "{nm.group(1)}"\npath = "{target[nm.group(1)]}"\n\n'
+
+    text = re.sub(r'\[\[require\]\]\n(?:(?!\[).*\n?)*', block, text)
+    if done:
+        with open(lf, "w", encoding="utf-8") as f:
+            f.write(text)
+        for p in [os.path.join(world, "lake-manifest.json")] + [os.path.join(world, ".lake", "packages", n) for n in done]:
+            if os.path.islink(p) or os.path.isfile(p):
+                os.remove(p)
+            elif os.path.isdir(p):
+                import shutil
+                shutil.rmtree(p)
+    return done

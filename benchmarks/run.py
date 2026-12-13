@@ -42,8 +42,11 @@ def main():
     if min(args.size, args.repeat) < 1:
         p.error("positive size and repeat required")
     rows = [measure(args.size) for _ in range(args.repeat)]
-    revision = subprocess.run(["git", "rev-parse", "HEAD"], text=True,
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], text=True,
                               capture_output=True).stdout.strip() or None
+    except FileNotFoundError:
+        revision = None
     print(json.dumps(dict(version=__version__, revision=revision, seed=None,
           workload="deterministic sequential synthetic claims", size=args.size,
           python=platform.python_version(), os=platform.platform(),

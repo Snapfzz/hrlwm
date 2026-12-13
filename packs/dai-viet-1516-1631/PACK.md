@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Pack ID | `dai-viet-1516-1631` |
-| Pack version | `0.1.0` |
+| Pack version | `0.1.1` |
 | Versioning | Independent of the engine and of the Lean core. Bump the pack version when data or rules change. |
 | Scope | Đại Việt (Lê, Mạc and the Trịnh–Nguyễn period), 1516–1631 inclusive, with the neighbouring Ming, Champa, Joseon, Ryukyu and European sources that mention it. Real history only. |
 | Lean | `formal/packs/dai-viet-1516-1631` (package `dai-viet`, library `DaiViet`, depends on `formal/core`) |
@@ -62,15 +62,15 @@ Chronicle claims count 4 values each (record, statement, year, side).
 
 ## Current counts
 
-From `lake exe check` at this commit (pack version `0.1.0`):
+From `lake exe check` at this commit (pack version `0.1.1`):
 
 | Layer | Records after sha1 dedup | Ledger parameters |
 |---|---|---|
 | Raw layer, `loiViet` (Vietnamese-side history) | 24,298 (2,664 duplicates removed) | 107,414 (17,260 records with a year) |
 | Raw layer, `khuVuc` (regional sources) | 48,696 (787 duplicates removed) | 216,900 (35,406 with a year; 8,272 mention Đại Việt) |
-| Chronicle claims | 112 | 448 |
-| Total ledger parameters | | 324,762 |
+| Chronicle claims | 115 | 460 |
+| Total ledger parameters | | 324,774 |
 
-Other checks: 76,445 of 76,445 raw records match their source line by sha1; 49 of 50 quotations match the source text; 32 of 33 era names are confirmed in the corpus; the leap-month table covers 77 years (1525–1601) with 5 sourced and 72 unknown; 112 claims checked against 9 anchors, with 5 variant groups kept apart.
+Other checks: 76,445 of 76,445 raw records match their source line by sha1; 49 of 50 quotations match the source text; 32 of 33 era names are confirmed in the corpus; the leap-month table covers 77 years (1525–1601) with 5 sourced and 72 unknown; 115 claims checked against 9 anchors, with 5 variant groups kept apart.
 
 These figures do not meet the floor. The ledger counts raw lines the checks read; it has not been audited against the exclusion rules above, so it is an upper bound for some layers and says nothing about the quality of each value. The pack does not claim the 1,000,000 floor.

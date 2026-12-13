@@ -1,4 +1,4 @@
-use crate::{
+use hrlwm::{
     model::Drift,
     world::{Checkpoint, World},
     Result,

@@ -4,11 +4,11 @@ Freeze this contract before implementing or changing a model. It applies to the 
 
 ## First executable gates
 
-From the repository root, use Python 3.11+ and a clean checkout. Install maturin and Rust as described in README.md. Run `make native` and `cargo test --locked` before the Python gates.
+From the repository root, use Python 3.11+ and a clean checkout. Install maturin and Rust as described in the [build guide](../CONTRIBUTING.md). Export `PYTHONPATH=python` for direct module commands. Run `make native` and `cargo test --locked` before the Python gates.
 
 1. Run `python -m unittest discover -s tests -v`. Any failing test blocks publication.
 2. Run `python -m benchmarks.run --size 1000 --repeat 3`. Retain the JSON along with commit, environment, record count, seed and raw samples. The fixture is synthetic. Never add it to the historical ledger.
-3. Run `python -m evaluation.run`. A nonzero exit blocks the core. A missing runner counts as unassessed.
+3. Run `python -m evals.run`. A nonzero exit blocks the core. A missing runner counts as unassessed.
 
 | ID | Experiment | Acceptance |
 |---|---|---|
@@ -33,6 +33,6 @@ Measure wall-clock seconds using a monotonic timer. Include committed writes in 
 6. **Repair and replicate.** Fix root causes, update tests, increment version as needed. A new reviewer reruns the changed scope on a new SHA and independently reopens material sources. Two consecutive passing reviews of the same frozen candidate are required for historical acceptance. Changing inputs resets affected gates.
 7. **Publish.** Archive raw results, hashes, reviewer limitations, unresolved issues and the decision. Do not silently overwrite prior snapshots or promote generated evidence. No promise of background work substitutes for a recorded run.
 
-## Historical pack only
 
-The initial study covers 1516–1631 inclusive, East and Southeast Asia and connected trade networks. Keep screenplay, manuscript and publishing work separate. Each expansion round must add **at least 1,000 net meaningful atomic values** measured against the latest accepted pack. Recheck after upstream changes. Count only deduplicated, sourced values consumed by queries or checks. Exclude padding, unknowns, generated defaults, synthetic data, derived fields, test fixtures, opaque IDs, repeated editions and training weights. Report the formula and corrections. Growth below target remains incomplete. The historical floor is one million values with a two million target. These are independent of software releases.
+
+The [historical pack criteria](../plans/historical.md) are separate from software evaluation.

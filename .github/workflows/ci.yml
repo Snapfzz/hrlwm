@@ -15,9 +15,9 @@ jobs:
           python-version: '3.12'
       - run: rustup default stable
       - run: python -m pip install 'maturin>=1.9,<2'
-      - run: cargo fmt --check
+      - run: cargo fmt --all --check
       - run: make check demo wheel
-      - run: python -m examples.optimize
+      - run: PYTHONPATH=python python -m examples.optimize
       - run: python -m benchmarks.capacity
       - name: Verify installed wheel against Rust CLI
         run: |

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Organized the Rust workspace into core, CLI and bindings crates. Moved the SDK to python/hrlwm and the evaluation runner to evals.run. Public Python imports and storage formats are unchanged.
+
 ## 0.1.0 — 2026-12-13
 
 * Defined benchmark, evaluation and independent research gates before the engine.

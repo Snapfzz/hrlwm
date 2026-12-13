@@ -9,6 +9,6 @@ requires-python = ">=3.11"
 license = "MIT"
 
 [tool.maturin]
-features = ["python"]
+manifest-path = "crates/bindings/Cargo.toml"
 module-name = "hrlwm._native"
-python-source = "."
+python-source = "python"

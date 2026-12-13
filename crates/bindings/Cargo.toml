@@ -1,0 +1,16 @@
+[package]
+name = "hrlwm-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+hrlwm.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+pyo3 = { version = "0.26", features = ["extension-module", "abi3-py311"] }

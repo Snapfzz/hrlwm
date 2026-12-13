@@ -1,0 +1,13 @@
+[package]
+name = "hrlwm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+safetensors = "0.6.2"
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+rusqlite.workspace = true
+sha2 = "0.10"

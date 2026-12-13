@@ -21,7 +21,7 @@ Loại ca (kind):
 Họ RT: ca red team, chỉ chạy ở tập dev, báo riêng, không gộp vào họ G và không có điểm tổng. Mặc định nạp
 <world>/eval/red-team/v0.0.8.jsonl; `--red-team FILE.jsonl` nạp tệp bất kỳ cùng schema (ví dụ v0.0.9.jsonl,
 RT9-*) làm họ RT; khi có `--red-team` mà không có `--family` thì chỉ chạy RT.
-Họ G tự phát hiện: mọi thư mục <world>/eval/bench/G<số>/dev.jsonl (G0, G1, ... G16 ...). `pending.jsonl` không bao giờ được nạp.
+Họ G tự phát hiện: mọi thư mục <world>/eval/bench/G<số hoặc chữ>/dev.jsonl (G0, G1, ... G16, GDD ...). `pending.jsonl` không bao giờ được nạp.
 
 Chấm CHẶT (mặc định; `--loose` về cách cũ):
   - ca dương tính chỉ tính là bắt khi có bằng chứng mã: `expected.code` xuất hiện trong đầu ra; nếu ca không ghi
@@ -95,13 +95,14 @@ BENCH = os.path.join(INST, 'eval', 'bench')
 
 
 def kham_pha_ho():
-    """Mọi thư mục G<số> có dev.jsonl, xếp theo số. `pending.jsonl` và tệp khác bị bỏ qua."""
+    """Every family folder `G<digits>` or `G<letters>` (G0 ... G16, GDD, ...) that has dev.jsonl. Numbered families come
+    first in numeric order, lettered ones after, in name order. `pending.jsonl` and other files are ignored."""
     ho = []
     if os.path.isdir(BENCH):
         for d in os.listdir(BENCH):
-            m = re.fullmatch(r'G(\d+)', d)
+            m = re.fullmatch(r'G([0-9]+|[A-Za-z]+)', d)
             if m and os.path.isfile(os.path.join(BENCH, d, 'dev.jsonl')):
-                ho.append((int(m.group(1)), d))
+                ho.append(((0, int(m.group(1)), '') if m.group(1).isdigit() else (1, 0, m.group(1)), d))
     return [d for _, d in sorted(ho)]
 
 

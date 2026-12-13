@@ -8,7 +8,7 @@ Danh mục: packs/<pack>/sources/eebo/danh-muc.tsv, cột: tcp  toan_van  ghi
 Mỗi văn bản thành <tcp>.txt, mở đầu bằng tiêu đề, tác giả, năm in. MANIFEST.tsv ghi tcp, năm, tác giả,
 tiêu đề, số đoạn giữ, số byte, sha256 của XML gốc, ngày tải, URL. Chạy lại thì chỉ ghi lại tệp đổi.
 
-Dùng: python3 tools/tai-eebo.py [tcp ...]
+Dùng: python3 -I tools/historical/fetch-eebo.py [tcp ...]
 """
 import os
 import csv, datetime, hashlib, re, sys, time, urllib.error, urllib.request

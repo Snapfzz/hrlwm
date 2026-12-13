@@ -5,7 +5,7 @@ Danh mục: packs/<pack>/sources/van-ban/danh-muc.tsv, cột: ma  url  tac_pham 
 Đoạn = khối cách nhau bằng dòng trống; giữ đoạn chứa từ khóa (TU_KHOA, có ranh giới từ), kèm số thứ tự đoạn để dẫn chỗ.
 MANIFEST.tsv: ma, url, số đoạn giữ, số byte, sha256 tệp gốc, ngày tải. Tệp gốc không lưu vào repo.
 
-Dùng: python3 tools/tai-van-ban.py [ma ...]
+Dùng: python3 -I tools/historical/fetch-texts.py [ma ...]
 """
 import os
 import csv, datetime, hashlib, re, sys, time, urllib.request

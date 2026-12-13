@@ -10,7 +10,7 @@ Danh mục nằm ở packs/<pack>/sources/catalog.tsv (một dòng một tác ph
 Mỗi trang lưu thành một tệp .txt (wikitext thô). Manifest packs/<pack>/sources/<ma>/MANIFEST.tsv ghi
 tên trang, revid, thời điểm sửa, số byte, sha256, ngày tải. Chạy lại thì chỉ tải trang có revid mới.
 
-Dùng:  python3 tools/tai-nguon.py [ma ...]      (không đối số = mọi dòng trong danh mục)
+Dùng:  python3 -I tools/historical/fetch-sources.py [ma ...]      (không đối số = mọi dòng trong danh mục)
 Nhẹ tay với máy chủ: nghỉ giữa các lần gọi, lùi khi gặp 429.
 """
 import os

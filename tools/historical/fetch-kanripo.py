@@ -9,7 +9,7 @@ Danh mục: packs/<pack>/sources/kanripo/danh-muc.tsv, cột: kr  ten  toan_van 
 Mỗi tác phẩm thành <kr>.txt (đầu tệp: tên, bản nền, URL repo, commit). MANIFEST.tsv ghi kr, tên, commit, số quyển,
 số đoạn giữ, số byte, sha256 của văn bản gốc ghép, ngày tải. Chạy lại: commit không đổi thì bỏ qua.
 
-Dùng: GITHUB_TOKEN=$(gh auth token) python3 tools/tai-kanripo.py [kr ...]
+Dùng: GITHUB_TOKEN=$(gh auth token) python3 -I tools/historical/fetch-kanripo.py [kr ...]
 """
 import os
 import csv, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request

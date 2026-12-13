@@ -9,7 +9,7 @@
 
 Đầu vào tay (không ghi đè): records/name-catalog.tsv
 
-Chỉ dùng thư viện chuẩn Python. Chạy: python3 core/tools/build-records.py
+Chỉ dùng thư viện chuẩn Python. Chạy: python3 -I tools/historical/build-records.py
 Thoát mã 1 nếu một mốc kiểm tra sai, năm ngoài khoảng, hoặc năm không đơn điệu.
 """
 

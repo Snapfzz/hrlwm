@@ -4,18 +4,26 @@
 
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
-[Architecture](docs/architecture.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
+[Architecture](docs/architecture.md) · [Formal layer](formal/README.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
 ## Installation
 
 Building from source requires Python 3.11 or later, stable Rust with Cargo and a C compiler for bundled SQLite. The following commands install the SDK in a virtual environment on Unix.
 
 ```sh
-git clone https://github.com/0xtrou/hrlwm.git
+git clone https://github.com/Snapfzz/hrlwm.git
 cd hrlwm
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
+```
+
+## Historical pack and formal checks
+
+The repository also holds a Lean 4 formal layer and a first historical pack, Đại Việt 1516–1631, with sourced data and executable checks. They are independent of the engine. The checks are tests of the data against rules, not proofs of world properties. See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) and [book integration](docs/book-integration.md).
+
+```sh
+cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check
 ```
 
 ## Quickstart

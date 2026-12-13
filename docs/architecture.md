@@ -20,6 +20,27 @@ The forecast crate owns the numerical model and isolates tensor encoding in its 
 
 The [boundary tests](../quality/tests/test_boundaries.py) check the Cargo dependency graph and stale-write rejection.
 
+## Formal layer and historical packs
+
+The formal layer is separate from the engine. It is Lean 4 code that checks data against rules. Nothing in the Rust engine or the Python SDK depends on it.
+
+```mermaid
+flowchart TD
+    Book[Book world: fiction, chapters, plot rules] --> Pack
+    Book --> CoreL
+    Pack[Pack Lean: DaiViet] --> CoreL[Core Lean: Hrlwm]
+    Pack --> Data[(packs/dai-viet-1516-1631)]
+    Tools[tools/historical, quality/evals/historical] --> Data
+    Tools --> Book
+```
+
+* `formal/core` holds domain-neutral rules. It knows no region, period or person.
+* `formal/packs/<pack>` binds the core to one body of real-history data: a real-person type, sourced life data, evidence rules and report sections. A pack contains no fiction.
+* `packs/<pack>/` holds the data the pack reads: sources, raw records, tables. It carries its own version and provenance record in `PACK.md`.
+* A book or other fiction layer sits outside this repository. It depends on the core and the pack, defines its own people and events, and may add rules over both. See [book integration](book-integration.md).
+
+The boundary is by data: a rule that reads only real-history data belongs to the pack, and a rule that reads fiction belongs to the book. The pack never imports a book. The checks are executable tests. `native_decide` evaluates a Boolean function; it does not prove a property of the world.
+
 ## Experimental questions
 
 At a fixed date, what could a particular actor have learned from the evidence available in a specific edition of the world? Starting with that same state, how would two resource policies change inventories? How well does a learned transition predict observations that arrived later?

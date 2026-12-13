@@ -43,7 +43,7 @@ name = "dai-viet"
 path = ".hrlwm/formal/packs/dai-viet-1516-1631"
 ```
 
-`.hrlwm` is an untracked symlink to the checkout (git-ignore it). The pack itself requires the core by relative path, so a path require of the pack and a git require of the core resolve to the same package name, which Lake de-duplicates. Keep both requires on the same revision.
+`rev` must be a commit the remote can serve (reachable from a branch or tag). A shallow clone cannot serve it. `.hrlwm` is an untracked symlink to the checkout (git-ignore it). The pack itself requires the core by relative path, so a path require of the pack and a git require of the core resolve to the same package name, which Lake de-duplicates. Keep both requires on the same revision.
 
 ## Pack data at run time
 

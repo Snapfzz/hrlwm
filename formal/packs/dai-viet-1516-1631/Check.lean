@@ -36,7 +36,7 @@ def main (args : List String) : IO UInt32 := do
   let loChep ← inLoiChep rs
   let tuKiemLoi ← tuKiem g
   IO.println "== Khoảng sống người thật (Hrlwm.Life.luatKhoangSong trên persons) =="
-  let ksLoi := Hrlwm.Life.luatKhoangSong persons ++ luatCoKhoangSong
+  let ksLoi := Hrlwm.Life.luatKhoangSong persons ++ luatCoKhoangSong ++ luatMatCoMoc persons mocSu
   for l in ksLoi do IO.println s!"  [LỖI] {l.ma}: {l.noiDung}"
   IO.println s!"  {persons.length} người, {ksLoi.length} lỗi"
   let nhom : List (String × Nat) := [("tầng thô", tho), ("đối chiếu", doiChieu), ("niên hiệu nguồn", niLoi),

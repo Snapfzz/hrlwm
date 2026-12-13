@@ -856,6 +856,8 @@ def neoMocSu : List (String × List String) := [
   ("luyThay", ["lc.v9.084"]),
   ("duyTuMat", ["lc.v9.088"]),
   ("theTongMat", ["lc.v10.002"]),
+  ("kinhTongMat", ["lc.v11.001"]),
+  ("thuDoMat", ["lc.ttd.mat.1264"]),
   ("tranIchTacMat", ["lc.itt.mat.1329"])
 ]
 

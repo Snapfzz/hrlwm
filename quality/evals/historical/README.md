@@ -24,6 +24,28 @@ The runner checks out the committed HEAD of this repository and of the book repo
 
 Case files name files in the layout they were written for (`core/lean/Hrlwm/X.lean`, `instances/<id>/lean/MortalWorld/X.lean`, `instances/<id>/research/...`, and older `lean/Tram/...`). `world.py` maps them to the current files; when an old file was split, the runner picks the candidate that contains the anchor exactly once.
 
+### Options
+
+`--hrlwm PATH` (or env `HRLWM_REPO`) measures that hrlwm checkout instead of the one the world's `.hrlwm` symlink points to; the symlink is not changed. `--no-gate` prints the gate lines but exits 0. `--loose` scores the old way.
+
+### Gates
+
+After the sheet is written the runner prints one line per family, `GATE <family>: PASS|FAIL (...)`, and exits 1 if any measured family fails (exit 2: refused because inputs are dirty; `--no-gate` makes a failed gate exit 0). A family passes when all hold:
+
+- strict sensitivity (a catch counts only with code evidence) is at least its threshold: G0-G8 use the numbers already in `NGUONG` (G1 also 0.99 correct `value` cases, G7 100%), G9-G16 follow section 10 of the book's `BENCHMARK-WM.md` (100% for G9, G11, G13-G16, 0.95 for G10; G12, whose cell is an error count, and GDD, which is not listed, use the general 0.95);
+- no false alarms, measured on at least 5 clean cases. With fewer the line says `FP not measurable` and the gate FAILS: an unmeasured rate is not a pass;
+- no broken cases (stale anchors, not applicable, run errors).
+
+`RT` is reported only (`NOT GATED`). A family with no cases is `SKIP`, unless named with `--family`, then it fails. The thresholds live in `NGUONG_MAY` in `bench.py`; the cells the book marks `[YK]` are proposals the author has not approved.
+
+### `van_rieng` scoring
+
+`check --van` prints every `[LỖI]` line of the draft, and a short draft always has some that are not about its prose: data-load errors, `câu có con số đã kiểm '...' không còn trong văn`, heading rules. Counting them made clean prose a false alarm and made a catch case without `expected.code` a catch from any rule.
+
+Strict mode (default) therefore checks a control draft once per chapter heading: the case's own heading (everything up to its first `---` line) with no prose. A `[LỖI]` line counts only if the control run does not also print it (multiset difference, after replacing the draft path). On that remainder, a clean case is a false alarm only if it is not empty; a catch case is a catch only if it is not empty, and `expected.code`, when given, must be found in it. `--loose` keeps the old rule (any `[LỖI]` counts), to compare.
+
+Limits: attribution is by presence, not by meaning. The output does not say which sentence an error is about (most lines cite a rule and a quoted word, not a position), so an error the prose causes but the heading also causes is hidden, and an unrelated rule that fires only because of the prose (for example a banned word in clean prose of another family) still counts as a false alarm for the family under test. `check` prints at most 50 lines of the prose findings; the control is far below that. Cases without a `---` line use their first three lines as the heading. `inject_text` cases are not changed: they run on a real chapter whose baseline is checked to be clean.
+
 ## Mutation
 
 ```sh

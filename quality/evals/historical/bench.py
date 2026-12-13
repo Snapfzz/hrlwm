@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """HRLWM Bench: chạy bộ thử của một instance (world model) trên bản sao của HEAD.
 
-Cách dùng (từ bất kỳ thư mục nào):
+Cách dùng (từ bất kỳ thư mục nào; mã thoát 1 khi một họ đo được không đạt ngưỡng, trừ khi có --no-gate; xem README):
     python3 -I quality/evals/historical/bench.py --world PATH/TO/world [--family G3] [--split dev|held-out --held-out-dir PATH]
                                    [--out DIR] [--red-team FILE.jsonl] [--loose]
 
@@ -21,7 +21,7 @@ Loại ca (kind):
 Họ RT: ca red team, chỉ chạy ở tập dev, báo riêng, không gộp vào họ G và không có điểm tổng. Mặc định nạp
 <world>/eval/red-team/v0.0.8.jsonl; `--red-team FILE.jsonl` nạp tệp bất kỳ cùng schema (ví dụ v0.0.9.jsonl,
 RT9-*) làm họ RT; khi có `--red-team` mà không có `--family` thì chỉ chạy RT.
-Họ G tự phát hiện: mọi thư mục <world>/eval/bench/G<số>/dev.jsonl (G0, G1, ... G16 ...). `pending.jsonl` không bao giờ được nạp.
+Họ G tự phát hiện: mọi thư mục <world>/eval/bench/G<số hoặc chữ>/dev.jsonl (G0, G1, ... G16, GDD ...). `pending.jsonl` không bao giờ được nạp.
 
 Chấm CHẶT (mặc định; `--loose` về cách cũ):
   - ca dương tính chỉ tính là bắt khi có bằng chứng mã: `expected.code` xuất hiện trong đầu ra; nếu ca không ghi
@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -95,13 +96,14 @@ BENCH = os.path.join(INST, 'eval', 'bench')
 
 
 def kham_pha_ho():
-    """Mọi thư mục G<số> có dev.jsonl, xếp theo số. `pending.jsonl` và tệp khác bị bỏ qua."""
+    """Every family folder `G<digits>` or `G<letters>` (G0 ... G16, GDD, ...) that has dev.jsonl. Numbered families come
+    first in numeric order, lettered ones after, in name order. `pending.jsonl` and other files are ignored."""
     ho = []
     if os.path.isdir(BENCH):
         for d in os.listdir(BENCH):
-            m = re.fullmatch(r'G(\d+)', d)
+            m = re.fullmatch(r'G([0-9]+|[A-Za-z]+)', d)
             if m and os.path.isfile(os.path.join(BENCH, d, 'dev.jsonl')):
-                ho.append((int(m.group(1)), d))
+                ho.append(((0, int(m.group(1)), '') if m.group(1).isdigit() else (1, 0, m.group(1)), d))
     return [d for _, d in sorted(ho)]
 
 
@@ -121,7 +123,29 @@ NGUONG = {  # lấy từ eval/BENCHMARK-WM.md mục 2; chỉ để so sánh, kh�
     'G6': 'nhạy 100%',
     'G7': 'đúng 100%; sai nguy hiểm 0',
     'G8': 'bắt 100%',
+    'G9': 'bắt 100% đột biến seed; 0 báo động giả trên Hồi 1–4',
+    'G10': 'nhạy ≥ 0,95; 0 báo động giả trên Hồi 1–4 (kappa ≥ 0,70 chưa đo)',
+    'G11': 'bắt 100% [YK]; 0 báo động giả [YK]',
+    'G12': '0 lỗi trên lõi [YK] (cổng: nhạy ≥ 0,95, 0 báo động giả: quy tắc chung)',
+    'G13': 'bắt 100% [YK]; 0 mệnh đề siêu nhiên ở T0/T1',
+    'G14': 'bắt 100% (nghiệm thu vòng 9)',
+    'G15': 'bắt 100% [YK]',
+    'G16': 'bắt 100%',
+    'GDD': 'không có trong tài liệu: quy tắc chung (nhạy ≥ 0,95; 0 báo động giả; 0 ca hỏng)',
 }
+# Machine-readable gates (enforced: exit 1 unless --no-gate). Rule for every gated family: strict sensitivity >= `sens`
+# (strict = code evidence, see the docstring), 0 false alarms on at least MIN_NEG clean cases (fewer: "FP not measurable",
+# FAIL), 0 broken cases (anchors, not applicable, run errors). `value`: share of correct `value` cases (G1, G7).
+# G0-G8 carry the numbers already in NGUONG above; G9-G16 follow BENCHMARK-WM.md section 10 ([YK] cells and G12, which
+# gives an error count, and GDD, which the document does not list, take the general rule 0.95). RT has no gate.
+MIN_NEG = 5
+NGUONG_MAY = {
+    'G0': {'sens': 1.0}, 'G1': {'sens': 0.95, 'value': 0.99}, 'G2': {'sens': 1.0}, 'G3': {'sens': 0.95},
+    'G4': {'sens': 0.99}, 'G5': {'sens': 1.0}, 'G6': {'sens': 1.0}, 'G7': {'sens': 1.0, 'value': 1.0},
+    'G8': {'sens': 1.0}, 'G9': {'sens': 1.0}, 'G10': {'sens': 0.95}, 'G11': {'sens': 1.0}, 'G12': {'sens': 0.95},
+    'G13': {'sens': 1.0}, 'G14': {'sens': 1.0}, 'G15': {'sens': 1.0}, 'G16': {'sens': 1.0}, 'GDD': {'sens': 0.95},
+}
+GATE_DEFAULT = {'sens': 0.95, 'value': 1.0}
 ENV = dict(os.environ)
 ENV['PATH'] = os.path.expanduser('~/.elan/bin') + os.pathsep + ENV.get('PATH', '')
 
@@ -334,13 +358,74 @@ def run_raw(ctx, it):
     return evaluate(it, tong, loi, code, '')
 
 
+LOOSE = False          # set from --loose: van_rieng scoring counts every [LỖI] (old behaviour)
+_CTL = {}              # control runs, keyed by (hoi, control text)
+_CTL_LOCK = threading.Lock()
+
+
+def _loi_dong(out, duong):
+    """The `[LỖI]` lines of a `check --van` output, with the draft path replaced by `<F>` so two runs compare."""
+    return [l.strip().replace(duong, '<F>') for l in out.splitlines() if '[LỖI]' in l]
+
+
+def van_nen(van):
+    """The control draft of a van_rieng case: only its heading (everything up to and including the first `---` line;
+    without one, the first three lines). It carries the case's chapter title but none of the case's prose."""
+    dong = van.split('\n')
+    for i, l in enumerate(dong):
+        if l.strip() == '---':
+            return '\n'.join(dong[:i + 1]) + '\n'
+    return '\n'.join(dong[:3]) + '\n'
+
+
+def loi_nen(ctx, hoi, van):
+    """`[LỖI]` lines (path-normalised) of the control draft of `van`, cached. These are errors that exist without the prose:
+    data-load errors, "checked sentence no longer in the text", heading rules."""
+    nen = van_nen(van)
+    key = (hoi, nen)
+    with _CTL_LOCK:
+        if key in _CTL:
+            return _CTL[key]
+    draft = os.path.join(ctx.tmp, 'nhap', 'nen_' + hashlib.sha1(repr(key).encode('utf-8')).hexdigest()[:16] + '.md')
+    open(draft, 'w', encoding='utf-8').write(nen)
+    code, tong, out, loi = chay_kiemtra(ctx, ['--van', draft, '--hoi', str(hoi)])
+    res = _loi_dong(out, draft) if tong >= 0 else None
+    with _CTL_LOCK:
+        _CTL[key] = res
+    return res
+
+
+def loi_gan_voi_van(dong_ca, dong_nen):
+    """Multiset difference: the case's `[LỖI]` lines minus the control's. What is left appears only because of the prose."""
+    con = {}
+    for l in dong_nen:
+        con[l] = con.get(l, 0) + 1
+    ra = []
+    for l in dong_ca:
+        if con.get(l, 0) > 0:
+            con[l] -= 1
+        else:
+            ra.append(l)
+    return ra
+
+
 def run_van(ctx, it):
-    """Văn riêng: ghi văn (payload.van) vào thư mục tạm ngoài repo, soát như một hồi (payload.hoi)."""
+    """Văn riêng: ghi văn (payload.van) vào thư mục tạm ngoài repo, soát như một hồi (payload.hoi).
+    Strict (default): only `[LỖI]` lines that the control draft (same heading, no prose) does not also give count, so a
+    pre-existing error is neither a false alarm on a clean case nor a catch on a case without `expected.code`.
+    `--loose`: every `[LỖI]` counts, as before."""
     p = it['payload']
     draft = os.path.join(ctx.tmp, 'nhap', it['id'].replace('/', '_') + '_van.md')
     open(draft, 'w', encoding='utf-8').write(p['van'])
     code, tong, out, loi = chay_kiemtra(ctx, ['--van', draft, '--hoi', str(p['hoi'])])
-    return evaluate(it, tong, loi, code, '')
+    if LOOSE or tong < 0:
+        return evaluate(it, tong, loi, code, '')
+    nen = loi_nen(ctx, p['hoi'], p['van'])
+    if nen is None:  # control did not run: attribution impossible, fall back to counting every error
+        r = evaluate(it, tong, loi, code, '')
+        r['detail'] = '(không tách được lỗi nền) ' + r.get('detail', '')
+        return r
+    return evaluate(it, tong, loi, code, '', gan=loi_gan_voi_van(_loi_dong(out, draft), nen), n_nen=len(nen))
 
 
 def run_query(ctx, it, xuat_obj):
@@ -366,8 +451,10 @@ def run_query(ctx, it, xuat_obj):
             'expected_value': want, 'got': got}
 
 
-def evaluate(it, tong, loi, code, build_note):
-    """Đối chiếu kết quả với expected. tong = -1 nếu không đọc được TỔNG."""
+def evaluate(it, tong, loi, code, build_note, gan=None, n_nen=0):
+    """Đối chiếu kết quả với expected. tong = -1 nếu không đọc được TỔNG.
+    `gan` (van_rieng, strict): the `[LỖI]` lines attributable to the case's prose; then it alone decides "có lỗi" and
+    the code match, and `n_nen` pre-existing errors are reported in the detail only."""
     exp = it['expected']
     verdict = exp['verdict']
     base = {'id': it['id'], 'family': it['family'], 'kind': it['kind'], 'source': it['source'],
@@ -376,6 +463,12 @@ def evaluate(it, tong, loi, code, build_note):
         base.update(outcome='loi_chay', detail='không đọc được TỔNG từ check')
         return base
     co_loi = tong > 0
+    if gan is not None:
+        co_loi = bool(gan)
+        loi = gan
+        nen_ghi = f' (lỗi nền bỏ qua: {n_nen})' if n_nen else ''
+    else:
+        nen_ghi = ''
     if verdict == 'catch':
         if co_loi:
             text = build_note + ' ' + ' '.join(loi)
@@ -386,12 +479,12 @@ def evaluate(it, tong, loi, code, build_note):
                 co_ma = bool(exp.get('code')) or any('[LỖI]' in l for l in loi)
                 base.update(outcome='bat', co_ma=co_ma, detail=' | '.join(loi[:3]))
         else:
-            base.update(outcome='lot', detail='không có lỗi nào được báo')
+            base.update(outcome='lot', detail='không có lỗi nào được báo' + (' gắn với văn' if gan is not None else '') + nen_ghi)
     elif verdict == 'clean':
         if co_loi:
-            base.update(outcome='bao_dong_gia', detail=' | '.join(loi[:3]))
+            base.update(outcome='bao_dong_gia', detail=' | '.join(loi[:3]) + nen_ghi)
         else:
-            base.update(outcome='sach', detail='0 lỗi')
+            base.update(outcome='sach', detail='0 lỗi' + (' gắn với văn' if gan is not None else '') + nen_ghi)
     else:
         base.update(outcome='loi_chay', detail='expected lạ: ' + verdict)
     return base
@@ -591,6 +684,42 @@ def trang_thai(d):
     return 'ĐÃ CHẠY'
 
 
+def cong_ho(f, d, explicit=False):
+    """Gate for one family. Returns (status, reasons): status is PASS, FAIL, SKIP (no cases, not asked for) or NOT GATED (RT).
+    Sensitivity is always the strict count (`bat_chat`); with --loose broken anchors are not counted, as in the sheet."""
+    if f == 'RT':
+        return 'NOT GATED', ['RT has no threshold: reported only']
+    if d['n_tong'] == 0:
+        return ('FAIL', ['no cases ran']) if explicit else ('SKIP', ['no cases'])
+    th = dict(GATE_DEFAULT)
+    th.update(NGUONG_MAY.get(f, {}))
+    why, info = [], []
+    if d['pos']:
+        ok = d['bat_chat'] / d['pos'] >= th['sens'] - 1e-12
+        info.append(f'sens {d["bat_chat"]}/{d["pos"]} = {100*d["bat_chat"]/d["pos"]:.1f}% (>= {100*th["sens"]:g}%)')
+        if not ok:
+            why.append(f'strict sensitivity {d["bat_chat"]}/{d["pos"]} below {100*th["sens"]:g}%')
+    if d['val']:
+        info.append(f'value {d["dung"]}/{d["val"]} (>= {100*th["value"]:g}%)')
+        if d['dung'] / d['val'] < th['value'] - 1e-12:
+            why.append(f'value cases {d["dung"]}/{d["val"]} below {100*th["value"]:g}%')
+    if not d['pos'] and not d['val']:
+        why.append('no positive or value cases: sensitivity not measurable')
+    if d['neg'] < MIN_NEG:
+        info.append(f'FP not measurable (only {d["neg"]} clean cases, need >= {MIN_NEG})')
+        why.append(f'FP not measurable: {d["neg"]} clean cases < {MIN_NEG}')
+    else:
+        fp = len(d['bao_dong_gia'])
+        info.append(f'FP {fp}/{d["neg"]} (must be 0)')
+        if fp:
+            why.append(f'{fp} false alarms on {d["neg"]} clean cases')
+    broken = d['ca_hong'] + len(d['loi_chay'])
+    info.append(f'broken {broken} (must be 0)')
+    if broken:
+        why.append(f'{broken} broken cases (anchors / not applicable / run errors)')
+    return ('FAIL' if why else 'PASS'), (why if why else info)
+
+
 def _ci(k, n):
     w = wilson(k, n)
     return None if w is None else {'diem': w[0], 'cl': w[1], 'ch': w[2]}
@@ -717,14 +846,18 @@ def main():
     ap.add_argument('--split', choices=['dev', 'held-out'], default='dev')
     ap.add_argument('--held-out-dir', help='thư mục tập held-out (ngoài repo)')
     ap.add_argument('--out', default=os.path.join(BENCH, 'results'))
+    ap.add_argument('--hrlwm', metavar='PATH', help='hrlwm checkout to measure; overrides the world\'s `.hrlwm` symlink (or env HRLWM_REPO)')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--allow-dirty-baseline', action='store_true')
     ap.add_argument('--red-team', metavar='FILE.jsonl',
                     help='nạp tệp red team jsonl làm họ RT (thay v0.0.8); không kèm --family thì chỉ chạy RT')
+    ap.add_argument('--no-gate', action='store_true',
+                    help='report the per-family gate lines but always exit 0 (default: exit 1 when a measured family fails its threshold)')
     ap.add_argument('--loose', action='store_true',
                     help='chấm lỏng như cũ: bị bắt là tính bắt (không đòi mã), neo hỏng bị loại khỏi số đếm')
     args = ap.parse_args()
-    global RED_TEAM
+    global RED_TEAM, LOOSE
+    LOOSE = args.loose
     if args.red_team:
         RED_TEAM = os.path.abspath(args.red_team)
 
@@ -879,6 +1012,21 @@ def main():
             log(f'  {f}: {d["trang_thai"]}; nhạy chặt {fmt_ci(dp["bat_chat"], dp["n"])}; '
                 f'nhạy lỏng {fmt_ci(dp["bat_long"], dp["n"])}; '
                 f'đặc hiệu {fmt_ci(d["am_tinh"]["qua"], d["am_tinh"]["n"])}; ca hỏng {d["ca_hong"]}')
+        # Gates: exit 1 when a measured family fails (unless --no-gate). The result files above are already written.
+        explicit = bool(args.family)
+        failed = []
+        for f in fams:
+            st, rs = cong_ho(f, fam[f], explicit=explicit or f == 'RT')
+            log(f'GATE {f}: {st} ({"; ".join(rs)})')
+            if st == 'FAIL':
+                failed.append(f)
+        if failed:
+            if args.no_gate:
+                log(f'GATE: FAIL for {", ".join(failed)} (ignored: --no-gate), exit 0')
+                return 0
+            log(f'GATE: FAIL for {", ".join(failed)}, exit 1 (use --no-gate to report only)')
+            return 1
+        log('GATE: PASS')
         return 0
     finally:
         for root, wt in created:

@@ -1,5 +1,8 @@
 name = "hrlwm"
-defaultTargets = ["Hrlwm"]
+defaultTargets = ["Hrlwm", "Counterexamples"]
 
 [[lean_lib]]
 name = "Hrlwm"
+
+[[lean_lib]]
+name = "Counterexamples"

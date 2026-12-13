@@ -71,7 +71,14 @@ def book_dir(world):
 
 
 def hrlwm_repo(world):
-    """Real path of the hrlwm checkout the world links to (the `.hrlwm` symlink)."""
+    """Real path of the hrlwm checkout. `--hrlwm PATH` (or env HRLWM_REPO) overrides the world's `.hrlwm` symlink,
+    which is not touched; otherwise the symlink target is used."""
+    over = _arg("--hrlwm") or os.environ.get("HRLWM_REPO")
+    if over:
+        over = os.path.realpath(over)
+        if not os.path.isdir(os.path.join(over, "formal")):
+            raise SystemExit(f"[STOP] --hrlwm {over} has no formal/ directory: not an hrlwm checkout")
+        return over
     link = os.path.join(world, ".hrlwm")
     if not os.path.exists(link):
         raise SystemExit(f"[STOP] {link} is missing: link the hrlwm checkout there (see docs/book-integration.md)")

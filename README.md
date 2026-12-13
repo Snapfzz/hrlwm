@@ -23,8 +23,11 @@ python -m pip install .
 The repository also holds a Lean 4 formal layer and a first historical pack, Đại Việt 1516–1631, with sourced data and executable checks. They are independent of the engine. The checks are tests of the data against rules, not proofs of world properties. See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) and [book integration](docs/book-integration.md).
 
 ```sh
+python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
 cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check
 ```
+
+The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.
 
 ## Quickstart
 

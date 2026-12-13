@@ -5,13 +5,14 @@
 | `hrlwm` | `formal/core` | `Hrlwm` | Domain-neutral rules: calendar and era names, can chi, citations, evidence sources, raw layer, ledger, gate, life spans, report |
 | `dai-viet` | `formal/packs/dai-viet-1516-1631` | `DaiViet` | Historical pack for Đại Việt 1516–1631: real people, evidence rules, Ming history observations, geography, units, chronicle claims, leap months, report sections; executable `check` |
 
-The pack depends on the core by relative path. The pack's data lives in `packs/dai-viet-1516-1631/` (see its `PACK.md`).
+The pack depends on the core by relative path. The pack's data lives in `packs/dai-viet-1516-1631/` (see its `PACK.md`). It is not committed: `python3 -I tools/historical/pack.py fetch` downloads the release asset named in `pack.lock.json`, checks its sha256 and extracts it there.
 
 ## Build and check
 
 Lean 4.36.0 through [elan](https://github.com/leanprover/elan) (the toolchain is pinned in `lean-toolchain`).
 
 ```sh
+python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
 cd formal/core && lake build
 cd ../packs/dai-viet-1516-1631 && lake build && lake exe check
 ```

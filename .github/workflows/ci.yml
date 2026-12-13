@@ -54,5 +54,7 @@ jobs:
         run: cd formal/core && lake build
       - name: Build pack
         run: cd formal/packs/dai-viet-1516-1631 && lake build
+      - name: Fetch pack data (release asset, sha256 from pack.lock.json)
+        run: python3 -I tools/historical/pack.py fetch --pack dai-viet-1516-1631
       - name: Pack check (fails on any error)
         run: cd formal/packs/dai-viet-1516-1631 && lake exe check

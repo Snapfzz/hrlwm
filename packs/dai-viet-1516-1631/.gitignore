@@ -1,0 +1,5 @@
+# Pack data ships as a release asset (see pack.lock.json); fetch with tools/historical/pack.py fetch.
+/*
+!/.gitignore
+!/PACK.md
+!/pack.lock.json

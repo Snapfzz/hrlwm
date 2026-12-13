@@ -7,7 +7,7 @@ Cách dùng (từ bất kỳ thư mục nào):
                                    [--out DIR] [--red-team FILE.jsonl] [--loose]
 
 Two repositories are involved: hrlwm (found through the world's `.hrlwm` link) and the book repo that holds the world.
-Only the committed HEAD of each is measured; the run refuses if tracked files under `formal/` or `packs/` (hrlwm) or
+Only the committed HEAD of each is measured (pack data: the files that match `pack.lock.json`); the run refuses if tracked files under `formal/` or `packs/` (hrlwm) or
 the book directory (book repo) have uncommitted changes. Each case is applied in temporary git worktrees of both repos
 (the world gets a `.hrlwm` link to the hrlwm worktree), built and run, then restored. The repos are not touched.
 
@@ -774,6 +774,13 @@ def main():
             rc, o = git(['-C', wt, 'checkout', '-q', '--detach', 'HEAD'], root)
             if rc != 0:
                 raise SystemExit('[STOP] checkout worktree: ' + o)
+        # Pack data is not tracked: it must match packs/<pack>/pack.lock.json, then it is copied into the worktree.
+        rc, o = sh([sys.executable, '-I', os.path.join(HROOT, 'tools', 'historical', 'pack.py'), 'verify',
+                    '--pack', wld.PACK], cwd=HROOT, timeout=600)
+        if rc != 0:
+            raise SystemExit('[STOP] pack data does not match pack.lock.json (run tools/historical/pack.py fetch):\n' + o)
+        dst = os.path.join(wt_h, 'packs', wld.PACK)
+        shutil.copytree(os.path.join(HROOT, 'packs', wld.PACK), dst, symlinks=True, dirs_exist_ok=True)
         w_world = os.path.join(wt_b, wprefix)
         w_book = os.path.join(wt_b, bprefix)
         os.symlink(wt_h, os.path.join(w_world, '.hrlwm'))

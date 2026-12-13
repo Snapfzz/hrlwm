@@ -3,7 +3,7 @@ import Hrlwm.CanChi
 /-!
 # HRLWM · Đối chiếu câu trích với nguyên văn trong corpus
 
-Phát biểu nào dẫn nguồn có tệp nguyên văn (`NguonTL.tep`, trong `nghien-cuu/nguon/`: một tệp
+Phát biểu nào dẫn nguồn có tệp nguyên văn (`NguonTL.tep`, trong `packs/dai-viet-1516-1631/sources/`: một tệp
 hoặc một thư mục các trang `*.txt`) thì câu trích phải có thật trong tệp, dài ít nhất sáu chữ
 Hán, và mọi chỗ nó xuất hiện phải nằm dưới một đầu mục năm ứng với khoảng năm phát biểu khai.
 Cách đọc đầu mục theo từng nguồn (`NguonTL.kieu`):

@@ -35,7 +35,7 @@ structure NguonTL where
   phe : Phe
   soanNam : Option Nat
   soCap : Bool
-  /-- Tệp nguyên văn trong `nghien-cuu/nguon/`, rỗng nếu corpus chưa có. -/
+  /-- Tệp nguyên văn trong `packs/dai-viet-1516-1631/sources/`, rỗng nếu corpus chưa có. -/
   tep : String := ""
   /-- Cách đọc đầu mục năm của `tep`. -/
   kieu : KieuMuc := .khong

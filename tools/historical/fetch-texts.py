@@ -5,19 +5,22 @@ Danh mục: packs/<pack>/sources/van-ban/danh-muc.tsv, cột: ma  url  tac_pham 
 Đoạn = khối cách nhau bằng dòng trống; giữ đoạn chứa từ khóa (TU_KHOA, có ranh giới từ), kèm số thứ tự đoạn để dẫn chỗ.
 MANIFEST.tsv: ma, url, số đoạn giữ, số byte, sha256 tệp gốc, ngày tải. Tệp gốc không lưu vào repo.
 
-Dùng: python3 tools/tai-van-ban.py [ma ...]
+Dùng: python3 -I tools/historical/fetch-texts.py [ma ...]
 """
 import os
 import csv, datetime, hashlib, re, sys, time, urllib.request
 from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources' / 'van-ban'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 TU_KHOA = re.compile(r'\bcochin[\s-]*chin|\bcauchin|\bcochinchin|\bton[qk]u?in\b|\btun[qk]u?in\b|\btonchin|\bcambo[iy]a\b|\bcambod|'
                      r'\bcamboja|\bchampa\b|\bciampa\b|\bquinam\b|\bfaifo\b|\bannam\b|\banam\b|\blanchang|\blaos\b|\bsinoa\b|\bkeccio\b|\bcachao\b', re.I)
 
 
 def main():
+    if {'-h', '--help'} & set(sys.argv[1:]):
+        print(__doc__.strip())
+        return
     ds = list(csv.DictReader(open(GOC / 'danh-muc.tsv', encoding='utf-8'), delimiter='\t'))
     chon = set(sys.argv[1:])
     mf = GOC / 'MANIFEST.tsv'

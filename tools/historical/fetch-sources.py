@@ -10,15 +10,19 @@ Danh mục nằm ở packs/<pack>/sources/catalog.tsv (một dòng một tác ph
 Mỗi trang lưu thành một tệp .txt (wikitext thô). Manifest packs/<pack>/sources/<ma>/MANIFEST.tsv ghi
 tên trang, revid, thời điểm sửa, số byte, sha256, ngày tải. Chạy lại thì chỉ tải trang có revid mới.
 
-Dùng:  python3 tools/tai-nguon.py [ma ...]      (không đối số = mọi dòng trong danh mục)
+Dùng:  python3 -I tools/historical/fetch-sources.py [ma ...]      (không đối số = mọi dòng trong danh mục)
+        python3 -I tools/historical/fetch-sources.py --pinned [ma ...]
+--pinned: tải đúng revid đã ghi trong MANIFEST.tsv (oldid), không lấy bản mới nhất. So sha256 của
+  từng tệp với manifest; chỉ ghi tệp khi khớp, không ghi lại manifest. Thiếu manifest thì bỏ qua tác phẩm.
 Nhẹ tay với máy chủ: nghỉ giữa các lần gọi, lùi khi gặp 429.
 """
+import argparse
 import os
 import csv, datetime, hashlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 GOC = Path(os.environ.get('HRLWM_PACK') or (Path(__file__).resolve().parent.parent.parent / 'packs' / 'dai-viet-1516-1631')) / 'sources'
-UA = {'User-Agent': 'tram-corpus/0.2 (book research; low request rate)'}
+UA = {'User-Agent': 'historical-source-fetcher/1.0 (research; low request rate)'}
 NGHI = 1.5
 
 
@@ -70,13 +74,14 @@ def noi_dung(wiki, ten_ds):
             yield pg['title'], rv['revid'], rv['timestamp'], rv['slots']['main']['content']
 
 
-def mo_pages(wiki, ten, van):
+def mo_pages(wiki, ten, van, revid=None):
     """Trang chỉ ghép nội dung từ không gian Page: bằng <pages index=…/> thì wikitext thô rỗng chữ.
     Khi đó lấy bản đã dựng (action=parse), bỏ thẻ HTML, nối sau wikitext. Lưu ý: sửa ở trang Page:
     không đổi revid của trang này, nên lần chạy lại không tự biết; xóa tệp để tải lại."""
     if '<pages ' not in van:
         return van
-    html = api(wiki, action='parse', page=ten, prop='text')['parse']['text']
+    nguon = {'oldid': revid} if revid is not None else {'page': ten}
+    html = api(wiki, action='parse', prop='text', **nguon)['parse']['text']
     html = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', html, flags=re.S)
     html = re.sub(r'<br\s*/?>|</p>|</div>|</li>|</tr>', '\n', html)
     chu = re.sub(r'<[^>]+>', '', html)
@@ -155,14 +160,55 @@ def tai(dong):
     print(f'{ma}: {len(ra)} trang, {tong/1e6:.2f} MB, {moi} tệp mới/đổi', flush=True)
 
 
+def tai_ghim(dong):
+    """--pinned: tải đúng revid ghi trong MANIFEST.tsv; so sha256 với manifest, chỉ ghi tệp khi khớp."""
+    ma, wiki = dong['ma'], dong['wiki']
+    if wiki == 'url':
+        print(f'{ma}: nguồn URL không có revid, bỏ qua (--pinned)', flush=True)
+        return
+    thu_muc = GOC / ma
+    mf = thu_muc / 'MANIFEST.tsv'
+    if not mf.exists():
+        print(f'{ma}: chưa có MANIFEST, không ghim được (chạy không --pinned trước)', flush=True)
+        return
+    dong_mf = list(csv.DictReader(mf.open(encoding='utf-8'), delimiter='\t'))
+    tu_khoa = [k for k in dong.get('loc', '').split('|') if k]
+    dat = sai = 0
+    for i in range(0, len(dong_mf), 50):
+        lo = dong_mf[i:i + 50]
+        r = api(wiki, action='query', prop='revisions', rvprop='content|ids', rvslots='main',
+                revids='|'.join(x['revid'] for x in lo))
+        theo_rev = {}
+        for pg in r['query']['pages']:
+            for rv in pg.get('revisions', []):
+                theo_rev[str(rv['revid'])] = rv['slots']['main']['content']
+        for x in lo:
+            van = theo_rev.get(x['revid'])
+            if van is None:
+                sai += 1; print(f"{ma}: không tải được revid {x['revid']} ({x['trang']})", flush=True); continue
+            van = mo_pages(wiki, x['trang'], van, revid=int(x['revid']))
+            if tu_khoa:
+                van = loc_doan(van, tu_khoa)
+            b = van.encode('utf-8')
+            if hashlib.sha256(b).hexdigest() != x['sha256']:
+                sai += 1; print(f"{ma}: sha256 không khớp manifest ({x['trang']}, revid {x['revid']})", flush=True); continue
+            (thu_muc / x['tep']).write_bytes(b); dat += 1
+    print(f'{ma}: ghim {dat} trang khớp manifest, {sai} lỗi', flush=True)
+
+
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    ap.add_argument('ma', nargs='*', help='mã tác phẩm (mặc định: mọi dòng trong catalog.tsv)')
+    ap.add_argument('--pinned', action='store_true',
+                    help='tải đúng revid trong MANIFEST.tsv thay vì bản mới nhất; so sha256')
+    a = ap.parse_args()
     dm = list(csv.DictReader((GOC / 'catalog.tsv').open(encoding='utf-8'), delimiter='\t'))
-    chon = set(sys.argv[1:])
+    chon = set(a.ma)
     for d in dm:
         if d['ma'].startswith('#') or (chon and d['ma'] not in chon):
             continue
         try:
-            tai(d)
+            (tai_ghim if a.pinned else tai)(d)
         except Exception as e:  # một tác phẩm hỏng không chặn các tác phẩm khác
             print(f"{d['ma']}: LỖI {e}", flush=True)
 

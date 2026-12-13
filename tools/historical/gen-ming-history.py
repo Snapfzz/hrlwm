@@ -73,6 +73,8 @@ def observations(folder,n):
                 yield (n,base+active,month,day,kind,clause if day=='-' else clause[2:])
     if active!=hi: raise ValueError((n,active,hi))
 def main():
+    if {'-h','--help'} & set(sys.argv[1:]):
+        print(__doc__.strip()); return
     rows=[r for n in range(16,24) for r in observations(Path(sys.argv[1]),n)]
     if len(set(rows))!=len(rows): raise ValueError([r for r,c in Counter(rows).items() if c>1])
     data=''.join('\t'.join(map(str,r))+'\n' for r in rows)

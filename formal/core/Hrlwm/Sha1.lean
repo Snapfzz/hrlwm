@@ -2,8 +2,8 @@
 # SHA-1 thuần Lean, trên byte UTF-8
 
 Lean core không có SHA-1. Hàm ở đây băm một `ByteArray` (FIPS 180-4), trả chuỗi hex thường.
-Dùng để kiểm `sha1` của mỗi bản ghi tầng thô khớp với dòng gốc trong `nghien-cuu/nguon/`
-(`tools/cat-ban-ghi.py` băm `line.encode("utf-8")`, dòng không có `\n`, không cắt khoảng trắng).
+Dùng để kiểm `sha1` của mỗi bản ghi tầng thô khớp với dòng gốc trong `packs/dai-viet-1516-1631/sources/`
+(`tools/historical/build-records.py` băm `line.encode("utf-8")`, dòng không có `\n`, không cắt khoảng trắng).
 -/
 namespace Hrlwm.Sha1
 

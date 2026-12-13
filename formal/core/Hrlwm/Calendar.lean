@@ -11,8 +11,8 @@ namespace Hrlwm
 
 /-! ## Tháng nhuận (EVAL-08 việc 9)
 
-Tệp `nghien-cuu/lich-phap/thang-nhuan.tsv`: 77 dòng, một cho mỗi năm 1525–1601. Năm có ghi chép tháng
-nhuận (`閏N月` dưới đầu mục năm trong corpus) có tháng, tệp (đường dẫn dưới `nghien-cuu/nguon/`), dòng,
+Tệp `packs/dai-viet-1516-1631/calendar/leap-months.tsv`: 77 dòng, một cho mỗi năm 1525–1601. Năm có ghi chép tháng
+nhuận (`閏N月` dưới đầu mục năm trong corpus) có tháng, tệp (đường dẫn dưới `packs/dai-viet-1516-1631/sources/`), dòng,
 khung (đầu mục năm) và cụm `閏N月`. Năm không có ghi chép là `chưa biết`: không suy bằng lịch Trung Hoa.
 `thangNhuanBang` (năm có ghi chép) phải bằng tệp lúc chạy (`soSanhLichTsv`). Mỗi dòng phải đúng với dòng
 nguồn (`kiemDongThangNhuan`): cụm đúng tháng, dòng chứa cụm, khung nằm trong 40 dòng trên và đúng năm.

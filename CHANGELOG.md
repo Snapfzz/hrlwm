@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-13
 
-Target: 0.2.0.
+A milestone release. It ships the formal layer and the first historical pack as they stand; it does not claim that the pack's evaluation gates pass. The last complete measurements are in `quality/evals/historical/records`: on the bench families measured in full, no family reaches sensitivity 0.95 with zero false positives, and the full mutation run, the held-out set and the red team have not been repeated on this layout.
 
 * Added a Lean 4 formal layer. `formal/core` holds the domain-neutral rules (package `hrlwm`). `formal/packs/dai-viet-1516-1631` is the first historical pack (package `dai-viet`) with a real-person type, evidence rules, chronicle claims, geography, units, leap months, an executable `check` and counterexample tests. The checks are executable tests; `native_decide` does not prove properties of the world.
-* Added the Đại Việt 1516–1631 data pack, `packs/dai-viet-1516-1631`, with `PACK.md` (pack version 0.1.0-dev, scope, provenance and rights status per source, counting formula, current counts). The pack is versioned independently of the engine. It does not meet the one-million-value floor in `plans/historical.md`.
+* Added the Đại Việt 1516–1631 data pack, `packs/dai-viet-1516-1631`, with `PACK.md` (pack version 0.1.0, scope, provenance and rights status per source, counting formula, current counts). The pack is versioned independently of the engine. It does not meet the one-million-value floor in `plans/historical.md`.
 * Added historical tools: source fetchers and the raw-layer builder in `tools/historical`, and the bench and mutation runners in `quality/evals/historical`. The runners take a book world with `--world`. Old evaluation reports are kept in `quality/evals/historical/records`.
 * Added the [book integration guide](docs/book-integration.md), three agent skills under `.claude/skills` and a CI job that builds the Lean packages and runs the pack check.
 * Corrected the repository URL to `github.com/Snapfzz/hrlwm` in `Cargo.toml` and the README.

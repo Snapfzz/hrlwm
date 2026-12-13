@@ -2,7 +2,8 @@
 import argparse
 import json
 import platform
-import sqlite3
+import os
+from hrlwm._native import SQLITE
 import statistics
 import subprocess
 import tempfile
@@ -47,10 +48,10 @@ def main():
                               capture_output=True).stdout.strip() or None
     except FileNotFoundError:
         revision = None
-    print(json.dumps(dict(version=__version__, revision=revision, seed=None,
+    print(json.dumps(dict(version=__version__, revision=os.environ.get("HRLWM_REVISION", revision), seed=None,
           workload="deterministic sequential synthetic claims", size=args.size,
           python=platform.python_version(), os=platform.platform(),
-          sqlite=sqlite3.sqlite_version, samples=rows,
+          sqlite=SQLITE, samples=rows,
           medians={k: statistics.median(row[k] for row in rows) for k in rows[0]}),
           indent=2))
 

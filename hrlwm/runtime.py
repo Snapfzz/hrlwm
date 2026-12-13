@@ -1,20 +1,12 @@
 """Deterministic resource simulation. One tick is the transaction boundary."""
-from .core import _balances, _nat, _text
 
 
 def simulate(world, ticks, policy):
     """Run a pure policy(tick, balances) yielding ordered (from, to, amount) tuples."""
     for tick in ticks:
-        _nat(tick)
-        with world._write():
-            rows = world.events()
-            if any(r["kind"] in ("issue", "transfer", "step") and r["at"] >= tick for r in rows):
-                raise ValueError("simulation ticks must advance beyond resource history")
-            actions = list(policy(tick, _balances(rows)))
-            world._record({"kind": "step", "at": tick, "id": f"step/{tick}"})
-            for i, (sender, to, amount) in enumerate(actions):
-                world._record(dict(kind="transfer", at=tick, id=f"step/{tick}/{i}",
-                                   sender=_text(sender), to=_text(to), amount=amount))
+        cut = world.checkpoint()
+        actions = list(policy(tick, world.balances(point=cut)))
+        world._call("step", cut, at=tick, actions=actions)
     return world.checkpoint()
 
 

@@ -1,13 +1,17 @@
 PYTHON ?= python3
-.PHONY: test benchmark eval check demo wheel
-test:
+.PHONY: native test benchmark eval check demo wheel
+test: native
+	cargo test --locked
 	$(PYTHON) -m unittest discover -s tests -v
-benchmark:
+benchmark: native
 	$(PYTHON) -m benchmarks.run --size 1000 --repeat 3
-eval:
+eval: native
 	$(PYTHON) -m evaluation.run
 check: test benchmark eval
-demo:
+demo: native
 	$(PYTHON) -m examples.grain
 wheel:
-	$(PYTHON) -m pip wheel --no-deps --wheel-dir dist .
+	maturin build --release --locked -o dist
+native:
+	maturin build --release --locked -o target/dev-wheel
+	$(PYTHON) -c 'import zipfile,pathlib; z=zipfile.ZipFile(max(pathlib.Path("target/dev-wheel").glob("*.whl"),key=lambda p:p.stat().st_mtime)); [z.extract(n) for n in z.namelist() if n.startswith("hrlwm/_native.") and n.endswith((".so",".pyd"))]'

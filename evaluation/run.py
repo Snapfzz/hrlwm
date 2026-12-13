@@ -8,7 +8,7 @@ from benchmarks.run import measure
 def main():
     suite = unittest.defaultTestLoader.discover("tests")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.skipped or result.testsRun < 13:
+    if not result.wasSuccessful() or result.skipped or result.testsRun < 16:
         sys.exit(1)
     sample = measure(100)
     if min(sample.values()) <= 0:

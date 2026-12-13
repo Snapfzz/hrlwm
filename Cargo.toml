@@ -1,0 +1,26 @@
+[package]
+name = "hrlwm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/0xtrou/hrlwm"
+description = "HRLWM CPU training and inference reference engine"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+path = "rust/lib.rs"
+
+[[bin]]
+name = "hrlwm-engine"
+path = "rust/main.rs"
+
+[dependencies]
+safetensors = "0.6.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+sha2 = "0.10"
+pyo3 = { version = "0.26", optional = true, features = ["extension-module", "abi3-py311"] }
+
+[features]
+python = ["dep:pyo3"]

@@ -717,6 +717,7 @@ def main():
     ap.add_argument('--split', choices=['dev', 'held-out'], default='dev')
     ap.add_argument('--held-out-dir', help='thư mục tập held-out (ngoài repo)')
     ap.add_argument('--out', default=os.path.join(BENCH, 'results'))
+    ap.add_argument('--hrlwm', metavar='PATH', help='hrlwm checkout to measure; overrides the world\'s `.hrlwm` symlink (or env HRLWM_REPO)')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--allow-dirty-baseline', action='store_true')
     ap.add_argument('--red-team', metavar='FILE.jsonl',

@@ -1,0 +1,13 @@
+name = "dai-viet"
+defaultTargets = ["DaiViet", "check"]
+
+[[require]]
+name = "hrlwm"
+path = "../../core"
+
+[[lean_lib]]
+name = "DaiViet"
+
+[[lean_exe]]
+name = "check"
+root = "Check"

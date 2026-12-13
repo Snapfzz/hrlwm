@@ -81,6 +81,9 @@ def mot(tcp, toan_van):
 
 
 def main():
+    if {'-h', '--help'} & set(sys.argv[1:]):
+        print(__doc__.strip())
+        return
     ds = list(csv.DictReader(open(GOC / 'danh-muc.tsv', encoding='utf-8'), delimiter='\t'))
     chon = set(sys.argv[1:])
     mf = GOC / 'MANIFEST.tsv'

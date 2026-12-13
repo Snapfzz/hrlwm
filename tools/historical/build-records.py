@@ -577,6 +577,9 @@ def fmt_year(y):
 
 
 def main():
+    if {'-h', '--help'} & set(sys.argv[1:]):
+        print(__doc__.strip())
+        return
     stats = Stats()
     files = discover(stats)
     recs = []

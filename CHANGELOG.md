@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+* Pack dai-viet-1516-1631 0.1.1 (release `pack-dai-viet-1516-1631-v0.1.1`, archive sha256 `22a9018d…5181`):
+  * `names.tsv`: verified names for Lê Duy Tân (維新), Vũ Chân (武眞) and Trần Thủ Độ (陳守度).
+  * Rename `vuTrinh` → `vuChan`. The character 眞 reads Chân; "Vũ Trinh" was a misreading (武楨 is a different, later person). The `Person` constructor is renamed, so books must update matches.
+  * `culture-catalog.tsv` vh-022 (chili) and vh-023 (tobacco): `do_tin` is `hoc_thuat` instead of `nguon_goc`, because the corpus has no quotation. They still raise an error before 1601 (author decision qd-v01-18). `check-citations.py` now passes.
+  * READMEs in the pack point at `tools/historical/`.
+  * Persons: Trần Thủ Độ added. Life spans for Lê Trang Tông and Lê Duy Tân. Death anchors for three people. Claims 112 → 115; ledger total 324,774.
+* The pack check runs the life-span rules (`luatKhoangSong`, `luatCoKhoangSong`, `luatMatCoMoc`) as the group "khoảng sống".
+
 * Pack data is no longer committed. `packs/dai-viet-1516-1631/` keeps `PACK.md` and `pack.lock.json`; the data (427 files, 39.4 MB) ships as the reproducible archive `dai-viet-1516-1631-0.1.0.tar.xz` (8.1 MB) on the release `pack-dai-viet-1516-1631-v0.1.0`. `tools/historical/pack.py` builds, fetches and verifies it; CI, the bench and the mutation runner check the data against the lock. Earlier commits, including `v0.2.0`, still contain the data in history.
 
 ## 0.2.0 — 2026-12-13

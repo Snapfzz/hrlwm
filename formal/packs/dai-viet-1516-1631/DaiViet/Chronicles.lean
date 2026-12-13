@@ -511,9 +511,9 @@ def loiChep : List LoiChep := [
   -- lc.v9.084: DNTL 卷02 dòng 65. Tên 陶維慈 = Đào Duy Từ (theo DNTL).
   lc "lc.v9.084" "dntl-tien-bien" "dntl-tien-bien:卷02.txt:65" "初陶維慈嘗勸上勿輸貢賦於鄭"
     (.lap daoDuyTu LapCach.khuyen 1630) 1630 1630 .viet,
-  -- lc.v9.086: TT18 dòng 374 (mục 1631). Người được nói tới: 武眞 (Vũ Trinh), bị 阮潢 ngăn 18 năm.
+  -- lc.v9.086: TT18 dòng 374 (mục 1631). Người được nói tới: 武眞 (Vũ Chân), bị 阮潢 ngăn 18 năm.
   lc "lc.v9.086" "toan-thu" "toan-thu:本紀卷之十八.txt:374" "初爲阮潢所阻凡十八年"
-    (.diChuyen vuTrinh DiCach.troVe 1631) 1631 1631 .viet,
+    (.diChuyen vuChan DiCach.troVe 1631) 1631 1631 .viet,
   -- lc.v9.088: DNTL 卷02 dòng 93.
   lc "lc.v9.088" "dntl-tien-bien" "dntl-tien-bien:卷02.txt:93" "甲戌二十一年冬十月，內贊陶維慈病篤"
     (.mat daoDuyTu 1634) 1634 1634 .viet,
@@ -708,7 +708,7 @@ def tenHan : Person → List String
   | .leTrangTong => ["黎寧", "諱寧", "莊宗裕皇帝", "黎莊宗", "莊尊"]
   | .leDuyTan => ["維新"]
   | .leTheTong => ["維潭", "黎維潭", "世宗"]
-  | .vuTrinh => ["武眞"]
+  | .vuChan => ["武眞"]
   | .nguyenBinhKhiem => ["阮秉謙"]
   | .nguyenUong => ["阮汪", "朗郡公汪"]
   | _ => []
@@ -756,7 +756,7 @@ def chuTheAn : List (String × String) := [
   ("lc.v9.076", "trích dùng 上 (Nguyễn Hoàng) làm chủ thể"),
   ("lc.v9.081", "trích không nêu tên (由海道駛回順化): chủ thể là Nguyễn Hoàng ở câu trước"),
   ("lc.v9.083", "trích gọi 護王 (Trịnh Tùng) chưa có trong bảng ten-nguoi.tsv: tác giả đối chiếu"),
-  ("lc.v9.086", "trích không nêu tên (初爲阮潢所阻): chủ thể là Vũ Trinh (武眞) ở câu trước")
+  ("lc.v9.086", "trích không nêu tên (初爲阮潢所阻): chủ thể là Vũ Chân (武眞) ở câu trước")
 ]
 
 def coHan (trich t : String) : Bool := ((chuHan trich).splitOn (chuHan t)).length > 1

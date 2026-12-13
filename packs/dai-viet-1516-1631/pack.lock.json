@@ -1,12 +1,12 @@
 {
   "pack": "dai-viet-1516-1631",
-  "version": "0.1.0",
-  "release": "pack-dai-viet-1516-1631-v0.1.0",
-  "archive": "dai-viet-1516-1631-0.1.0.tar.xz",
-  "url": "https://github.com/Snapfzz/hrlwm/releases/download/pack-dai-viet-1516-1631-v0.1.0/dai-viet-1516-1631-0.1.0.tar.xz",
-  "archive_sha256": "2d28fbf2954116f38c554f1f1554c7a058bd23dbcdfa10017536ec6a9c36be30",
-  "archive_bytes": 8092732,
-  "content_sha256": "62ddac2b1079f0376e32ed180724e14edd60367f383d2bbb4653d10620335d93",
+  "version": "0.1.1",
+  "release": "pack-dai-viet-1516-1631-v0.1.1",
+  "archive": "dai-viet-1516-1631-0.1.1.tar.xz",
+  "url": "https://github.com/Snapfzz/hrlwm/releases/download/pack-dai-viet-1516-1631-v0.1.1/dai-viet-1516-1631-0.1.1.tar.xz",
+  "archive_sha256": "22a9018d92d4733e4d3a43c67d8f882a7caa253c85d0317c4b0b87506d475181",
+  "archive_bytes": 8093640,
+  "content_sha256": "042871c743432b3071feca276efc70a707f9eea62b97878eab2855b9cfd96631",
   "files": 427,
-  "bytes": 39389463
+  "bytes": 39390731
 }

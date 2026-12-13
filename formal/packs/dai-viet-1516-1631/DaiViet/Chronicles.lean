@@ -524,7 +524,11 @@ def loiChep : List LoiChep := [
     (some { nam := 1567, cum := "正治十年", lyDo := "dòng 13 ghi 正治十年 (正治 bắt đầu 1558, năm thứ 10 = 1567); dòng nằm trước mục năm đầu 1573" }),
   -- lc.v10.002: TT17 dòng 675, mục 己亥 (1599, dòng 638).
   lc "lc.v10.002" "toan-thu" "toan-thu:本紀卷之十七.txt:675" "二十四日，丑時，帝崩"
-    (.mat leTheTong 1599) 1599 1599 .viet
+    (.mat leTheTong 1599) 1599 1599 .viet,
+  -- ---- Vòng 11: năm mất Lê Duy Tân (維新, Kính Tông), để khoảng sống của ông có neo. ----
+  -- lc.v11.001: TT18 dòng 241, mục 己未 (1619, dòng 231); đối chiếu CM31 dòng 193 (cùng năm).
+  lc "lc.v11.001" "toan-thu" "toan-thu:本紀卷之十八.txt:241" "遂逼絞帝，崩後追尊爲惠皇帝，廟號敬宗"
+    (.mat leDuyTan 1619) 1619 1619 .viet
 ]
 
 /-! ## Dị bản (suy ra từ danh sách lời chép) -/
@@ -714,6 +718,8 @@ def chuTheAn : List (String × String) := [
   -- Vòng 10: phần TT17 của 世宗 gọi vua là 帝; tên ở tiêu đề mục (dòng 9) và dòng húy (dòng 11)
   ("lc.v10.001", "trích dùng 帝: chủ thể là 世宗 Lê Thế Tông, theo tiêu đề TT17 dòng 9 (世宗毅皇帝) và dòng 11 (諱維潭)"),
   ("lc.v10.002", "trích dùng 帝: chủ thể là 世宗 Lê Thế Tông (mục 己亥 1599 thuộc phần 世宗, TT17 dòng 9, 11); 帝崩 đi liền 平安王… 奉次子維新立之 ở dòng 677"),
+  -- Vòng 11: phần TT18 của 敬宗 gọi vua là 帝; húy ở dòng 12 (諱維新); trích chỉ có miếu hiệu 敬宗
+  ("lc.v11.001", "trích dùng 帝 và miếu hiệu 敬宗: chủ thể là Lê Duy Tân, theo TT18 dòng 12 (諱維新，世宗次子也)"),
   -- Có sẵn trước vòng 9: chủ thể ẩn
   ("lc.itt.theoQuan.1287", "trích không nêu tên (丁亥歲 支給月俸 冬隨師還國): chủ thể là Trần Ích Tắc ở câu trước, theo Cương mục"),
   ("lc.itt.trungHieu.1286", "trích dùng 帝 (vua Nguyên) và 其 (Trần Ích Tắc) ở câu trước"),

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """HRLWM Bench: chạy bộ thử của một instance (world model) trên bản sao của HEAD.
 
-Cách dùng (từ bất kỳ thư mục nào):
+Cách dùng (từ bất kỳ thư mục nào; mã thoát 1 khi một họ đo được không đạt ngưỡng, trừ khi có --no-gate; xem README):
     python3 -I quality/evals/historical/bench.py --world PATH/TO/world [--family G3] [--split dev|held-out --held-out-dir PATH]
                                    [--out DIR] [--red-team FILE.jsonl] [--loose]
 

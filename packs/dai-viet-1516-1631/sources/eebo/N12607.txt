@@ -1,0 +1,8 @@
+# The travels of the imagination; a true journey from Newcastle to London. : To which are added, American independence, an everlasting deliverance from British tyranny: a poem.
+# Murray, James, 1732-1782.
+# MDCCLXXVIII. [1778]
+# EEBO-TCP N12607, CC0 1.0 (Text Creation Partnership)
+# https://raw.githubusercontent.com/textcreationpartnership/N12607/master/N12607.xml
+
+## Lately publiſhed and now ſelling at Bell's Book-Store, next door to St. Pauls Church, in Third-Street, Philadelphia,
+3 The LIFE of DAVID HUME, the Philoſopher and Hiſtorian, written by himſelf; To which are added, The TRAVELS of a PHILOSOPHER, containing Obſervations on the Manners and Arts of various Nations, in Africa and Aſia. From the French of M. le POIVRE, late Envoy to the King of Cochin-China, and now Intendant of the Iſles of Bourbon and Mauritius.

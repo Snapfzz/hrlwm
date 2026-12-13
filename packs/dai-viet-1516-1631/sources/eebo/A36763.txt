@@ -1,0 +1,17 @@
+# The manner of making of coffee, tea, and chocolate as it is used in most parts of Europe, Asia, Africa, and America, with their vertues / newly done out of French and Spanish.
+# Dufour, Philippe Sylvestre, 1622-1687.
+# 1685.
+# EEBO-TCP A36763, CC0 1.0 (Text Creation Partnership)
+# https://raw.githubusercontent.com/textcreationpartnership/A36763/master/A36763.xml
+
+## THE PREFACE.
+COFFEE grows in Arabia, but the other two come from the Indies, viz. the Tea from the East-Indies, and the Chocolate (or Cacao nut, whereof it is chiefly made) from the West-Indies. The first peice I present you with in this Book is a curious Discourse of COFFEE, done into French out of an Original Copy in Latine, not long since composed by a very learned Physitian of Germany, who would be nameless, to the which I have added some draughts gathered out of the works of some learned Travellers on this same subject. The Second Treatise consists of some particular Remarks extracted from the Dutch East-India Companies Embassy to the Emperour of China. From a relation of the Voyage of the Bishop of Beryte to Cochinchina. From the Voyage of Father Alexander of Rhodes: And from the Medicinal Observations of Nicholas Tulpius a a Physician of Amsterdam.
+
+## The most excellent Virtues of the Berry called Coffee.
+Monsieur de Bourges in the account he gives of the Voyage of the Bishop of Beryte to Cochinchina, reckoning up the incommodities they underwent, in the march of the Caravan through the Desert, sets down, as one of the most insupportable, the want of water, which they were put to much trouble to find, and oftentimes they were forc'd to use corrupted water. Whereupon he sayes,
+
+## OF THE USE OF TEA.
+Monsieur de Bourges, in the Relation (which I have allready instanced,) of the Voyage of the Bishop of Beryte to Cochinchina, speaks thus.
+
+## OF THE USE OF TEA.
+Tea is a leaf, as big, as that of our Pomegranate tree, it grows on little shrubs very much resembling the Myrtle Tree, it is not to be purchased in any Country of the World, but only in two Provinces of China where it grows, one whereof is called Nanquin, whence comes the best Tea, which they name Cha, the other is the Province of Chincheau, in these two Provinces, there is as much care taken in the Crop of this leaf as there is in our Vintages. It grows here in so great abundance, that they have enough thereof to furnish the rest of China, Iapan, Tunquin, Cochinchina, and several other Kingdoms, where they so ordinarily make use of Tea, that those who drink it but three times a day, are the most moderate, others take of it ten or twelve times a day, or to say better, every hour.

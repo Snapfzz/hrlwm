@@ -94,7 +94,29 @@ def persons : List (Life Person) := [
     hienTu := some 1286, hienDen := some 1306 },
   { ai := .leTac,           sinh := none,      mat := none,      coThat := true,
     ghi := "黎崱, tác giả An Nam chí lược. Có mặt từ 1285 (toan-thu 632) đến 1307 (KR2i0020.txt:3151); mất không rõ. hienDen = 1307 + 20 (quy ước)",
-    hienTu := some 1285, hienDen := some 1327 }
+    hienTu := some 1285, hienDen := some 1327 },
+  -- vòng 11: ba người vòng 9 chưa có khoảng sống (thieuKhoangSong); năm và dòng tra trong kho nguồn của gói
+  { ai := .leTrangTong,     sinh := none,      mat := some 1548, coThat := true,
+    ghi := "húy 寧 (又 㫬). Mất 戊申 1548: TT16 dòng 147 「帝崩…廟號莊宗」, CM27 dòng 349. Không có năm sinh; TT16 dòng 11 「壽三十四歳」 nên hienTu = 1548 − 34 = 1514 (suy từ tuổi thọ)",
+    hienTu := some 1514 },
+  { ai := .leDuyTan,        sinh := none,      mat := some 1619, coThat := true,
+    ghi := "húy 維新, Kính Tông, con thứ Thế Tông (TT18 dòng 12 「壽三十二」). Lên ngôi 1599 (TT17 dòng 677). Mất 己未 1619 tháng 5: TT18 dòng 241, CM31 dòng 193. Không có năm sinh; hienTu = 1619 − 32 = 1587 (suy từ tuổi thọ)",
+    hienTu := some 1587 },
+  { ai := .vuTrinh,         sinh := none,      mat := none,      coThat := true,
+    ghi := "武眞 (chữ 眞 đọc là Chân; tên hiển thị Vũ Trinh chờ soát), 順化憲察副使, quê 眞天祿平浪上社: TT18 dòng 374, năm 辛未 1631 (dòng 368). Chỉ có mặt năm 1631. Không có năm sinh/mất trong kho; theo quy ước của gói: hienTu = năm đầu có mặt trong nguồn (1631), hienDen = năm muộn nhất + 20 (1651); 「凡十八年」 cho thấy đã ở Thuận Hóa từ khoảng 1613 (suy, không đưa vào khoảng)",
+    hienTu := some 1631, hienDen := some 1651 }
 ]
+
+/-- Mọi người thật của kiểu `Person` (sinh từ `Person.ofNat`, nên người mới thêm vào kiểu tự có ở đây). -/
+def Person.all : List Person := ((List.range 256).map Person.ofNat).eraseDups
+
+/-- Luật: người thật nào của kiểu `Person` cũng phải có một dòng trong `persons` (không "sống mãi" vì quên khai). -/
+def luatCoKhoangSong (ds : List (Life Person) := persons) : List Hrlwm.Loi :=
+  Person.all.filterMap fun p =>
+    if ds.any (·.ai == p) then none
+    else some ⟨s!"thieuKhoangSong:{p}", s!"{p}: người thật chưa có dòng trong persons"⟩
+
+example : (luatCoKhoangSong []).length = Person.all.length := by native_decide
+example : luatCoKhoangSong = [] := by native_decide
 
 end DaiViet

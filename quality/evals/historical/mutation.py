@@ -222,7 +222,7 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
             phuc_hoi.append((dich, m["tep"]))
             build = m["tep"].endswith(".lean")
         elif m["kieu"] == "tsv":
-            tmp = dst / "tmp" / f"{m['id']}.tsv"
+            tmp = Path(dst.hr).parent / "tmp" / f"{m['id']}.tsv"
             ghi(tmp, ap_tsv(goc_bytes[m["tep"]].decode("utf-8"), m["spec"]))
             extra = ["--ban-ghi", str(tmp)]
         elif m["kieu"] == "tep":

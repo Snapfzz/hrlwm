@@ -26,6 +26,8 @@ inductive Person where
   | leTrangTong | leDuyTan | vuTrinh
   -- vòng 10: Lê Thế Tông (Duy Đàm 維潭), tách khỏi Lê Duy Tân (維新, Lê Kính Tông) theo TT17 dòng 11, 677
   | leTheTong
+  -- vòng 11: Trần Thủ Độ (陳守度), theo yêu cầu của sách (gia phả nhân vật hư cấu); nguồn Cương mục
+  | tranThuDo
   deriving DecidableEq, Repr, Inhabited
 
 def Person.ten : Person → String
@@ -53,6 +55,7 @@ def Person.ten : Person → String
   | .leDuyTan => "Lê Duy Tân"
   | .vuTrinh => "Vũ Trinh"
   | .leTheTong => "Lê Thế Tông"
+  | .tranThuDo => "Trần Thủ Độ"
 
 instance : ToString Person := ⟨Person.ten⟩
 
@@ -104,7 +107,10 @@ def persons : List (Life Person) := [
     hienTu := some 1587 },
   { ai := .vuTrinh,         sinh := none,      mat := none,      coThat := true,
     ghi := "武眞 (chữ 眞 đọc là Chân; tên hiển thị Vũ Trinh chờ soát), 順化憲察副使, quê 眞天祿平浪上社: TT18 dòng 374, năm 辛未 1631 (dòng 368). Chỉ có mặt năm 1631. Không có năm sinh/mất trong kho; theo quy ước của gói: hienTu = năm đầu có mặt trong nguồn (1631), hienDen = năm muộn nhất + 20 (1651); 「凡十八年」 cho thấy đã ở Thuận Hóa từ khoảng 1613 (suy, không đưa vào khoảng)",
-    hienTu := some 1631, hienDen := some 1651 }
+    hienTu := some 1631, hienDen := some 1651 },
+  { ai := .tranThuDo,       sinh := none,      mat := some 1264, coThat := true,
+    ghi := "陳守度. Có mặt từ 甲申 1224, làm 殿前指揮使 (CM chính biên q.5 dòng 595); mất 甲子 1264 tháng giêng (CM q.7 dòng 69). Năm sinh không có trong kho nguồn; hienTu = năm đầu có mặt (quy ước của gói)",
+    hienTu := some 1224 }
 ]
 
 /-- Mọi người thật của kiểu `Person` (sinh từ `Person.ofNat`, nên người mới thêm vào kiểu tự có ở đây). -/

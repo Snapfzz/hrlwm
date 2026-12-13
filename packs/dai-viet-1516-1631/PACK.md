@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Pack ID | `dai-viet-1516-1631` |
-| Pack version | `0.1.0-dev` |
+| Pack version | `0.1.0` |
 | Versioning | Independent of the engine and of the Lean core. Bump the pack version when data or rules change. |
 | Scope | Đại Việt (Lê, Mạc and the Trịnh–Nguyễn period), 1516–1631 inclusive, with the neighbouring Ming, Champa, Joseon, Ryukyu and European sources that mention it. Real history only. |
 | Lean | `formal/packs/dai-viet-1516-1631` (package `dai-viet`, library `DaiViet`, depends on `formal/core`) |
@@ -62,7 +62,7 @@ Chronicle claims count 4 values each (record, statement, year, side).
 
 ## Current counts
 
-From `lake exe check` at this commit (pack version `0.1.0-dev`):
+From `lake exe check` at this commit (pack version `0.1.0`):
 
 | Layer | Records after sha1 dedup | Ledger parameters |
 |---|---|---|

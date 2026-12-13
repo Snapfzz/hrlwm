@@ -2,13 +2,13 @@
 import json
 import sys
 import unittest
-from benchmarks.run import measure
+from quality.benchmarks.run import measure
 
 
 def main():
-    suite = unittest.defaultTestLoader.discover("tests")
+    suite = unittest.defaultTestLoader.discover("quality/tests")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.skipped or result.testsRun < 16:
+    if not result.wasSuccessful() or result.skipped or result.testsRun < 18:
         sys.exit(1)
     sample = measure(100)
     if min(sample.values()) <= 0:

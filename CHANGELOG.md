@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-* Organized the Rust workspace into core, CLI and bindings crates. Moved the SDK to python/hrlwm and the evaluation runner to evals.run. Public Python imports and storage formats are unchanged.
+* Separated world rules, journal persistence and scalar forecasting into independent crates behind the Rust API. The CLI now depends only on forecasting.
+* Split SDK validation, metrics and checkpoint handling. Added World.step for a single atomic tick with an optional expected head.
+* Grouped evaluation, benchmarks and integration tests under quality. Use make check or python -m quality.evals.run with PYTHONPATH=python. Existing public imports and persisted formats are unchanged.
 
 ## 0.1.0 — 2026-12-13
 

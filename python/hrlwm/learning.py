@@ -1,19 +1,7 @@
 """A minimal trainable baseline for scalar, evenly or unevenly spaced series."""
 from . import _native
-import math
-from statistics import mean
-
-
-def _series(rows, minimum):
-    data = list(rows)
-    if len(data) < minimum:
-        raise ValueError("insufficient observations")
-    if any(type(t) is not int or type(x) not in (int, float) or not math.isfinite(x)
-           for t, x in data):
-        raise ValueError("expected integer ticks and finite values")
-    if any(a[0] >= b[0] for a, b in zip(data, data[1:])):
-        raise ValueError("ticks must increase")
-    return data
+from .data import _series
+from .metrics import evaluate as evaluate
 
 
 class Drift:
@@ -40,13 +28,3 @@ class Drift:
 
     def predict(self, tick):
         return self.predict_many([tick])[0]
-
-
-def evaluate(model, rows):
-    data = _series(rows, 1)
-    predictions = model.predict_many(t for t, _ in data)
-    result = dict(n=len(data), mae=mean(abs(x-y) for x, (_, y) in zip(predictions, data)),
-                  persistence_mae=mean(abs(model.last-y) for _, y in data))
-    if not all(math.isfinite(v) for v in result.values()):
-        raise ValueError("nonfinite score")
-    return result

@@ -130,18 +130,41 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 name = "hrlwm"
 version = "0.1.0"
 dependencies = [
- "rusqlite",
- "safetensors",
- "serde",
+ "hrlwm-domain",
+ "hrlwm-forecast",
+ "hrlwm-journal",
  "serde_json",
- "sha2",
+]
+
+[[package]]
+name = "hrlwm-domain"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
 ]
 
 [[package]]
 name = "hrlwm-engine"
 version = "0.1.0"
 dependencies = [
- "hrlwm",
+ "hrlwm-forecast",
+]
+
+[[package]]
+name = "hrlwm-forecast"
+version = "0.1.0"
+dependencies = [
+ "safetensors",
+]
+
+[[package]]
+name = "hrlwm-journal"
+version = "0.1.0"
+dependencies = [
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -150,7 +173,6 @@ version = "0.1.0"
 dependencies = [
  "hrlwm",
  "pyo3",
- "rusqlite",
  "serde_json",
 ]
 

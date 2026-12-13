@@ -1,4 +1,4 @@
-use hrlwm::{model::Drift, Result};
+use hrlwm_forecast::{Drift, Result};
 use std::{
     fs,
     io::{self, BufRead},

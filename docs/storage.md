@@ -15,7 +15,7 @@ SQLite supports the current local workload. The engine requests FULL synchronous
 
 ## Drift tensor schema 1
 
-The [Rust codec](../crates/core/src/model.rs) accepts exactly two tensors. The loader checks the names, shapes, types and finiteness of the floating-point values.
+The [Rust codec](../crates/forecast/src/codec.rs) accepts exactly two tensors. The loader checks the names, shapes, types and finiteness of the floating-point values.
 
 | Tensor | Type | Shape | Meaning |
 |---|---|---|---|

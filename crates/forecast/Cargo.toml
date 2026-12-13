@@ -1,0 +1,9 @@
+[package]
+name = "hrlwm-forecast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+safetensors = "0.6.2"

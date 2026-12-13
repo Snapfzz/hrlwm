@@ -4,7 +4,7 @@
 
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
-[Architecture](docs/architecture.md) · [Evaluation](evals/README.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
+[Architecture](docs/architecture.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
 ## Installation
 
@@ -86,12 +86,15 @@ The last command prints 9 and 11 on separate lines. Fit writes to the supplied p
 
 | Component | Responsibility |
 |---|---|
-| [Rust core](crates/core/src/) | Event validation, replay, branching, CPU training, inference and SafeTensors |
+| [Domain](crates/domain/src/) | Evidence visibility, inventory rules and step proposals |
+| [Journal](crates/journal/src/) | SQLite transactions, event integrity, checkpoints and branches |
+| [Forecast](crates/forecast/src/) | CPU training, prediction and SafeTensors codec |
+| [Core](crates/core/src/) | Public Rust API and coordination between rules and storage |
 | [CLI](crates/cli/src/) | Fit and predict from standard input |
 | [PyO3 bindings](crates/bindings/src/) | Native Python extension and batch conversion |
 | [Python SDK](python/hrlwm/) | Input preparation, experiment orchestration, policy callbacks and evaluation |
 
-The [event journal](docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](research/related-work.md) compare the semantics with other simulation frameworks.
+The [event journal](docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](docs/research/related-work.md) compare the semantics with other simulation frameworks.
 
 ## Verification
 
@@ -103,7 +106,7 @@ make check
 make demo
 ```
 
-`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](benchmarks/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
+`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](quality/benchmarks/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
 
 ## License
 

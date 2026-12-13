@@ -4,11 +4,11 @@ Freeze this contract before implementing or changing a model. It applies to the 
 
 ## First executable gates
 
-From the repository root, use Python 3.11+ and a clean checkout. Install maturin and Rust as described in the [build guide](../CONTRIBUTING.md). Export `PYTHONPATH=python` for direct module commands. Run `make native` and `cargo test --locked` before the Python gates.
+From the repository root, use Python 3.11+ and a clean checkout. Install maturin and Rust as described in the [build guide](../../CONTRIBUTING.md). Export `PYTHONPATH=python` for direct module commands. Run `make native` and `cargo test --locked` before the Python gates.
 
-1. Run `python -m unittest discover -s tests -v`. Any failing test blocks publication.
-2. Run `python -m benchmarks.run --size 1000 --repeat 3`. Retain the JSON along with commit, environment, record count, seed and raw samples. The fixture is synthetic. Never add it to the historical ledger.
-3. Run `python -m evals.run`. A nonzero exit blocks the core. A missing runner counts as unassessed.
+1. Run `python -m unittest discover -s quality/tests -v`. Any failing test blocks publication.
+2. Run `python -m quality.benchmarks.run --size 1000 --repeat 3`. Retain the JSON along with commit, environment, record count, seed and raw samples. The fixture is synthetic. Never add it to the historical ledger.
+3. Run `python -m quality.evals.run`. A nonzero exit blocks the core. A missing runner counts as unassessed.
 
 | ID | Experiment | Acceptance |
 |---|---|---|
@@ -35,4 +35,4 @@ Measure wall-clock seconds using a monotonic timer. Include committed writes in 
 
 
 
-The [historical pack criteria](../plans/historical.md) are separate from software evaluation.
+The [historical pack criteria](../../plans/historical.md) are separate from software evaluation.

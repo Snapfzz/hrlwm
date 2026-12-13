@@ -1,0 +1,12 @@
+[package]
+name = "hrlwm-journal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+serde = { version = "1", features = ["derive"] }
+rusqlite.workspace = true
+sha2 = "0.10"

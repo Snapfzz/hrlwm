@@ -6,8 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-safetensors = "0.6.2"
-serde = { version = "1", features = ["derive"] }
+hrlwm-domain.workspace = true
+hrlwm-journal.workspace = true
+hrlwm-forecast.workspace = true
 serde_json.workspace = true
-rusqlite.workspace = true
-sha2 = "0.10"

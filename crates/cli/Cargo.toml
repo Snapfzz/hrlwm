@@ -6,4 +6,4 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-hrlwm.workspace = true
+hrlwm-forecast.workspace = true

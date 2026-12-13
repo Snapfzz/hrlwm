@@ -18,7 +18,7 @@ jobs:
       - run: cargo fmt --all --check
       - run: make check demo wheel
       - run: PYTHONPATH=python python -m examples.optimize
-      - run: python -m benchmarks.capacity
+      - run: python -m quality.benchmarks.capacity
       - name: Verify installed wheel against Rust CLI
         run: |
           cargo build --locked --release --bin hrlwm-engine

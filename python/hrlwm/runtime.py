@@ -6,7 +6,7 @@ def simulate(world, ticks, policy):
     for tick in ticks:
         cut = world.checkpoint()
         actions = list(policy(tick, world.balances(point=cut)))
-        world._call("step", cut, at=tick, actions=actions)
+        world.step(tick, actions, point=cut)
     return world.checkpoint()
 
 

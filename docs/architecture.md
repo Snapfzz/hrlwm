@@ -1,5 +1,25 @@
 # Engine architecture
 
+## Dependency boundaries
+
+Arrows show direct workspace dependencies. The domain, journal and forecast libraries each build independently.
+
+```mermaid
+flowchart TD
+    SDK[Python SDK] --> Bindings[PyO3 bindings]
+    Bindings --> Core[Rust API]
+    Core --> Domain[Domain]
+    Core --> Journal[Journal]
+    Core --> Forecast[Forecast]
+    CLI[CLI] --> Forecast
+```
+
+For a transfer, the core opens a journal transaction and supplies a decision function. The journal checks the expected head when supplied and exposes a read of the locked prefix. Domain rules validate the transfer against the projected inventory. The journal commits the returned events together. A claim needs only field validation and can skip loading the prefix. A rejected decision or failed insert rolls back the transaction.
+
+The forecast crate owns the numerical model and isolates tensor encoding in its codec. The CLI uses this crate directly. The public Rust library re-exports it as `hrlwm::model`. In the SDK, `data` validates observations, `learning` calls the native model, `metrics` scores holdouts, `checkpoint` handles checkpoint JSON, `core` wraps world commands and `runtime` coordinates policy callbacks through `World.step`.
+
+The [boundary tests](../quality/tests/test_boundaries.py) check the Cargo dependency graph and stale-write rejection.
+
 ## Experimental questions
 
 At a fixed date, what could a particular actor have learned from the evidence available in a specific edition of the world? Starting with that same state, how would two resource policies change inventories? How well does a learned transition predict observations that arrived later?

@@ -1,45 +1,9 @@
-"""Versioned event streams. A branch owns an immutable prefix and its own suffix."""
-from ._native import Journal
-from dataclasses import asdict, dataclass
+"""Public world API over the native journal binding."""
+from dataclasses import asdict
 import json
 
-SCHEMA = 1
-
-
-def _text(value):
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError("nonblank text required")
-    return value
-
-
-def _nat(n):
-    if type(n) is not int or n < 0:
-        raise ValueError("expected a nonnegative integer")
-    return n
-
-
-@dataclass(frozen=True)
-class Checkpoint:
-    branch: str
-    seq: int
-    digest: str
-    schema: int = SCHEMA
-
-    def __post_init__(self):
-        _text(self.branch)
-        _nat(self.seq)
-        if _nat(self.schema) != SCHEMA or len(_text(self.digest)) != 64:
-            raise ValueError("unsupported or malformed checkpoint")
-
-    def dumps(self):
-        return json.dumps(asdict(self), sort_keys=True)
-
-    @classmethod
-    def loads(cls, text):
-        obj = json.loads(text)
-        if not isinstance(obj, dict) or set(obj) != {"branch", "seq", "digest", "schema"}:
-            raise ValueError("malformed checkpoint")
-        return cls(**obj)
+from ._native import Journal
+from .checkpoint import Checkpoint, _text
 
 
 class World:
@@ -72,6 +36,10 @@ class World:
     def _append(self, eid, at, kind, **data):
         event = dict(id=eid, at=at, kind=kind, **data)
         return Checkpoint(**self._call("append", event=event))
+
+    def step(self, tick, actions, point=None):
+        """Commit one tick against an optional expected head."""
+        return Checkpoint(**self._call("step", point, at=tick, actions=list(actions)))
 
     def run_plan(self, plan):
         return Checkpoint(**self._call("plan", plan=list(plan)))

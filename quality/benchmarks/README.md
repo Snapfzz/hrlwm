@@ -15,4 +15,4 @@ The [three raw samples](reference.json) use 1,000 sequential synthetic claim wri
 
 SQLite uses synchronous FULL. The worker's physical flush behavior was not measured. Final file size was 487,424 bytes after the fork. Replay includes opening the database, checking the chain and fetching events. The workload excludes network, model calls and compression. It measures neither peak memory nor billion-parameter performance.
 
-The [capacity worksheet](../research/storage.md) explains the separate `python -m benchmarks.capacity` calculation.
+The [capacity worksheet](../../docs/research/storage.md) explains the separate `python -m quality.benchmarks.capacity` calculation.

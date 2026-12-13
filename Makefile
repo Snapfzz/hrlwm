@@ -3,11 +3,11 @@ export PYTHONPATH := $(CURDIR)/python:$(PYTHONPATH)
 .PHONY: native test benchmark eval check demo wheel
 test: native
 	cargo test --locked
-	$(PYTHON) -m unittest discover -s tests -v
+	$(PYTHON) -m unittest discover -s quality/tests -v
 benchmark: native
-	$(PYTHON) -m benchmarks.run --size 1000 --repeat 3
+	$(PYTHON) -m quality.benchmarks.run --size 1000 --repeat 3
 eval: native
-	$(PYTHON) -m evals.run
+	$(PYTHON) -m quality.evals.run
 check: test benchmark eval
 demo: native
 	$(PYTHON) -m examples.grain

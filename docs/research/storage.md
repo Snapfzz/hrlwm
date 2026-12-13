@@ -9,7 +9,7 @@
 
 ## Sizing worksheet
 
-Run `python -m benchmarks.capacity`. Decimal GB and binary MiB/GiB are deliberate. These are payload estimates with no allocation or throughput measurement.
+Run `python -m quality.benchmarks.capacity`. Decimal GB and binary MiB/GiB are deliberate. These are payload estimates with no allocation or throughput measurement.
 
 | One billion dense parameters | Bytes per weight | GB |
 |---|---:|---:|

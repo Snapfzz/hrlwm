@@ -4,7 +4,7 @@ Freeze this contract before implementing or changing a model. It applies to the 
 
 ## First executable gates
 
-From the repository root, use Python 3.11+ and a clean checkout.
+From the repository root, use Python 3.11+ and a clean checkout. Install maturin and Rust as described in README.md. Run `make native` and `cargo test --locked` before the Python gates.
 
 1. Run `python -m unittest discover -s tests -v`. Any failing test blocks publication.
 2. Run `python -m benchmarks.run --size 1000 --repeat 3`. Retain the JSON along with commit, environment, record count, seed and raw samples. The fixture is synthetic. Never add it to the historical ledger.

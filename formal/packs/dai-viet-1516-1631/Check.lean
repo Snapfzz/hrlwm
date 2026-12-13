@@ -39,4 +39,9 @@ def main (args : List String) : IO UInt32 := do
     ("lịch tháng", lichLoi), ("lời chép", loChep), ("tự kiểm", tuKiemLoi)]
   let tong := tongNhom nhom
   IO.println s!"TỔNG: {tong} lỗi (tầng thô {tho}, đối chiếu {doiChieu}, niên hiệu nguồn {niLoi}, lịch tháng {lichLoi}, lời chép {loChep}, tự kiểm {tuKiemLoi})"
+  -- Tổng tham số sổ cái: tầng loiViet + khuVuc (đã khử trùng) + 4 tham số mỗi lời chép (như Report.lean)
+  let thamSoSoCai := match kq? with
+    | some kq => kq.loiViet.thamSo + kq.khuVuc.thamSo + 4 * loiChep.length
+    | none => 0
+  IO.println s!"Ledger total: {thamSoSoCai} parameters"
   return maThoatTong tong

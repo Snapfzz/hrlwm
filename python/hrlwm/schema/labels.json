@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kinds": ["record", "name", "claim", "param", "finding", "gap", "verdict", "case"],
+  "layers": ["raw", "pack", "book", "bench"],
+  "basis": ["proved", "executed", "mechanical", "model", "human", "curated"],
+  "status": ["candidate", "confirmed", "rejected", "withdrawn", "superseded", "unverified", "unbound"],
+  "verdict": ["real", "misread", "intended", "source_conflict", "undecidable", "none"],
+  "severity": ["high", "medium", "low", ""],
+  "label_state": ["unreviewed", "single", "double_blind", "adjudicated", "gold"],
+  "review_roles": ["first", "second", "third", "arbiter"],
+  "quote_match": ["exact", "normalised", "variant_folded", "not_found", "none_given"],
+  "quote_bearing_kinds": ["claim", "finding", "name"],
+  "evidence_forms": {
+    "outsideLife": "proved",
+    "yearRangeInverted": "proved",
+    "sourceHashMismatch": "executed",
+    "quoteMissing": "executed",
+    "sourceConflict": "curated",
+    "modelReading": "model"
+  },
+  "strength": ["strong", "medium", "weak"],
+  "families": ["source", "date", "identity", "entity", "quote", "time", "reading", "right_reason", "wrong_reason", "void", "control"],
+  "stages": ["raw", "quote", "check", "mutation"]
+}

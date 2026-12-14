@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Label schema. `docs/labels.md` defines one label block (`basis`, `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`) with closed vocabularies in `python/hrlwm/schema/labels.json` and a closed reason-code table `reasons.tsv`. `hrlwm.schema.validate_row` enforces the cross-field rules; `hrlwm labels validate` and `hrlwm reasons list` expose it. The core gains `Hrlwm.Basis` (vocabularies and `ReasonCode` with a total `family`) and `Hrlwm.Evidence` (evidence forms with `check`, derived `basis` and `reason`; integer forms use `decide +kernel`, text forms `native_decide`). A test fails when the Lean constructors and the Python files differ.
+* The 209 benchmark cases of `pack-world` carry the label block under `label` instead of the top-level `label_by` and `trang_thai_nhan` (`agent-*` becomes basis `model`, `kit-author` becomes `curated`, `chua_doi_chieu_doc_lap` becomes `label_state: single`, `status: unverified`). The mapping is one to one and reversible (`hrlwm.bench.cases.unmigrate_case`). Case payloads and `expected` are unchanged.
+* The `hrlwm` Python package imports its pipeline modules without the native extension (`World`, `Drift` and the other world SDK names load on first use). New console script `hrlwm`, also `python -m hrlwm`.
 * Pack dai-viet-1516-1631 0.1.1 (release `pack-dai-viet-1516-1631-v0.1.1`, archive sha256 `22a9018d…5181`):
   * `names.tsv`: verified names for Lê Duy Tân (維新), Vũ Chân (武眞) and Trần Thủ Độ (陳守度).
   * Rename `vuTrinh` → `vuChan`. The character 眞 reads Chân; "Vũ Trinh" was a misreading (武楨 is a different, later person). The `Person` constructor is renamed, so books must update matches.

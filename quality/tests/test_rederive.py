@@ -56,7 +56,7 @@ class EraTable(unittest.TestCase):
 
 
 @unittest.skipUnless((ROOT / "packs/dai-viet-1516-1631/records/records.tsv").is_file() and shutil.which("cargo"),
-                     "needs the fetched pack and cargo")
+                     "needs: the fetched pack and cargo")
 class RealPack(unittest.TestCase):
     def test_rust_and_python_agree_on_every_record(self):
         import tempfile

@@ -341,6 +341,16 @@ def _jev(args):
     return 0
 
 
+def _rederive(args):
+    from . import rederive
+    s = rederive.run(args.root or _repo_root(), args.pack, args.bin, args.out)
+    for b, n in s["buckets"].items():
+        if n:
+            print(f"  {b:22s} {n}")
+    print(f"rederive: python {s['python_records']} records, rust {s['rust_records']} records, ledger equal: {s['ledger_equal']}")
+    return 0 if s["ok"] else 1
+
+
 def _world_uncited(args):
     from .jev import run as jrun
     gaps = jrun.uncited_only(args.world, args.chapter)
@@ -397,6 +407,12 @@ def build_parser():
     wg.add_argument("--world", required=True)
     wg.add_argument("--check", action="store_true")
     wg.set_defaults(fn=_world_gen)
+    rd = groups.add_parser("rederive")
+    rd.add_argument("--pack", default="dai-viet-1516-1631")
+    rd.add_argument("--root")
+    rd.add_argument("--bin")
+    rd.add_argument("--out")
+    rd.set_defaults(fn=_rederive)
     wu = world.add_parser("uncited")
     wu.add_argument("--world", required=True)
     wu.add_argument("chapter")

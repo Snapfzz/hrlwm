@@ -12,6 +12,7 @@ Columns of a gap file (`gaps-<stage>.tsv`):
     text_sha256   sha256 of the NFC text the gap is about
     reason_code   a code of reasons.tsv whose stage is the row's stage
     detail        free text, one line
+    anchor_sha256 sha256 of the normalised text (`hrlwm.ids.anchor`): the part of the content id that a verdict is bound to
 
 Rows are sorted by (stage, reason_code, subject_id, gap_id); the file has no timestamps, so the same input gives the
 same bytes. The run id lives in the build manifest, not in the rows.
@@ -19,13 +20,13 @@ same bytes. The run id lives in the build manifest, not in the rows.
 import csv
 import io
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ..ids import Allocator, anchor, fid, source_of
 from ..pack.hashing import text_sha256
 from ..schema import REASONS
 
-COLUMNS = ["gap_id", "stage", "subject_id", "source_ref", "text_sha256", "reason_code", "detail"]
+COLUMNS = ["gap_id", "stage", "subject_id", "source_ref", "text_sha256", "reason_code", "detail", "anchor_sha256"]
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,7 @@ class Gap:
     text_sha256: str
     reason_code: str
     detail: str
-    anchor: str = field(default="", compare=False)  # sha256 of the normalised text; not a column
+    anchor_sha256: str = ""
 
     def row(self):
         return [getattr(self, c) for c in COLUMNS]
@@ -67,8 +68,8 @@ def assign_ids(gaps):
     alloc = Allocator()
     out = []
     for g in sorted_gaps(gaps):
-        short, _ = alloc.add_anchored("gap", source_of(g.subject_id), g.anchor, "", g.reason_code)
-        out.append(Gap(short, g.stage, g.subject_id, g.source_ref, g.text_sha256, g.reason_code, g.detail, g.anchor))
+        short, _ = alloc.add_anchored("gap", source_of(g.subject_id), g.anchor_sha256, "", g.reason_code)
+        out.append(Gap(short, g.stage, g.subject_id, g.source_ref, g.text_sha256, g.reason_code, g.detail, g.anchor_sha256))
     return out
 
 

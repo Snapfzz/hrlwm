@@ -75,7 +75,7 @@ class GapTable(unittest.TestCase):
 
     def test_check_gaps_finds_a_mismatched_stage(self):
         g = make_gap("blank_line", "b:f:2", "f:2", "")
-        bad = Gap(g.gap_id, "quote", g.subject_id, g.source_ref, g.text_sha256, g.reason_code, "")
+        bad = Gap(g.gap_id, "quote", g.subject_id, g.source_ref, g.text_sha256, g.reason_code, "", g.anchor_sha256)
         self.assertEqual(len(check_gaps([bad])), 1)
 
     def test_every_gap_code_makes_a_valid_label_row(self):

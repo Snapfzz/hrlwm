@@ -16,6 +16,14 @@ Groups
     world    check (--world DIR | --pack ID)    Python twin of the kernel's reference check, finding per reference
              gen --world DIR [--check]         write (or check) the generated Lean package of a world directory
              cite --world DIR CHAPTER          list the provisions a chapter's scene spec uses
+    triage   candidates --gaps FILE... --out F      candidates (fid, pattern key, anchor) from gap tables
+             carry --candidates F --verdicts V --out T [--seed N]   carry earlier verdicts over where the evidence is unchanged
+             record --candidates F --verdicts V --key K --verdict X --by WHO [--pattern]   append a verdict
+    review   packet --items F --labeller WHO --out F   a blind packet (hidden fields removed) for one labeller
+             merge --items F --reviews DIR --out F     label state and final label of every item from the review files
+             promote --merged F --out F                adjudicated items with a human reviewer, as gold
+             stats --reviews DIR                       agreement and Cohen's kappa of first and second reviews
+             score --gold F --reviews F --positive L   precision and recall of one labeller against gold
 """
 import argparse
 import csv
@@ -212,6 +220,80 @@ def _world_cite(args):
     return 0
 
 
+def _triage_candidates(args):
+    from . import triage
+    cands = triage.candidates_from_gaps(args.gaps)
+    triage.write_candidates(args.out, cands)
+    print(f"triage candidates: {len(cands)} -> {args.out}")
+    return 0
+
+
+def _triage_carry(args):
+    from . import triage
+    rows = triage.carry(triage.read_candidates(args.candidates), triage.read_verdicts(args.verdicts), args.seed)
+    triage.write_result(args.out, rows)
+    print(json.dumps(triage.summary(rows), sort_keys=True))
+    return 0
+
+
+def _triage_record(args):
+    from . import triage
+    row = triage.record(args.verdicts, triage.read_candidates(args.candidates), args.key, args.verdict, args.by,
+                        "pattern" if args.pattern else "instance", args.reviewer_id)
+    print(json.dumps(row, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+def _review_reviews(path):
+    from . import review
+    p = Path(path)
+    files = sorted(p.glob("*.jsonl")) if p.is_dir() else [p]
+    return [r for f in files for r in review.read_jsonl(f)]
+
+
+def _review_packet(args):
+    from . import review
+    rows = review.packet(review.read_jsonl(args.items))
+    review.write_jsonl(args.out, rows)
+    print(f"review packet: {len(rows)} items for {args.labeller} -> {args.out}")
+    return 0
+
+
+def _review_merge(args):
+    from . import review
+    items = review.read_jsonl(args.items)
+    merged = review.merge(items, _review_reviews(args.reviews))
+    review.write_jsonl(args.out, merged)
+    c = {}
+    for m in merged:
+        c[m["label_state"]] = c.get(m["label_state"], 0) + 1
+    print(json.dumps({"items": len(merged), "by_state": dict(sorted(c.items())),
+                      "needs_adjudication": sum(m["needs_adjudication"] for m in merged),
+                      "problems": sum(len(m["problems"]) for m in merged)}, sort_keys=True))
+    return 1 if any(m["problems"] for m in merged) else 0
+
+
+def _review_promote(args):
+    from . import review
+    gold = [g for g in (review.promote(m) for m in review.read_jsonl(args.merged)) if g]
+    review.write_jsonl(args.out, gold)
+    print(f"review promote: {len(gold)} gold items -> {args.out}")
+    return 0
+
+
+def _review_stats(args):
+    from . import review
+    print(json.dumps(review.agreement(review.pairs_from(_review_reviews(args.reviews))), sort_keys=True))
+    return 0
+
+
+def _review_score(args):
+    from . import review
+    gold = [g for g in review.read_jsonl(args.gold) if not g.get("sample")]
+    print(json.dumps(review.score(gold, _review_reviews(args.reviews), args.positive), sort_keys=True))
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -263,6 +345,49 @@ def build_parser():
     wt.add_argument("--world", required=True)
     wt.add_argument("chapter")
     wt.set_defaults(fn=_world_cite)
+    tri = groups.add_parser("triage").add_subparsers(dest="cmd", required=True)
+    tc = tri.add_parser("candidates")
+    tc.add_argument("--gaps", nargs="+", required=True)
+    tc.add_argument("--out", required=True)
+    tc.set_defaults(fn=_triage_candidates)
+    ty = tri.add_parser("carry")
+    ty.add_argument("--candidates", required=True)
+    ty.add_argument("--verdicts", required=True)
+    ty.add_argument("--out", required=True)
+    ty.add_argument("--seed", type=int, default=0)
+    ty.set_defaults(fn=_triage_carry)
+    tr = tri.add_parser("record")
+    tr.add_argument("--candidates", required=True)
+    tr.add_argument("--verdicts", required=True)
+    tr.add_argument("--key", required=True)
+    tr.add_argument("--verdict", required=True)
+    tr.add_argument("--by", required=True)
+    tr.add_argument("--reviewer-id", default="")
+    tr.add_argument("--pattern", action="store_true")
+    tr.set_defaults(fn=_triage_record)
+    rv = groups.add_parser("review").add_subparsers(dest="cmd", required=True)
+    rp_ = rv.add_parser("packet")
+    rp_.add_argument("--items", required=True)
+    rp_.add_argument("--labeller", required=True)
+    rp_.add_argument("--out", required=True)
+    rp_.set_defaults(fn=_review_packet)
+    rm = rv.add_parser("merge")
+    rm.add_argument("--items", required=True)
+    rm.add_argument("--reviews", required=True)
+    rm.add_argument("--out", required=True)
+    rm.set_defaults(fn=_review_merge)
+    rg = rv.add_parser("promote")
+    rg.add_argument("--merged", required=True)
+    rg.add_argument("--out", required=True)
+    rg.set_defaults(fn=_review_promote)
+    rs = rv.add_parser("stats")
+    rs.add_argument("--reviews", required=True)
+    rs.set_defaults(fn=_review_stats)
+    rc = rv.add_parser("score")
+    rc.add_argument("--gold", required=True)
+    rc.add_argument("--reviews", required=True)
+    rc.add_argument("--positive", required=True)
+    rc.set_defaults(fn=_review_score)
     return p
 
 

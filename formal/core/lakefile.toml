@@ -6,3 +6,7 @@ name = "Hrlwm"
 
 [[lean_lib]]
 name = "Counterexamples"
+
+[[lean_exe]]
+name = "conformance"
+root = "Conformance"

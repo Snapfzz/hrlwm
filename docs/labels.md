@@ -86,3 +86,9 @@ No case has had an independent second reading, so none is above `single`. `expec
 ## Not yet built
 
 The schema also names things that no code writes yet: `fid` content-anchored ids, `reviewers` with blind second readings, `carried` verdicts, `screen_flags`. They are not in the validator. Do not describe them as present.
+
+## Quote ladder
+
+`quote_match` records which rung of the ladder found a quote in the line it is cited from. Rungs are tried in order: `exact` (verbatim substring), `normalised` (equal after Unicode NFC and dropping spaces, punctuation, symbols and control characters), `variant_folded` (equal after also folding the character variants in [`variant-fold.tsv`](../python/hrlwm/bind/variant-fold.tsv), for example 爲 and 為), `not_found`. A row with no quote is `none_given`, which is not a miss. A `not_found` quote becomes a `quote_not_found` gap row; a locator that names no existing line becomes `locator_missing`.
+
+The ladder checks that words occur in a line, not that they support a claim, and it never looks at a translation or gloss. Run it with `python3 -I tools/historical/quote-ladder.py`; see [pipeline](pipeline.md).

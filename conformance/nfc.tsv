@@ -1,0 +1,13 @@
+name	input_cp	expected_cp	expect
+a + acute	0061 0301	00E1	same
+e circumflex + acute	0065 0302 0301	1EBF	same
+viet nfd	0056 0069 0065 0323 0302 0074	0056 0069 1EC7 0074	same
+d stroke	0111	0111	same
+o horn + dot below	006F 031B 0323	1EE3	same
+already nfc	0110 1EA1 0069 0020 0056 0069 1EC7 0074	0110 1EA1 0069 0020 0056 0069 1EC7 0074	same
+han unchanged	76CA 7A37	76CA 7A37	same
+tone order swapped	0065 0301 0302	00E9 0302	same
+u horn grave	0075 031B 0300	1EEB	same
+A circumflex hook	0041 0302 0309	1EA8	same
+ascii	0070 006C 0061 0069 006E	0070 006C 0061 0069 006E	same
+mark order not canonical (known divergence)	0065 0301 0323	1EB9 0301	differs

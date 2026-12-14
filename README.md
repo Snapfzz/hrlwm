@@ -55,7 +55,7 @@ See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PAC
 
 ```sh
 python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
-bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, build and check
+bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, generated-Lean sync, Rust re-derivation, build, audit and check
 ```
 
 The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](docs/world-model.md), [reading layer](docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).

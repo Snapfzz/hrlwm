@@ -68,7 +68,7 @@ The Lean kernel checks what the pipeline cites: for every cited source line, tha
 
 ## Audit
 
-`hrlwm audit all` (CI runs it, and `build-model.sh` runs `lint` and the axiom check):
+`hrlwm audit all` (CI runs it, and `build-model.sh` runs `audit all`):
 
 * `lint`: no `sorry`, `axiom`, `implemented_by`, `extern`, `unsafe` or `opaque` in the Lean sources (one allowance: `unsafe` in `formal/core/Audit.lean`, which needs it to load the environment); `set_option maxRecDepth` and `maxHeartbeats` need a `-- budget:` comment; `native_decide` is banned in `Gen/` and a file with `@[proved]` declarations may use it only under `-- exec-check`.
 * `axioms`: `lake exe audit` (`formal/core/Audit.lean`) lists the axioms of every theorem tagged `@[proved]` (`formal/core/Hrlwm/Proved.lean`) and fails on any beyond `propext`, `Classical.choice` and `Quot.sound`. A `native_decide` proof is reported (its axiom is its own). Result: 10 proved theorems in the core and 26 in the pack, none with an extra axiom.

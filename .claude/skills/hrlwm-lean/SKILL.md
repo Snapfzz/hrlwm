@@ -25,7 +25,7 @@ Read the **exit code**, not the summary line. The "N errors" line counts only so
 
 Rebuild the raw layer (deterministic): `python3 -I tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950], a non-monotone source or a broken line ledger (lines = records + blank lines + table headers). Never edit `records.tsv` by hand.
 
-The whole pipeline is `bash tools/historical/build-model.sh` (fetch, records, quote ladder, manifest and reproduce, lock check, core build, pack build and check). Its stages and files are in `docs/pipeline.md`:
+The whole pipeline is `bash tools/historical/build-model.sh` (fetch, records, quote ladder, manifest and reproduce, lock check, generated-Lean sync and world check, Rust re-derivation, core build, pack build, audit, check). Its stages and files are in `docs/pipeline.md`:
 
 - `build-records.py` also writes every dropped or unbound item to `build/<pack>/gaps-raw.tsv` with a reason code (blank line, skipped file, record without a year, repeated sha1, ...) and `raw-summary.json`. These are build output, outside the pack lock.
 - `quote-ladder.py` checks every quote the pack keeps beside a `<file>:<line>` locator by rungs `exact`, `normalised`, `variant_folded`, `not_found`; misses are gap rows and exit 1.

@@ -53,8 +53,11 @@ jobs:
           restore-keys: lake-
       - name: Build core
         run: cd formal/core && lake build
-      - name: Conformance vectors (sha1 and NFC, shared with the Python tests)
-        run: cd formal/core && lake build conformance && lake exe conformance
+      - name: Conformance vectors (Lean runs sha1 and NFC; Python and Rust run all six files)
+        run: |
+          cd formal/core && lake build conformance && lake exe conformance
+          cd ../.. && python3 -m unittest quality.tests.test_conformance
+          rustup default stable && cargo test --locked -p hrlwm-rederive
       - name: Build pack
         run: cd formal/packs/dai-viet-1516-1631 && lake build
       - name: Fetch pack data (release asset, sha256 from pack.lock.json)
@@ -68,6 +71,18 @@ jobs:
           python3 -I tools/historical/quote-ladder.py --pack dai-viet-1516-1631
           PYTHONPATH=python python3 -m hrlwm manifest write --pack dai-viet-1516-1631
           PYTHONPATH=python python3 -m hrlwm reproduce --pack dai-viet-1516-1631
+      - name: Generated Lean is in sync with the pipeline output; pack world references check
+        run: |
+          PYTHONPATH=python python3 -m hrlwm gen check --pack dai-viet-1516-1631
+          PYTHONPATH=python python3 -m hrlwm world check --pack dai-viet-1516-1631
+      - name: Independent re-derivation (Rust) matches every record of the raw layer
+        run: PYTHONPATH=python python3 -m hrlwm rederive --pack dai-viet-1516-1631
+      - name: Audit (lint, axioms of every proved theorem)
+        run: PYTHONPATH=python python3 -m hrlwm audit all --pack dai-viet-1516-1631
+      - name: Synthetic book world builds; seeded bad specs are rejected by the kernel; reading layer tests
+        run: |
+          PYTHONPATH=python python3 -m hrlwm world gen --world examples/book-world --check
+          PYTHONPATH=python python3 -m unittest quality.tests.test_world quality.tests.test_audit_gen quality.tests.test_jev quality.tests.test_rederive
       - name: Pack check (fails on any error)
         run: cd formal/packs/dai-viet-1516-1631 && lake exe check
       - name: Pack world (the bench world with no book) builds and checks clean

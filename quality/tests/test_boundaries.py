@@ -21,6 +21,7 @@ class Boundaries(unittest.TestCase):
             "hrlwm": {"hrlwm-domain", "hrlwm-journal", "hrlwm-forecast"},
             "hrlwm-python": {"hrlwm"},
             "hrlwm-engine": {"hrlwm-forecast"},
+            "hrlwm-rederive": set(),
         }
         for package in workspace:
             owner = names[package]
@@ -35,7 +36,7 @@ class Boundaries(unittest.TestCase):
             deps = {names[d] for d in reached}
             if owner != "hrlwm-python":
                 self.assertNotIn("pyo3", deps, owner)
-            if owner in {"hrlwm-domain", "hrlwm-forecast", "hrlwm-engine"}:
+            if owner in {"hrlwm-domain", "hrlwm-forecast", "hrlwm-engine", "hrlwm-rederive"}:
                 self.assertNotIn("rusqlite", deps, owner)
             if owner in {"hrlwm-domain", "hrlwm-journal"}:
                 self.assertNotIn("safetensors", deps, owner)

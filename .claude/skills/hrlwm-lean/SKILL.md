@@ -32,7 +32,9 @@ The whole pipeline is `bash tools/historical/build-model.sh` (fetch, records, qu
 - `python3 -m hrlwm manifest write|verify` and `python3 -m hrlwm reproduce` (with `PYTHONPATH=python`) hash inputs and outputs of those stages and rebuild them in a scratch directory.
 - `python3 -m hrlwm gaps summary build/<pack>/gaps-*.tsv` counts gaps by reason; `reasons list` prints the closed code table.
 
-Shared Lean and Python vectors: `cd formal/core && lake exe conformance` (sha1 and NFC, files in `conformance/`). After any data change, publish a new pack version: `python3 -I tools/historical/pack.py build --version X.Y.Z` writes `dist/packs/<pack>-X.Y.Z.tar.xz` and a new `pack.lock.json`; commit the lock, attach the archive to the release `pack-<pack>-vX.Y.Z`.
+Shared vectors in `conformance/`: Lean runs sha1 and NFC (`cd formal/core && lake exe conformance`); Python (`quality/tests/test_conformance.py`) and Rust (`cargo test -p hrlwm-rederive`) also run sha256, normalise, span and fid. `python3 -m hrlwm rederive` diffs the independent Rust derivation of `records.tsv` against the Python one.
+
+Generated Lean: `python3 -m hrlwm gen lean` writes `DaiViet/Gen*` (cited lines, citations, ledger, world provisions); `gen check` fails if the committed tree is stale. Never edit `Gen/` by hand. Audit: `python3 -m hrlwm audit all` (lint: no `sorry`, `axiom`, `implemented_by`, `extern`, `unsafe`, `opaque`; axioms of every `@[proved]` theorem via `lake exe audit`). A theorem that should count as `proved` gets the `@[proved]` tag and `decide +kernel`; `native_decide` goes only in handwritten modules under `-- exec-check` and is `executed`. After any data change, publish a new pack version: `python3 -I tools/historical/pack.py build --version X.Y.Z` writes `dist/packs/<pack>-X.Y.Z.tar.xz` and a new `pack.lock.json`; commit the lock, attach the archive to the release `pack-<pack>-vX.Y.Z`.
 
 ## Where things live
 
@@ -43,6 +45,8 @@ Shared Lean and Python vectors: `cd formal/core && lake exe conformance` (sha1 a
 | `python/hrlwm/schema/` | `labels.json`, `reasons.tsv` (closed reason codes), validator; a test keeps them equal to `Basis.lean` and `Evidence.lean` |
 | `python/hrlwm/{bind,pack,bench}/` | Gap rows and quote ladder, hashing and manifest, case labels and mutation classification |
 | `formal/packs/dai-viet-1516-1631/DaiViet/Person.lean` | `Person` (24 real people), life data, `persons` |
+| `.../DaiViet/Gen*`, `CiteCheck.lean`, `WorldCheck.lean` | Generated cited lines, citations, ledger and world provisions (do not edit); handwritten exec-checks that tie them to `persons` and `loiChep` |
+| `formal/core/Hrlwm/{Cite,World,Proved}.lean`, `Audit.lean` | Typed citation and index, provisions with validity and typed references, the `@[proved]` tag, the audit executable |
 | `.../Evidence.lean` | Source table, quotations, statements, real-history rules (`luatMa`, `luatMoc`, `luatRangBuoc`, ...) |
 | `.../Chronicles.lean` | Chronicle claims (112), each pointing to a raw record with a quotation and year; variants kept as separate entries |
 | `.../MingHistory.lean`, `Geography.lean`, `Units.lean`, `LeapMonths.lean` | Ming history observations, places, units, leap-month table rule |
@@ -66,13 +70,17 @@ A book keeps its fiction in its own package: fictional people, events, chapters,
 
 ## Labels
 
-Every row that claims something carries one label block (`docs/labels.md`): `basis` (`proved`, `executed`, `mechanical`, `model`, `human`, `curated`), `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`. `basis` is derived from the evidence form, never typed. Integer evidence forms (`outsideLife`, `yearRangeInverted`) end in `decide +kernel` and are `proved`; checks that end in `native_decide` (text, sha1) are `executed`. A new rule that files findings adds an evidence form, a reason code in `reasons.tsv` and its constructor in `Basis.lean`; `quality/tests/test_labels.py` fails until they agree. Fields the schema names but nothing writes yet (`fid`, blind second readings, carried verdicts) are not built; do not describe them as present.
+Every row that claims something carries one label block (`docs/labels.md`): `basis` (`proved`, `executed`, `mechanical`, `model`, `human`, `curated`), `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`. `basis` is derived from the evidence form, never typed. Integer evidence forms (`outsideLife`, `yearRangeInverted`) end in `decide +kernel` and are `proved`; checks that end in `native_decide` (text, sha1) are `executed`. A new rule that files findings adds an evidence form, a reason code in `reasons.tsv` and its constructor in `Basis.lean`; `quality/tests/test_labels.py` fails until they agree. `fid` (content-anchored ids), blind second readings (`hrlwm review`) and carried verdicts (`hrlwm triage`) exist; `screen_flags` and a human-labelled gold set do not (the gold file is empty). Do not describe them as present.
 
 ## Known limits
 
 - `native_decide` is an executable test, not a proof about history. Lean shows the model is consistent with itself, not that it is true.
 - Not covered: places and routes in general, two places at once, causality, false beliefs, ordering within a year, appearance. Do not say Lean "guarantees" these.
 - A cell is covered only if an injected fault is caught. See the `hrlwm-eval` skill for the bench and mutation runners.
+
+## The world as provisions
+
+A fact is a provision with a validity interval; references between provisions are typed and kernel-checked (`Hrlwm.World`): `present` needs a person valid at that point, `holds` a custody valid then, `uses` an object valid then, `at` a place, `knows` a fact with `known_from` not after the point. Before changing a person, date, object or secret, change the provisions table, run `hrlwm world check`, then `hrlwm world gen` and `lake build`. See `docs/world-model.md`.
 
 ## Working rules
 

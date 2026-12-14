@@ -21,4 +21,12 @@ cd ../packs/dai-viet-1516-1631 && lake build && lake exe check
 
 ## What `native_decide` means here
 
-Most theorems and `example`s end in `native_decide`. That runs a Boolean function and trusts the compiled result. It is an executable test of the data against the rule, not a proof of a property of the world. The counterexample directory holds inputs that the rules must reject.
+Part of the data checks end in `native_decide`; the generated citation and reference theorems and the integer evidence forms use `decide +kernel` instead, which the kernel checks (`hrlwm audit` lists their axioms). That runs a Boolean function and trusts the compiled result. It is an executable test of the data against the rule, not a proof of a property of the world. The counterexample directory holds inputs that the rules must reject.
+
+## Generated and handwritten
+
+`DaiViet/Gen*` (and the core's `Hrlwm/Cite.lean`, `Hrlwm/World.lean` types they use) are split by origin: generated modules are written by `hrlwm gen lean` from the pipeline's tables and carry a header with the sha256 of every input; handwritten modules (`CiteCheck.lean`, `WorldCheck.lean`, `Evidence.lean`) never are. They are committed and a test checks they are in sync. See [pipeline](../docs/pipeline.md#generated-lean) and the [world model](../docs/world-model.md).
+
+## Audit
+
+`lake exe audit` (core) lists the axioms of every theorem tagged `@[proved]`; `hrlwm audit all` adds a lint that bans `sorry`, `axiom`, `implemented_by`, `extern`, `unsafe` and `opaque`.

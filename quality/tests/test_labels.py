@@ -157,7 +157,7 @@ class MigratedCases(unittest.TestCase):
         self.assertGreaterEqual(total, 209)
 
     def test_migration_loses_nothing(self):
-        old = {"id": "X", "family": "G1", "label_by": "agent-haiku-A", "trang_thai_nhan": "chua_doi_chieu_doc_lap",
+        old = {"id": "X", "family": "G1", "label_by": "agent-a", "trang_thai_nhan": "chua_doi_chieu_doc_lap",
                "provenance": {"kind": "moved"}}
         new = migrate_case(old)
         self.assertEqual(new["label"]["basis"], "model")

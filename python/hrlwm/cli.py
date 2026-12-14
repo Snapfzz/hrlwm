@@ -170,7 +170,7 @@ def _audit_axioms(args):
     repo = _repo_root()
     bad = 0
     for label, pkg, modules in (("core", "formal/core", ["Hrlwm"]),
-                                ("pack", f"formal/packs/{args.pack}", ["DaiViet"])):
+                                ("pack", f"formal/packs/{args.pack}", ["DaiViet", "DaiViet.Gen", "DaiViet.CiteCheck", "DaiViet.WorldCheck"])):
         rows, summary, rc = audit.axioms(repo, pkg, modules)
         extra = [r for r in rows if r[1] != "ok"]
         for name, status, axs in extra:

@@ -25,7 +25,7 @@ Part of the data checks end in `native_decide`; the generated citation and refer
 
 ## Generated and handwritten
 
-`DaiViet/Gen*` (and the core's `Hrlwm/Cite.lean`, `Hrlwm/World.lean` types they use) are split by origin: generated modules are written by `hrlwm gen lean` from the pipeline's tables and carry a header with the sha256 of every input; handwritten modules (`CiteCheck.lean`, `WorldCheck.lean`, `Evidence.lean`) never are. They are committed and a test checks they are in sync. See [pipeline](../docs/pipeline.md#generated-lean) and the [world model](../docs/world-model.md).
+`DaiViet/Gen*` (and the core's `Hrlwm/Cite.lean`, `Hrlwm/World.lean` types they use) are split by origin: generated modules are written by `hrlwm gen lean` from the pipeline's tables and carry a header with the sha256 of every input; handwritten modules (`CiteCheck.lean`, `WorldCheck.lean`, `Evidence.lean`) never are. The generated modules and `CiteCheck` / `WorldCheck` (executed cross-checks of the generated tables against `persons` and `loiChep`) form the separate target `DaiVietGen`, built with `lake build DaiVietGen` and not imported by `DaiViet`: a faulted copy of the pack data then still builds and is judged by `lake exe check`, which is what the bench and mutation runner measure. `build-model.sh` and CI build it. They are committed and a test checks they are in sync. See [pipeline](../docs/pipeline.md#generated-lean) and the [world model](../docs/world-model.md).
 
 ## Audit
 

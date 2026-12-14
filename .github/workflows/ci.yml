@@ -59,7 +59,7 @@ jobs:
           cd ../.. && python3 -m unittest quality.tests.test_conformance
           rustup default stable && cargo test --locked -p hrlwm-rederive
       - name: Build pack
-        run: cd formal/packs/dai-viet-1516-1631 && lake build
+        run: cd formal/packs/dai-viet-1516-1631 && lake build && lake build DaiVietGen
       - name: Fetch pack data (release asset, sha256 from pack.lock.json)
         run: python3 -I tools/historical/pack.py fetch --pack dai-viet-1516-1631
       - name: Raw layer is reproducible (fails if records differ from the lock)

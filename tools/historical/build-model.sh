@@ -10,7 +10,7 @@
 #   7. rederive             the independent Rust derivation of the raw layer matches every record (needs cargo; skipped
 #                           with a notice when cargo is absent)
 #   8. lake build (core)
-#   9. lake build (pack), hrlwm audit all (lint and axioms of every proved theorem)
+#   9. lake build (pack, and DaiVietGen: the executed cross-checks), hrlwm audit all (lint and axioms of every proved theorem)
 #  10. lake exe check (prints "Ledger total: N parameters" last)
 # Exits non-zero at the first failing step. Run from any directory.
 #   bash tools/historical/build-model.sh
@@ -60,7 +60,7 @@ echo "== 8/10 lake build (core)"
 (cd formal/core && lake build)
 
 echo "== 9/10 lake build (pack) and audit"
-(cd "formal/packs/$PACK" && lake build)
+(cd "formal/packs/$PACK" && lake build && lake build DaiVietGen)
 PYTHONPATH="$ROOT/python" python3 -m hrlwm audit all --pack "$PACK"
 
 echo "== 10/10 lake exe check (pack)"

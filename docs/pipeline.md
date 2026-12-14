@@ -43,7 +43,7 @@ The two gap files are not yet in the pack: adding a file to `packs/<pack>/` chan
 
 `quote-ladder.py` looks up every quote the pack keeps beside a locator of the form `<path under sources/>:<line>` (the chronicle claims in `Chronicles.lean`, `culture-catalog.tsv`, `goods.tsv`, `routes.tsv`, `tax-corvee.tsv`, `proposal-v9.tsv`) and runs the ladder described in [labels.md](labels.md#quote-ladder) on the cited line. Not covered: `geography/travel-days.tsv` and the evidence statements in `Evidence.lean`, whose locators are prose.
 
-Result on pack 0.1.1 (419 rows, 408 with a quote):
+Result on pack 0.1.1 (421 rows, 410 with a quote):
 
 | Table | exact | normalised | variant_folded | not_found | none_given |
 |---|---:|---:|---:|---:|---:|
@@ -61,7 +61,7 @@ No quote is missing, which agrees with the pack check (`luatLoiChepTho` compares
 
 The Lean kernel checks what the pipeline cites: for every cited source line, that the line has the sha1 stored in the records and sits in the index; for every claim, that its citation is valid. Those tables are generated, not handwritten.
 
-* Generator: `python/hrlwm/gen/lean.py` (`hrlwm gen lean`; sharding in `python/hrlwm/gen/shards.json`). Output: `formal/packs/<pack>/DaiViet/Gen.lean` and `DaiViet/Gen/{Files,Index,Ledger}.lean`, `Gen/Rows/R*.lean` (cited lines, sharded in order), `Gen/Cites/C*.lean` (typed citations), `Gen/World*.lean` (world provisions, [world model](world-model.md)). Handwritten Lean lives in other modules (`CiteCheck.lean`, `WorldCheck.lean`, `Evidence.lean`, the core), so nothing generated is edited by hand.
+* Generator: `python/hrlwm/gen/lean.py` (`hrlwm gen lean`; sharding in `python/hrlwm/gen/shards.json`). Output: `formal/packs/<pack>/DaiViet/Gen.lean` and `DaiViet/Gen/{Files,Index,Ledger}.lean`, `Gen/Rows/R*.lean` (cited lines, sharded in order), `Gen/Cites/C*.lean` (typed citations), `Gen/World*.lean` (world provisions, [world model](world-model.md)). Handwritten Lean lives in other modules (`CiteCheck.lean`, `WorldCheck.lean`, `Evidence.lean`, the core), so nothing generated is edited by hand. The generated modules and `CiteCheck` / `WorldCheck` (executed cross-checks of the generated tables against the handwritten ones) are the separate Lake target `DaiVietGen` (`lake build DaiVietGen`), not part of `DaiViet`, so that the bench and the mutation runner, which build `DaiViet` and judge with `lake exe check`, see the same behaviour as before and a faulted copy is not turned into a build error.
 * Every generated file starts with a header: the generator, its own digest and the sha256 of every input. The output is a pure function of the inputs: no timestamps, sorted keys, same bytes on every run.
 * The generated tree is **committed**, with a test that fails if it differs from a fresh generation (`hrlwm gen check`, `quality/tests/test_audit_gen.py`). The alternative, generating in CI, was rejected because only the *cited* lines are generated (a few hundred lines, in 22 small files), so committing them is cheap, a clean clone builds the pack with no data fetched, and the diff of a regeneration is reviewable. The pack's data is not committed; the generated file contains the cited lines, which are already quoted in `Chronicles.lean`.
 * Citations are typed: `Hrlwm.Cite` (`formal/core/Hrlwm/Cite.lean`) holds the file table, the cited-lines index (chained, sorted, with proved soundness) and `Cite.valid`; validity is proved with `decide +kernel` (label `proved`). `native_decide` appears only in handwritten `-- exec-check` modules and is labelled `executed`.

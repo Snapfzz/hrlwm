@@ -16,6 +16,10 @@ Groups
     world    check (--world DIR | --pack ID)    Python twin of the kernel's reference check, finding per reference
              gen --world DIR [--check]         write (or check) the generated Lean package of a world directory
              cite --world DIR CHAPTER          list the provisions a chapter's scene spec uses
+    jev      plan|run|replay --world DIR --chapter NAME --config F [--groups F] [--cache DIR] [--out DIR] [--pilot]
+                                       the reading layer over one chapter: plan (counts, cost estimate), run (live, needs a key),
+                                       replay (offline from the cache); writes claims.tsv, gaps-read.tsv, summary.json
+    world    uncited --world DIR CHAPTER   sentences that mention a provision the scene spec does not cite (no model)
     export   [--pack ID] [--out DIR]   TSV and SQLite exports and the schema document (build/<pack>/export/ by default)
     export   schema [--out DIR]        write docs/export-schema.json and .md from the table definitions
     triage   candidates --gaps FILE... --out F      candidates (fid, pattern key, anchor) from gap tables
@@ -321,6 +325,31 @@ def _export_schema(args):
     return 0
 
 
+def _jev(args):
+    from .jev import run as jrun
+    from .jev.client import CacheMiss, CostCapExceeded, MissingKey
+    try:
+        if args.cmd == "plan":
+            print(json.dumps(jrun.plan(args.world, args.chapter, args.config, args.groups, args.cache, args.pilot), sort_keys=True))
+            return 0
+        s = jrun.run(args.world, args.chapter, args.config, args.cache, args.out, args.groups, live=args.cmd == "run",
+                     pilot=args.pilot)
+    except (CacheMiss, CostCapExceeded, MissingKey) as e:
+        print(f"jev {args.cmd}: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(s, sort_keys=True))
+    return 0
+
+
+def _world_uncited(args):
+    from .jev import run as jrun
+    gaps = jrun.uncited_only(args.world, args.chapter)
+    for g in gaps:
+        print(f"{g.subject_id}\t{g.reason_code}\t{g.detail}")
+    print(f"world uncited: {len(gaps)} uncited mentions in {args.chapter}")
+    return 1 if gaps else 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -368,6 +397,21 @@ def build_parser():
     wg.add_argument("--world", required=True)
     wg.add_argument("--check", action="store_true")
     wg.set_defaults(fn=_world_gen)
+    wu = world.add_parser("uncited")
+    wu.add_argument("--world", required=True)
+    wu.add_argument("chapter")
+    wu.set_defaults(fn=_world_uncited)
+    jv = groups.add_parser("jev").add_subparsers(dest="cmd", required=True)
+    for name in ("plan", "run", "replay"):
+        jp = jv.add_parser(name)
+        jp.add_argument("--world", required=True)
+        jp.add_argument("--chapter", required=True)
+        jp.add_argument("--config", required=True)
+        jp.add_argument("--groups")
+        jp.add_argument("--cache", default="jev-cache")
+        jp.add_argument("--out", default="build/jev")
+        jp.add_argument("--pilot", action="store_true")
+        jp.set_defaults(fn=_jev)
     wt = world.add_parser("cite")
     wt.add_argument("--world", required=True)
     wt.add_argument("chapter")

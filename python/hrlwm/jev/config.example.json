@@ -1,0 +1,17 @@
+{
+  "note": "Copy, then pin the model version and name where the key comes from. The key itself never goes in this file.",
+  "endpoint": "https://decision-service.example/v1/read",
+  "model": "PIN-THE-MODEL-VERSION-HERE",
+  "key_env": "JEV_API_KEY",
+  "key_file": "",
+  "readings": 3,
+  "agree_min": 2,
+  "choice_min_p": 0.3,
+  "noul_true_min": 0.5,
+  "p_override": {},
+  "max_workers": 4,
+  "max_tries": 6,
+  "price_per_mtok_in": 0.0,
+  "cost_cap_usd": 5.0,
+  "pilot_sentences": 20
+}

@@ -45,3 +45,5 @@ Every role may search the public internet. Never send private manuscripts, unpub
 ## Gates
 
 No unresolved critical history or causal defect; all historical anchors preserved; zero unapproved logic exceptions; build passes; mutation kill rate at least 95% with denominator and survivors listed. The historical floor is 1,000,000 meaningful atomic values (target 2,000,000), counted by the rule in `plans/historical.md`; `packs/<pack>/PACK.md` reports where the pack stands. Two consecutive passing rounds on the same frozen candidate, with independently initialised reviewers, are needed. A scope change resets the affected gates.
+
+To build the benchmark and the reading layer the model is graded against, see `hrlwm-train` (independent bench author, label review, freeze and held-out rules).

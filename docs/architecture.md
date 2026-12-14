@@ -1,5 +1,10 @@
 # Engine architecture
 
+## Purpose
+
+HRLWM is a kit for training a world model as efficiently as possible. Language models and decision models (for example Jev) are the reading layer: they turn sentences into structured claims (who, where, mode, custody change, knowledge). They never decide truth. Numbers, dates and arithmetic are done in code. Lean rules and cited data decide whether a claim fits the world. An independent benchmark, written without sight of the detector, measures the result. The engine, the formal layer and the pipelines below are the parts of that kit. The results reported in this repository are experimental and are given with their denominators; nothing here is a claim of general accuracy.
+
+
 ## Dependency boundaries
 
 Arrows show direct workspace dependencies. The domain, journal and forecast libraries each build independently.

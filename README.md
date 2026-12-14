@@ -4,6 +4,17 @@
 
 > **Status: experimental.** APIs, data formats, rules and pack contents may change without notice. The evaluation gates are not met yet. Do not use the model or its data as a verified historical reference.
 
+## Purpose
+
+HRLWM is a kit for training a world model as efficiently as possible. Language models and decision models (for example Jev) act as the **reading layer**: they read text and report what it says. They do not decide what is true. Lean rules and cited data decide truth, and an independent benchmark measures how well the whole thing works. Each part has one job:
+
+* **Reading layer (LLM, decision model).** Finds who, where, when and what a sentence claims. Cheap, fast, and wrong sometimes, so every reading is cached, voted and checked against the sentence it came from.
+* **Code.** Does the numbers, dates and arithmetic.
+* **Lean and cited data.** Decide. A claim is accepted only if it matches a cited row of the world, and the rule that checks it is a theorem or an executed check.
+* **Independent benchmark.** Written by someone who never sees the detector, reviewed before use, and run once on held-out cases. It reports misses as misses.
+
+This is a method and a toolchain, not a claim of accuracy. The evaluation gates are not met yet, and the numbers the repository reports are listed with their denominators. The practical process is in `.claude/skills/hrlwm-train/SKILL.md`.
+
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
 [Architecture](docs/architecture.md) · [Formal layer](formal/README.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)

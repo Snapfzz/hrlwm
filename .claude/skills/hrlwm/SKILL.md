@@ -43,4 +43,4 @@ Inject one fault into a **copy** (never the real tree), run `lake build && lake 
 
 ## Related
 
-`hrlwm-lean`, `hrlwm-eval`.
+`hrlwm-lean`, `hrlwm-eval`, `hrlwm-train` (training a world model with a reading layer).

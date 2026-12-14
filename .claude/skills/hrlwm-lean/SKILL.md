@@ -98,3 +98,5 @@ Every row that claims something carries one label block (`docs/labels.md`): `bas
 **Version and fingerprint.** The model prints its version and the sha256 of the data. Data changed with no version or fingerprint change is a failure.
 
 **Traps.** A proof is not truth. Contradictory axioms make everything pass. The Foucault pendulum: a large record store always yields "connections"; a secret history explains a few things, not all. Flattening variants loses the multiple accounts. Calendar: parallel era names, leap months, the twelfth month. Hindsight knowledge. Never use an LLM as judge: it proposes, a machine or a person decides. Over-formalising.
+
+The reading layer that feeds these rules, and how to question it, is in `hrlwm-train`.

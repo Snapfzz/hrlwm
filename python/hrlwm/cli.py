@@ -4,6 +4,7 @@ Groups
     labels   validate FILE...        check JSONL benchmark cases (nested `label`) or TSV rows (flat label columns)
              migrate-cases FILE...   rewrite old `label_by` / `trang_thai_nhan` fields to the label block
     reasons  list [--stage S]        print the closed reason-code table
+    gaps     summary FILE...         validate gap tables and print the count of each reason code
 """
 import argparse
 import csv
@@ -54,6 +55,21 @@ def _reasons_list(args):
     return 0
 
 
+def _gaps_summary(args):
+    from .bind.gaps import check_gaps, counts_by_reason, read_gaps
+    bad = 0
+    for path in args.files:
+        gaps = read_gaps(path)
+        problems = check_gaps(gaps)
+        bad += len(problems)
+        print(f"{path}: {len(gaps)} gaps")
+        for code, n in counts_by_reason(gaps).items():
+            print(f"  {code:<24} {n}")
+        for pr in problems[:20]:
+            print(f"  PROBLEM {pr}")
+    return 1 if bad else 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -69,6 +85,10 @@ def build_parser():
     ls = reasons.add_parser("list")
     ls.add_argument("--stage")
     ls.set_defaults(fn=_reasons_list)
+    gaps = groups.add_parser("gaps").add_subparsers(dest="cmd", required=True)
+    gs = gaps.add_parser("summary")
+    gs.add_argument("files", nargs="+")
+    gs.set_defaults(fn=_gaps_summary)
     return p
 
 

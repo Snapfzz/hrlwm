@@ -4,6 +4,8 @@ import DaiViet.MingHistory
 import DaiViet.Geography
 import DaiViet.Units
 import DaiViet.Chronicles
+import DaiViet.CiteCheck
+import DaiViet.WorldCheck
 import DaiViet.LeapMonths
 import DaiViet.Report
 import DaiViet.Run

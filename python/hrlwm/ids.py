@@ -33,7 +33,7 @@ from .pack.hashing import sha256_bytes
 SCHEME = "fid1"
 NORM = "n1"
 SEP = "|"
-KINDS = ("record", "claim", "finding", "gap", "name", "case")
+KINDS = ("record", "claim", "finding", "gap", "name", "case", "provision")
 
 
 class Collision(ValueError):

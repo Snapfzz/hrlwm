@@ -33,11 +33,11 @@ def LabelState.rank : LabelState → Nat
   | .unreviewed => 0 | .single => 1 | .doubleBlind => 2 | .adjudicated => 3 | .gold => 4
 
 inductive Family where
-  | source | date | identity | entity | quote | time | reading | rightReason | wrongReason | void | control
+  | source | date | identity | entity | quote | time | reading | reference | rightReason | wrongReason | void | control
   deriving Repr, DecidableEq
 
 inductive Stage where
-  | raw | quote | check | mutation
+  | raw | quote | check | mutation | world | read
   deriving Repr, DecidableEq
 
 /-- The closed reason-code table. One constructor per row of `reasons.tsv`, in the same order, with the code in
@@ -69,6 +69,17 @@ inductive ReasonCode where
   | mutantSurvived
   | neutralEditRejected
   | neutralEditPassed
+  | refDangling
+  | refWrongKind
+  | refNotYetValid
+  | refNoLongerValid
+  | refNotYetKnown
+  | uncitedFact
+  | spanNotInSentence
+  | jevLowAgreement
+  | jevLowProbability
+  | jevRequestFailed
+  | provisionContradicted
   deriving Repr, DecidableEq
 
 namespace ReasonCode
@@ -79,9 +90,11 @@ def family : ReasonCode → Family
   | .sourceUndated | .yearNotFound | .ganzhiInvalid | .ganzhiOutsideAnchors | .eraGanzhiMismatch => .date
   | .dupBySha1 => .identity
   | .nameNotInSources => .entity
-  | .quoteNotFound | .quoteMissingInText => .quote
+  | .quoteNotFound | .quoteMissingInText | .spanNotInSentence => .quote
   | .lifeOutsideSpan | .yearRangeInverted => .time
-  | .modelReading => .reading
+  | .modelReading | .uncitedFact | .jevLowAgreement | .jevLowProbability | .jevRequestFailed
+  | .provisionContradicted => .reading
+  | .refDangling | .refWrongKind | .refNotYetValid | .refNoLongerValid | .refNotYetKnown => .reference
   | .rejectedByTheorem | .rejectedByCheck | .outputChanged => .rightReason
   | .compileError | .checkCrashed => .wrongReason
   | .mutantTimeout | .mutantSurvived => .void
@@ -95,6 +108,9 @@ def stage : ReasonCode → Stage
   | .modelReading => .check
   | .rejectedByTheorem | .rejectedByCheck | .outputChanged | .compileError | .checkCrashed | .mutantTimeout
   | .mutantSurvived | .neutralEditRejected | .neutralEditPassed => .mutation
+  | .refDangling | .refWrongKind | .refNotYetValid | .refNoLongerValid | .refNotYetKnown => .world
+  | .uncitedFact | .spanNotInSentence | .jevLowAgreement | .jevLowProbability | .jevRequestFailed
+  | .provisionContradicted => .read
 
 end ReasonCode
 end Hrlwm

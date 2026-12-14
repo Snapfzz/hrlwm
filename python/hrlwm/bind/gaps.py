@@ -6,7 +6,7 @@ Columns of a gap file (`gaps-<stage>.tsv`):
     gap_id        content-anchored id (`hrlwm.ids`, kind `gap`): subject = the source id (the part of `subject_id` before
                   the first `:`), anchor = hash of the normalised text, target empty, reason = `reason_code`; a copy of
                   identical text in the same source and reason is numbered `#2`, `#3` in the order of the sorted rows
-    stage         `raw` or `quote` (see reasons.tsv)
+    stage         `raw`, `quote`, `read` or `world` (see reasons.tsv)
     subject_id    location id of the thing, for a source line `<source>:<file>:<line>`
     source_ref    file and line under the pack's sources, `<path>:<line>`, or a table row id
     text_sha256   sha256 of the NFC text the gap is about
@@ -50,7 +50,7 @@ def _one_line(s):
 def make_gap(reason_code, subject_id, source_ref="", text="", detail=""):
     """Build a gap. The stage comes from the reason code, so a code cannot be filed under the wrong stage."""
     reason = REASONS[reason_code]
-    if reason.stage not in ("raw", "quote"):
+    if reason.stage not in ("raw", "quote", "read", "world"):
         raise ValueError(f"{reason_code} is a {reason.stage}-stage code, not a gap code")
     gid, _, _ = fid("gap", source_of(subject_id), text, "", reason_code)
     return Gap(gid, reason.stage, subject_id, source_ref, text_sha256(text), reason_code, _one_line(detail),

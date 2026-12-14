@@ -8,11 +8,20 @@ Groups
     manifest write [--pack ID]       hash the inputs and outputs of the stages that have run into build/<pack>/manifest.json
              verify [--pack ID]      check the manifest against the files on disk (inputs and outputs), no rebuild
     reproduce [--pack ID]            rebuild every stage in a scratch directory and compare output hashes with the manifest
+    gen      lean [--pack ID]        write the generated Lean modules of a pack (cited lines, citations, ledger, world)
+             check [--pack ID]       regenerate in memory and fail when the committed generated tree differs
+    audit    lint                    ban sorry, axiom, implemented_by, extern, unsafe, opaque, unbudgeted set_option
+             axioms [--pack ID]      list the axioms of every @[proved] theorem (lake exe audit), fail on any extra axiom
+             all [--pack ID]         lint, then axioms for the core and the pack
+    world    check (--world DIR | --pack ID)    Python twin of the kernel's reference check, finding per reference
+             gen --world DIR [--check]         write (or check) the generated Lean package of a world directory
+             cite --world DIR CHAPTER          list the provisions a chapter's scene spec uses
 """
 import argparse
 import csv
 import json
 import sys
+from pathlib import Path
 
 from .schema import REASONS, validate_case, validate_row
 
@@ -109,6 +118,100 @@ def _reproduce(args):
     return 0 if ok else 1
 
 
+def _pack_dir(args):
+    return _repo_root() / "formal" / "packs" / args.pack
+
+
+def _gen_lean(args):
+    from .gen import lean
+    repo = _repo_root()
+    files = lean.generate(repo, args.pack)
+    n = lean.write_tree(files, _pack_dir(args))
+    print(f"gen lean: {n} files under formal/packs/{args.pack}/DaiViet/Gen")
+    return 0
+
+
+def _gen_check(args):
+    from .gen import lean
+    repo = _repo_root()
+    problems = lean.diff_tree(lean.generate(repo, args.pack), _pack_dir(args))
+    for pr in problems:
+        print("PROBLEM " + pr)
+    print("gen check: the committed generated Lean matches the data" if not problems
+          else f"gen check: {len(problems)} differences; run `hrlwm gen lean --pack {args.pack}` and commit")
+    return 1 if problems else 0
+
+
+def _audit_lint(args):
+    from . import audit
+    probs = audit.lint(_repo_root())
+    for rel, no, rule, text in probs:
+        print(f"{rel}:{no}: {rule}: {text}")
+    print("audit lint: clean" if not probs else f"audit lint: {len(probs)} problems")
+    return 1 if probs else 0
+
+
+def _audit_axioms(args):
+    from . import audit
+    repo = _repo_root()
+    bad = 0
+    for label, pkg, modules in (("core", "formal/core", ["Hrlwm"]),
+                                ("pack", f"formal/packs/{args.pack}", ["DaiViet"])):
+        rows, summary, rc = audit.axioms(repo, pkg, modules)
+        extra = [r for r in rows if r[1] != "ok"]
+        for name, status, axs in extra:
+            print(f"BAD {name}: {', '.join(axs)}")
+        print(f"audit axioms ({label}): {summary[0] if summary else '?'} proved theorems, {len(extra)} bad")
+        if rc != 0 or not summary or summary[0] == 0:
+            bad += 1
+    return 1 if bad else 0
+
+
+def _audit_all(args):
+    return 1 if (_audit_lint(args) | _audit_axioms(args)) else 0
+
+
+def _world_check(args):
+    from .world import run
+    bad = 0
+    if args.pack:
+        provs, found = run.check_pack(_repo_root(), args.pack)
+        label = args.pack
+    else:
+        cfg, provs, found = run.check_world(args.world)
+        label = cfg["name"]
+    for chapter, fs in found.items():
+        for f in fs:
+            bad += 1
+            print(f"{chapter}: scene {f.scene} t={f.t} {f.ref}: {f.reason_code}: {f.detail}")
+    n = sum(1 for _ in found)
+    print(f"world check ({label}): {len(provs)} provisions, {n} specs, " + ("no findings" if not bad else f"{bad} findings"))
+    return 1 if bad else 0
+
+
+def _world_gen(args):
+    from .world import run
+    from .gen import lean
+    cfg, files = run.generate_world(args.world)
+    root = Path(args.world) / cfg["lean_dir"]
+    if args.check:
+        problems = lean.diff_tree_under(files, root, cfg["prefix"].split(".")[0])
+        for pr in problems:
+            print("PROBLEM " + pr)
+        print("world gen --check: up to date" if not problems else f"world gen --check: {len(problems)} differences")
+        return 1 if problems else 0
+    n = lean.write_tree_under(files, root, cfg["prefix"].split(".")[0])
+    print(f"world gen: {n} files under {root}")
+    return 0
+
+
+def _world_cite(args):
+    from .world import run
+    for scene, t, rel, p, ref in run.cite(args.world, args.chapter):
+        print(f"{scene}\t{t}\t{rel}\t" + (run.describe(p) if p else f"{ref}\tNOT FOUND"))
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -137,6 +240,29 @@ def build_parser():
     rp.add_argument("--pack", default="dai-viet-1516-1631")
     rp.add_argument("--scratch", help="directory for the rebuilt files (default: a temporary directory)")
     rp.set_defaults(fn=_reproduce)
+    gen = groups.add_parser("gen").add_subparsers(dest="cmd", required=True)
+    for name, fn in (("lean", _gen_lean), ("check", _gen_check)):
+        gp = gen.add_parser(name)
+        gp.add_argument("--pack", default="dai-viet-1516-1631")
+        gp.set_defaults(fn=fn)
+    audit = groups.add_parser("audit").add_subparsers(dest="cmd", required=True)
+    for name, fn in (("lint", _audit_lint), ("axioms", _audit_axioms), ("all", _audit_all)):
+        ap = audit.add_parser(name)
+        ap.add_argument("--pack", default="dai-viet-1516-1631")
+        ap.set_defaults(fn=fn)
+    world = groups.add_parser("world").add_subparsers(dest="cmd", required=True)
+    wc = world.add_parser("check")
+    wc.add_argument("--world")
+    wc.add_argument("--pack")
+    wc.set_defaults(fn=_world_check)
+    wg = world.add_parser("gen")
+    wg.add_argument("--world", required=True)
+    wg.add_argument("--check", action="store_true")
+    wg.set_defaults(fn=_world_gen)
+    wt = world.add_parser("cite")
+    wt.add_argument("--world", required=True)
+    wt.add_argument("chapter")
+    wt.set_defaults(fn=_world_cite)
     return p
 
 

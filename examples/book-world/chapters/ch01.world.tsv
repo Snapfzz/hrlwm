@@ -1,0 +1,6 @@
+scene	t	rel	ref	note
+1.1	1521	present	/world/demo/person/lan	
+1.1	1521	present	/world/demo/person/bao	
+1.1	1521	at	/world/demo/place/mill	
+1.1	1521	uses	/world/demo/object/ring	
+1.1	1521	holds	/world/demo/custody/ring-lan	Lan has the ring

@@ -10,3 +10,8 @@ name = "Counterexamples"
 [[lean_exe]]
 name = "conformance"
 root = "Conformance"
+
+[[lean_exe]]
+name = "audit"
+root = "Audit"
+supportInterpreter = true

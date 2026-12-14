@@ -1,4 +1,5 @@
 import Hrlwm.Basis
+import Hrlwm.Proved
 /-!
 # HRLWM · Evidence forms
 
@@ -70,11 +71,11 @@ end Evidence
 
 Kernel-checked (`decide +kernel`) for integer forms; executable (`native_decide`, tagged `exec-check`) for text. -/
 
-example : (Evidence.outsideLife 1500 1541 1545).check = true := by decide +kernel
-example : (Evidence.outsideLife 1500 1541 1541).check = false := by decide +kernel
-example : (Evidence.yearRangeInverted 1541 1540).check = true := by decide +kernel
-example : (Evidence.yearRangeInverted 1540 1541).check = false := by decide +kernel
-example : (Evidence.outsideLife 1 2 3).proves = true := by decide +kernel
+@[proved] theorem outsideLife_present : (Evidence.outsideLife 1500 1541 1545).check = true := by decide +kernel
+@[proved] theorem outsideLife_absent : (Evidence.outsideLife 1500 1541 1541).check = false := by decide +kernel
+@[proved] theorem yearRangeInverted_present : (Evidence.yearRangeInverted 1541 1540).check = true := by decide +kernel
+@[proved] theorem yearRangeInverted_absent : (Evidence.yearRangeInverted 1540 1541).check = false := by decide +kernel
+@[proved] theorem outsideLife_is_proved : (Evidence.outsideLife 1 2 3).proves = true := by decide +kernel
 example : (Evidence.quoteMissing "a" "b").proves = false := by decide +kernel
 -- exec-check
 example : (Evidence.sourceHashMismatch "ab" "ab").check = false := by native_decide

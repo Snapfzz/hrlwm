@@ -1,0 +1,8 @@
+{
+  "name": "book-demo",
+  "unit": "year",
+  "prefix": "BookDemo.Gen",
+  "lean_dir": "lean",
+  "provisions": ["provisions.tsv"],
+  "chapters": "chapters"
+}

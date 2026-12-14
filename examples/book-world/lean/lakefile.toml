@@ -1,0 +1,9 @@
+name = "book-demo"
+defaultTargets = ["BookDemo"]
+
+[[require]]
+name = "hrlwm"
+path = "../../../formal/core"
+
+[[lean_lib]]
+name = "BookDemo"

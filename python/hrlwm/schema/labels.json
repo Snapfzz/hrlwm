@@ -19,6 +19,6 @@
     "modelReading": "model"
   },
   "strength": ["strong", "medium", "weak"],
-  "families": ["source", "date", "identity", "entity", "quote", "time", "reading", "right_reason", "wrong_reason", "void", "control"],
-  "stages": ["raw", "quote", "check", "mutation"]
+  "families": ["source", "date", "identity", "entity", "quote", "time", "reading", "reference", "right_reason", "wrong_reason", "void", "control"],
+  "stages": ["raw", "quote", "check", "mutation", "world", "read"]
 }

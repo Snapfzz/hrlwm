@@ -1,0 +1,5 @@
+{
+  "note": "Shard sizes for the generated Lean modules. A shard is one module; each is checked by one kernel theorem, so its size bounds the work of one declaration. Measured on pack 0.1.1: a 64-row shard type-checks in well under a second.",
+  "rows_per_shard": 64,
+  "cites_per_shard": 64
+}

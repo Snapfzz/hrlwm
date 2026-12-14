@@ -25,3 +25,14 @@ mutant_timeout	void	mutation	The run exceeded its time limit; outside the denomi
 mutant_survived	void	mutation	Build and check both pass; the mutant is a gap in the tests or an equivalent mutant.	a rule that no data exercises
 neutral_edit_rejected	control	mutation	A neutral edit that must not change behaviour made the build or check fail.	an added comment breaks the build
 neutral_edit_passed	control	mutation	A neutral edit left build and check green, as expected.	a comment added to a source file
+ref_dangling	reference	world	A scene or provision cites a path that is not in the provisions table, or cites it at a position where the table holds another path.	a scene spec citing /world/book/person/nobody
+ref_wrong_kind	reference	world	A reference points at a provision of another kind than its relation needs (present needs a person, holds a custody provision, knows a fact).	present: /world/book/object/ring
+ref_not_yet_valid	reference	world	The cited provision starts to hold after the point of the reference.	a person present in a scene dated before their birth
+ref_no_longer_valid	reference	world	The cited provision stopped holding before the point of the reference.	a dead person present in a later scene
+ref_not_yet_known	reference	world	A knowledge reference points at a fact that can be known only after the point of the reference.	a character knows a secret before it is revealed
+uncited_fact	reading	read	A sentence mentions a provision that the scene's spec does not cite; the prose says something the world model was not asked about.	a sentence naming a person absent from the scene spec
+span_not_in_sentence	quote	read	A reading answer names a span that does not occur in the sentence it was read from; the answer is dropped.	an option span copied from the preceding sentence
+jev_low_agreement	reading	read	Fewer than the required number of the readings chose the same option; no value is kept.	1 of 3 readings agree
+jev_low_probability	reading	read	No reading chose an option with enough probability; no value is kept.	the top option under the threshold
+jev_request_failed	reading	read	Every request of a group failed; nothing was read.	the service refused all three readings
+provision_contradicted	reading	read	The reading layer judged that a sentence contradicts a provision the scene cites.	prose says the ring is in a pocket the spec gives to another person

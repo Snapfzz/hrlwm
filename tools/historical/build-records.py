@@ -29,6 +29,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python"))
 from hrlwm.bind.gaps import counts_by_reason, make_gap, write_gaps  # noqa: E402
+from hrlwm import ids  # noqa: E402
 
 ROOT = os.environ.get("HRLWM_PACK") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "packs", "dai-viet-1516-1631")
 NGUON_DIR = os.path.join(ROOT, "sources")
@@ -733,11 +734,18 @@ def main():
                                        row["ten_han"], "loai=%s" % row["loai"]))
 
     os.makedirs(build_dir, exist_ok=True)
+    # Content-anchored ids of the records (hrlwm.ids): same words in the same source, same id, whatever line they sit on.
+    alloc = ids.Allocator()
+    with open(os.path.join(build_dir, "fids-records.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("ma\tfid\n")
+        for row in rows:
+            f.write("%s\t%s\n" % (row[0], alloc.add("record", row[1], row[8])[0]))
     n_gaps = write_gaps(os.path.join(build_dir, "gaps-raw.tsv"), stats.gaps)
     by_reason = counts_by_reason(stats.gaps)
     summary = {"stage": "raw", "records": len(recs), "files": len(files),
                "ledger": {"lines_total": stats.lines_total, "records": len(recs), "blank_line": stats.blank_lines,
                           "table_headers": stats.table_headers},
+               "fids": {"scheme": ids.SCHEME, "norm": ids.NORM, "records": len(alloc)},
                "gaps": n_gaps, "gaps_by_reason": by_reason}
     with open(os.path.join(build_dir, "raw-summary.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, ensure_ascii=False, indent=1, sort_keys=True)

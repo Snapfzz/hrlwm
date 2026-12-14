@@ -3,7 +3,9 @@ count of each reason is a query over a file and the ledger identity `kept + drop
 
 Columns of a gap file (`gaps-<stage>.tsv`):
 
-    gap_id        first 12 hex of the content-anchored id (kind `gap`)
+    gap_id        content-anchored id (`hrlwm.ids`, kind `gap`): subject = the source id (the part of `subject_id` before
+                  the first `:`), anchor = hash of the normalised text, target empty, reason = `reason_code`; a copy of
+                  identical text in the same source and reason is numbered `#2`, `#3` in the order of the sorted rows
     stage         `raw` or `quote` (see reasons.tsv)
     subject_id    location id of the thing, for a source line `<source>:<file>:<line>`
     source_ref    file and line under the pack's sources, `<path>:<line>`, or a table row id
@@ -17,9 +19,10 @@ same bytes. The run id lives in the build manifest, not in the rows.
 import csv
 import io
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from ..pack.hashing import finding_id, text_sha256
+from ..ids import Allocator, anchor, fid, source_of
+from ..pack.hashing import text_sha256
 from ..schema import REASONS
 
 COLUMNS = ["gap_id", "stage", "subject_id", "source_ref", "text_sha256", "reason_code", "detail"]
@@ -34,6 +37,7 @@ class Gap:
     text_sha256: str
     reason_code: str
     detail: str
+    anchor: str = field(default="", compare=False)  # sha256 of the normalised text; not a column
 
     def row(self):
         return [getattr(self, c) for c in COLUMNS]
@@ -48,22 +52,29 @@ def make_gap(reason_code, subject_id, source_ref="", text="", detail=""):
     reason = REASONS[reason_code]
     if reason.stage not in ("raw", "quote"):
         raise ValueError(f"{reason_code} is a {reason.stage}-stage code, not a gap code")
-    sha = text_sha256(text)
-    gid, _ = finding_id("gap", subject_id, sha, "", reason_code)
-    return Gap(gid, reason.stage, subject_id, source_ref, sha, reason_code, _one_line(detail))
+    gid, _, _ = fid("gap", source_of(subject_id), text, "", reason_code)
+    return Gap(gid, reason.stage, subject_id, source_ref, text_sha256(text), reason_code, _one_line(detail),
+               anchor(text))
 
 
 def sorted_gaps(gaps):
     return sorted(gaps, key=lambda g: (g.stage, g.reason_code, g.subject_id, g.gap_id))
 
 
+def assign_ids(gaps):
+    """Sorted gaps with their final ids: copies of identical text (same source, text and reason) are numbered in
+    sorted order, and a 12-digit collision between different gaps raises `ids.Collision`."""
+    alloc = Allocator()
+    out = []
+    for g in sorted_gaps(gaps):
+        short, _ = alloc.add_anchored("gap", source_of(g.subject_id), g.anchor, "", g.reason_code)
+        out.append(Gap(short, g.stage, g.subject_id, g.source_ref, g.text_sha256, g.reason_code, g.detail, g.anchor))
+    return out
+
+
 def write_gaps(path, gaps):
-    """Write `gaps` sorted. Refuses two rows with the same id (same reason, subject and text)."""
-    gaps = sorted_gaps(gaps)
-    ids = Counter(g.gap_id for g in gaps)
-    dup = [i for i, n in ids.items() if n > 1]
-    if dup:
-        raise ValueError(f"duplicate gap ids, for example {dup[0]}")
+    """Write `gaps` sorted, with final ids (see `assign_ids`)."""
+    gaps = assign_ids(gaps)
     buf = io.StringIO(newline="")
     w = csv.writer(buf, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None, escapechar="\\", lineterminator="\n")
     w.writerow(COLUMNS)

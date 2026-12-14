@@ -22,6 +22,7 @@ from .hashing import sha256_bytes, sha256_file, tree_digest
 
 SCHEMA_VERSION = 1
 SDK_DIRS = ("schema", "bind", "pack")  # under python/hrlwm: what the tools import
+SDK_FILES = ("ids.py",)
 
 
 def _rel(repo, p):
@@ -31,8 +32,8 @@ def _rel(repo, p):
 def sdk_digest(repo):
     """Digest over the SDK modules the tools use (.py, .tsv, .json under schema, bind and pack)."""
     base = Path(repo) / "python" / "hrlwm"
-    files = sorted(p.relative_to(base).as_posix() for d in SDK_DIRS for p in (base / d).rglob("*")
-                   if p.is_file() and p.suffix in (".py", ".tsv", ".json"))
+    files = sorted([p.relative_to(base).as_posix() for d in SDK_DIRS for p in (base / d).rglob("*")
+                    if p.is_file() and p.suffix in (".py", ".tsv", ".json")] + list(SDK_FILES))
     return tree_digest(base, files)[0]
 
 
@@ -47,6 +48,7 @@ def stage_specs(pack):
                         "name-occurrences.tsv": ("records", "name-occurrences.tsv"),
                         "warnings.tsv": ("records", "warnings.tsv"),
                         "gaps-raw.tsv": ("build", "gaps-raw.tsv"),
+                        "fids-records.tsv": ("build", "fids-records.tsv"),
                         "raw-summary.json": ("build", "raw-summary.json")},
             "inputs": [f"packs/{pack}/records/name-catalog.tsv"],
             "trees": [f"packs/{pack}/sources"],
@@ -55,6 +57,7 @@ def stage_specs(pack):
             "script": "tools/historical/quote-ladder.py",
             "outputs": {"quote-ladder.tsv": ("build", "quote-ladder.tsv"),
                         "gaps-quotes.tsv": ("build", "gaps-quotes.tsv"),
+                        "fids-claims.tsv": ("build", "fids-claims.tsv"),
                         "quote-summary.json": ("build", "quote-summary.json")},
             "inputs": [f"packs/{pack}/records/records.tsv", f"packs/{pack}/culture/culture-catalog.tsv",
                        f"packs/{pack}/economy/goods.tsv", f"packs/{pack}/economy/routes.tsv",
@@ -164,7 +167,7 @@ def describe_inputs(repo, pack, stage):
     out = {rel: sha256_file(repo / rel) for rel in spec["inputs"] if (repo / rel).is_file()}
     out.update({rel + "/": tree_digest(repo / rel)[0] for rel in spec["trees"] if (repo / rel).is_dir()})
     out[spec["script"]] = sha256_file(repo / spec["script"])
-    out["python/hrlwm/{%s}" % ",".join(SDK_DIRS)] = sdk_digest(repo)
+    out["python/hrlwm/{%s}" % ",".join(SDK_DIRS + SDK_FILES)] = sdk_digest(repo)
     return out
 
 

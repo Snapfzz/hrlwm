@@ -156,6 +156,18 @@ class MigratedCases(unittest.TestCase):
                 self.assertEqual(validate_case(case), [], case["id"])
         self.assertGreaterEqual(total, 209)
 
+    def test_committed_labellers_use_neutral_ids(self):
+        import re
+        seen = set()
+        for path in self.FILES:
+            for line in Path(path).read_text(encoding="utf-8").splitlines():
+                label = json.loads(line)["label"]
+                seen.add(label["label_by"])
+                seen.update(r["by"] for r in label.get("reviewers", []))
+        self.assertTrue(seen)
+        for who in seen:
+            self.assertRegex(who, r"^(agent-[A-Z]|kit-author)$", who)
+
     def test_migration_loses_nothing(self):
         old = {"id": "X", "family": "G1", "label_by": "agent-a", "trang_thai_nhan": "chua_doi_chieu_doc_lap",
                "provenance": {"kind": "moved"}}

@@ -14,10 +14,10 @@ def sample():
            "nam_den": "", "kieu_muc": "tt", "tang": "loiViet", "van": "line\twith tab\nand newline é", "sha1": "b" * 40,
            "dinh_viet": "1", "nam_nguon": "tu_co", "loai": "noi_dung"}
     rec2 = dict(rec, ma="s:f.txt:1", dong="1", fid="c" * 12)
-    gap = {c[0]: "x" for c in T.GAP_COLUMNS}
-    quote = {c[0]: "1" for c in T.QUOTE_COLUMNS}
-    prov = {c[0]: "p" for c in T.PROVISION_COLUMNS}
-    prov.update(valid_from="3", valid_to="")
+    def fill(cols):
+        return {c[0]: ("1" if c[2] == "int" else "x") for c in cols}
+    gap, quote, prov = fill(T.GAP_COLUMNS), fill(T.QUOTE_COLUMNS), fill(T.PROVISION_COLUMNS)
+    prov.update(valid_from="3", valid_to="", known_from="3")
     return {"records": [rec, rec2], "gaps": [gap], "quotes": [quote], "provisions": [prov]}
 
 

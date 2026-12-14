@@ -55,10 +55,12 @@ See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PAC
 
 ```sh
 python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
-bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, build and check
+bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, generated-Lean sync, Rust re-derivation, build, audit and check
 ```
 
-Every row that makes a claim carries one [label block](docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](docs/pipeline.md).
+The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](docs/world-model.md), [reading layer](docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).
+
+Every row that makes a claim carries one [label block](docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](docs/pipeline.md), which also covers the generated Lean (cited lines, citations), `hrlwm audit` (axioms of every `proved` theorem), triage with carry-over, blind review and the empty gold set, the Rust re-derivation (`hrlwm rederive`) and exports (`hrlwm export`; TSV and SQLite, no parquet).
 
 The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.
 
@@ -135,6 +137,7 @@ The last command prints 9 and 11 on separate lines. Fit writes to the supplied p
 | [Forecast](crates/forecast/src/) | CPU training, prediction and SafeTensors codec |
 | [Core](crates/core/src/) | Public Rust API and coordination between rules and storage |
 | [CLI](crates/cli/src/) | Fit and predict from standard input |
+| [Rederive](crates/rederive/src/) | Independent Rust re-derivation of the raw layer and the shared conformance vectors |
 | [PyO3 bindings](crates/bindings/src/) | Native Python extension and batch conversion |
 | [Python SDK](python/hrlwm/) | Input preparation, experiment orchestration, policy callbacks and evaluation |
 

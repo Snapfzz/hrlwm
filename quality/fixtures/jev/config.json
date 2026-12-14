@@ -1,0 +1,12 @@
+{
+  "note": "Test configuration. The model name is a fixture, the endpoint does not exist; tests never use the network.",
+  "endpoint": "https://invalid.example/read",
+  "model": "fixture-model-0",
+  "key_env": "HRLWM_FIXTURE_KEY",
+  "readings": 3,
+  "agree_min": 2,
+  "choice_min_p": 0.3,
+  "price_per_mtok_in": 1.0,
+  "cost_cap_usd": 1.0,
+  "pilot_sentences": 2
+}

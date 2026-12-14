@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli", "crates/bindings"]
-default-members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli"]
+members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli", "crates/bindings", "crates/rederive"]
+default-members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli", "crates/rederive"]
 resolver = "2"
 
 [workspace.package]

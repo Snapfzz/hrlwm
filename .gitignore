@@ -14,3 +14,6 @@ dist/
 *.so
 *.pyd
 .lake/
+
+# reading-layer caches hold model responses: never committed (the synthetic test fixture is the exception)
+jev-cache/

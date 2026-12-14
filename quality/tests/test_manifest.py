@@ -20,13 +20,13 @@ os.makedirs(out, exist_ok=True); os.makedirs(bd, exist_ok=True)
 src = open(os.path.join(repo, "packs", "p", "sources", "a.txt"), encoding="utf-8").read()
 for n, text in (("records.tsv", src.upper()), ("name-occurrences.tsv", "n"), ("warnings.tsv", "w")):
     open(os.path.join(out, n), "w", encoding="utf-8").write(text + SALT)
-for n in ("gaps-raw.tsv", "raw-summary.json"):
+for n in ("gaps-raw.tsv", "fids-records.tsv", "raw-summary.json"):
     open(os.path.join(bd, n), "w").write(n)
 '''
 QUOTES = '''bd = opt("--build-dir", os.path.join(repo, "build", "p"))
 os.makedirs(bd, exist_ok=True)
 rec = open(os.path.join(repo, "packs", "p", "records", "records.tsv"), encoding="utf-8").read()
-for n in ("quote-ladder.tsv", "gaps-quotes.tsv", "quote-summary.json"):
+for n in ("quote-ladder.tsv", "gaps-quotes.tsv", "fids-claims.tsv", "quote-summary.json"):
     open(os.path.join(bd, n), "w").write(n + rec)
 sys.exit(1)
 '''
@@ -43,6 +43,8 @@ def make_repo(root, salt=""):
     w("tools/historical/quote-ladder.py", TOOL.format(body=QUOTES))
     for d in mf.SDK_DIRS:
         w(f"python/hrlwm/{d}/mod.py", "x = 1\n")
+    for f in mf.SDK_FILES:
+        w(f"python/hrlwm/{f}", "x = 1\n")
     w("formal/core/lean-toolchain", "leanprover/lean4:v0\n")
     w(f"packs/{PACK}/pack.lock.json", json.dumps({"version": "1.0.0", "content_sha256": "ab" * 32}))
     w(f"packs/{PACK}/sources/a.txt", "hello\n")

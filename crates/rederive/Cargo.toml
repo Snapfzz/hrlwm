@@ -1,0 +1,15 @@
+[package]
+name = "hrlwm-rederive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Independent re-derivation of the raw layer (records.tsv) and the shared conformance vectors"
+
+[dependencies]
+unicode-normalization = "0.1"
+unicode-general-category = "1"
+
+[[bin]]
+name = "hrlwm-rederive"
+path = "src/main.rs"

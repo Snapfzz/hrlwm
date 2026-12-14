@@ -8,6 +8,13 @@ path = "../../core"
 [[lean_lib]]
 name = "DaiViet"
 
+# The generated tables (kernel-checked) and the executed cross-checks of them against the handwritten ones
+# (`native_decide`, labelled `executed`). A separate target, not imported by `DaiViet`, so that a faulted copy of the data still builds and is judged by
+# `lake exe check`, which is what the bench and the mutation runner measure. Build it with `lake build DaiVietGen`.
+[[lean_lib]]
+name = "DaiVietGen"
+roots = ["DaiViet.Gen", "DaiViet.CiteCheck", "DaiViet.WorldCheck"]
+
 [[lean_exe]]
 name = "check"
 root = "Check"

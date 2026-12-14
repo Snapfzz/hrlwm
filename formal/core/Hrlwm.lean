@@ -1,6 +1,7 @@
 import Hrlwm.Basis
 import Hrlwm.Calendar
 import Hrlwm.CanChi
+import Hrlwm.Cite
 import Hrlwm.Citation
 import Hrlwm.EraNames
 import Hrlwm.Evidence
@@ -9,6 +10,7 @@ import Hrlwm.Ledger
 import Hrlwm.Life
 import Hrlwm.RawLayer
 import Hrlwm.Report
+import Hrlwm.Proved
 import Hrlwm.Rules
 import Hrlwm.Sha1
 import Hrlwm.Source
@@ -16,3 +18,4 @@ import Hrlwm.Text
 import Hrlwm.TimeGaps
 import Hrlwm.Unicode
 import Hrlwm.Version
+import Hrlwm.World

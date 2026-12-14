@@ -1,0 +1,51 @@
+{
+  "note": "Reference question groups. Wordings are data: three per question, one per reading. Words in `triggers` are generic word lists; the options come from the world's lexicon.",
+  "groups": {
+    "mode": {"trigger": {"always": true}, "questions": ["mode"]},
+    "subject": {"trigger": {"mentions": ["person"]}, "questions": ["subject"]},
+    "place": {"trigger": {"mentions": ["place"]}, "questions": ["presence"]},
+    "consistency": {"trigger": {"cited": true}, "questions": ["consistency"], "per_cited_provision": true}
+  },
+  "questions": {
+    "mode": {
+      "type": "choice",
+      "options": {"fixed": {
+        "present": "events of the scene being told, or a state that holds in this scene (even with past-tense verbs)",
+        "memory": "a character remembers something from before this scene",
+        "plan": "a plan, intention or something that will happen later",
+        "hypo": "a supposition, guess, advice or mere possibility",
+        "speech": "a character's direct speech in quotation marks"}},
+      "wordings": [
+        "Which kind is the sentence to read? Most narration is present, even with past-tense verbs. Choose memory only when the sentence goes back before this scene.",
+        "Decide the kind of the sentence to read. The default is present. Choose memory, plan, hypo or speech only when the sentence clearly is one.",
+        "Choose the kind for the sentence to read: present if it tells what happens in this scene, memory if it tells of something before this scene."]
+    },
+    "subject": {
+      "type": "choice",
+      "options": {"kind": "person", "extra": ["other", "none"]},
+      "wordings": [
+        "Who performs the main action of the sentence to read (the subject of the main verb)? Choose none if nobody acts.",
+        "Who does the main thing in the sentence to read? Choose exactly one option. Choose none if no person does it.",
+        "In the sentence to read, which option is the subject of the main verb? If the person is not listed choose other. If the sentence only describes a thing or a scene choose none."]
+    },
+    "presence": {
+      "type": "choice",
+      "options": {"kind": "place", "extra": ["none"]},
+      "wordings": [
+        "Does the sentence to read put a character at a specific place right now? Choose that place, or none if it only says they will go, went, or does not say where.",
+        "At the moment of telling, is a character at a specific place named in the sentence to read? Choose it, or none.",
+        "Which place is where a character stands or stays in the sentence to read? none if there is no such place."]
+    },
+    "consistency": {
+      "type": "choice",
+      "options": {"fixed": {
+        "agrees": "the sentence says something that agrees with the provision",
+        "contradicts": "the sentence says something that cannot be true if the provision holds",
+        "not_stated": "the sentence does not say anything about what the provision states"}},
+      "wordings": [
+        "The world model holds this provision: {t}. Does the sentence to read agree with it, contradict it, or not speak of it?",
+        "Provision of the world model: {t}. Compare the sentence to read with it. Choose agrees, contradicts or not_stated.",
+        "Given that {t} holds in the world model, what does the sentence to read say about it?"]
+    }
+  }
+}

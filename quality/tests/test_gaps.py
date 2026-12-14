@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hrlwm.bind.gaps import Gap, check_gaps, counts_by_reason, make_gap, read_gaps, sorted_gaps, write_gaps
+from hrlwm.bind.gaps import Gap, assign_ids, check_gaps, counts_by_reason, make_gap, read_gaps, sorted_gaps, write_gaps
 from hrlwm.pack.hashing import finding_id, text_sha256, tree_digest
 from hrlwm.schema import REASONS, validate_row, gap_as_label_row
 
@@ -55,7 +55,7 @@ class GapTable(unittest.TestCase):
             write_gaps(p1, gaps)
             write_gaps(p2, list(reversed(gaps)))
             self.assertEqual(p1.read_bytes(), p2.read_bytes())
-            self.assertEqual(read_gaps(p1), sorted_gaps(gaps))
+            self.assertEqual(read_gaps(p1), assign_ids(gaps))
         self.assertEqual(counts_by_reason(gaps), {"blank_line": 2, "dup_by_sha1": 1})
         self.assertEqual(check_gaps(gaps), [])
 
@@ -66,15 +66,16 @@ class GapTable(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_gap("rejected_by_theorem", "s")
 
-    def test_duplicate_rows_are_refused(self):
+    def test_identical_rows_get_numbered_ids_not_an_error(self):
         g = make_gap("blank_line", "b:f:2", "f:2", "")
         with tempfile.TemporaryDirectory() as d:
-            with self.assertRaises(ValueError):
-                write_gaps(Path(d) / "x.tsv", [g, g])
+            write_gaps(Path(d) / "x.tsv", [g, g])
+            rows = read_gaps(Path(d) / "x.tsv")
+        self.assertEqual(len({r.gap_id for r in rows}), 2)
 
     def test_check_gaps_finds_a_mismatched_stage(self):
         g = make_gap("blank_line", "b:f:2", "f:2", "")
-        bad = Gap(g.gap_id, "quote", g.subject_id, g.source_ref, g.text_sha256, g.reason_code, "")
+        bad = Gap(g.gap_id, "quote", g.subject_id, g.source_ref, g.text_sha256, g.reason_code, "", g.anchor_sha256)
         self.assertEqual(len(check_gaps([bad])), 1)
 
     def test_every_gap_code_makes_a_valid_label_row(self):

@@ -16,7 +16,9 @@ The repository splits real history from fiction. Read `docs/architecture.md` (fo
 - `docs/labels.md`: the label block on every claim-bearing row (basis, status, verdict, reason code, label state, reviewers) and the closed reason-code table.
 - `docs/pipeline.md`: the pack stages (fetch, records, quote ladder, check), their files under `build/<pack>/`, gap rows, the manifest and `reproduce`.
 - `python/hrlwm/{schema,bind,pack,bench}` and the `hrlwm` command line (`python3 -m hrlwm`, `PYTHONPATH=python`): pure-Python pipeline modules, separate from the engine SDK (`World`, `Drift`), which they do not need.
-- `conformance/`: test vectors shared by Lean and Python for code that exists in both.
+- `conformance/`: test vectors shared by Python, Rust and (sha1, NFC) Lean for code that exists in more than one language.
+- `docs/world-model.md`: the world as a code of provisions (path id, content id, quote, label, validity interval; typed references checked by the kernel), `hrlwm world check|gen|cite|uncited`. `docs/reading-layer.md`: `hrlwm jev`. Generated Lean, audit, triage, review, rederive and export are in `docs/pipeline.md`.
+- `examples/book-world`: a synthetic book world (provisions, three chapters with scene specs, seeded bad specs).
 
 ## Principles
 
@@ -34,9 +36,13 @@ L0 typed canon · L1 constraints (alive or dead, age, source, objects, who knows
 
 Inject one fault into a **copy** (never the real tree), run `lake build && lake exe check`, record caught or missed. The 19 error kinds follow ConStory-Bench: absolute time, duration, two places at once, effect without cause, causal logic, abandoned plot thread, memory, knowledge, shifting skill, forgotten skill, core rules, social norms, geography, appearance, names, numbers, narrator's view, voice, style. Runners: `quality/evals/historical/bench.py` and `mutation.py` (see `quality/evals/historical/README.md`). Use the `hrlwm-eval` skill for rounds.
 
+## Write from the world model
+
+A world model is like the law: prose is flexible but must be based on the world model. For each scene, **draft the scene spec first** (`<chapter>.world.tsv`: who is present, where, which object is held or used, who knows what, at which story point), then write the prose. The spec is checked by the kernel (`hrlwm world check`, then `hrlwm world gen` and `lake build` in the book's Lean package: a dangling reference, a person present after death, an object held without custody, knowledge before it can be known all fail the build). The prose is checked by the reading layer (`hrlwm world uncited` flags facts the spec does not cite; `hrlwm jev` flags sentences that contradict a cited provision). A fact the prose needs but the world lacks is added as a provision first. See `docs/world-model.md`. Not built: parsing prose into specs.
+
 ## Starting a new book
 
-1. The author gives the world's motive in one sentence and what must not change.
+1. The author gives the world's motive in one sentence and what must not change. Copy `examples/book-world` for the layout.
 2. Build L0 from it, then L1. Build. A fault that is an author decision goes into the author-decision list; ask.
 3. Add L2–L5 as that motive needs, each with injected faults.
 4. Write chapters only when the model is clean.

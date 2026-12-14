@@ -1,0 +1,18 @@
+name	quote_cp	line_cp	kind	start	end	expect
+exact ascii	0072 0065 0064 0020 0066 006F 0078	0074 0068 0065 0020 0072 0065 0064 0020 0066 006F 0078 0020 0072 0061 006E	exact	4	11	same
+exact han	4E59 9149	4E59 9149 FF0C 76CA 7A37	exact	0	2	same
+empty quote		0061 006E 0079 0020 006C 0069 006E 0065	none_given			same
+blank quote	0020 0020 0020	0061 006E 0079 0020 006C 0069 006E 0065	none_given			same
+normalised markup	7678 536F	007B 007B 0061 006E 006E 006F 0074 0061 0074 0065 007C 7678 536F 007D 007D FF0C 5E1D	exact	11	13	same
+normalised punctuation	006F 006E 0065 0020 0074 0077 006F	006F 006E 0065 002C 0020 0074 0077 006F 002E	normalised			same
+normalised across markup	7678 536F 5E1D	007B 007B 0061 006E 006E 006F 0074 0061 0074 0065 007C 7678 536F 007D 007D FF0C 5E1D	normalised			same
+nfd quote nfc line	0065 0302	00EA	exact	0	1	same
+variant fold	6DF8	5927 6E05	variant_folded			same
+variant fold two	56FD	5927 570B	variant_folded			same
+not found	0078 0079 007A	0061 0062 0063	not_found			same
+quote only punctuation	002E 002E 002E	0061 0020 006C 0069 006E 0065	not_found			same
+exact at end	0065 006E 0064	0074 0068 0065 0020 0065 006E 0064	exact	4	7	same
+exact at start	0074 0068 0065	0074 0068 0065 0020 0065 006E 0064	exact	0	3	same
+exact repeated	0061 0062	0061 0062 0020 0061 0062	exact	0	2	same
+nfc offsets	0062	0065 0301 0062	exact	1	2	same
+han exact offset	5E74	7532 5B50 5E74	exact	2	3	same

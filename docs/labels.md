@@ -8,7 +8,7 @@ The machine-readable form is [`python/hrlwm/schema/labels.json`](../python/hrlwm
 
 * In JSON rows (benchmark cases) it is an object under `label`.
 * In TSV rows it is flat columns with the same names.
-* `kind` says what the row is: `record`, `name`, `claim`, `param`, `finding`, `gap`, `verdict` or `case`. `layer` says where it lives: `raw`, `pack`, `book` or `bench`.
+* `kind` says what the row is: `record`, `name`, `claim`, `param`, `finding`, `gap`, `verdict`, `case` or `provision`. `layer` says where it lives: `raw`, `pack`, `book` or `bench`.
 
 ## Fields
 
@@ -37,7 +37,7 @@ The machine-readable form is [`python/hrlwm/schema/labels.json`](../python/hrlwm
 | `human` | A person. | a reviewed gold case |
 | `curated` | A hand-entered table row with its source cited. | a row of `names.tsv` |
 
-The repository's Lean checks end in `native_decide`, which the kernel does not verify, so most of them are `executed`. `proved` is reserved for evidence forms over integers that `decide +kernel` evaluates.
+Many of the repository's Lean checks end in `native_decide`, which the kernel does not verify, so they are `executed`. `proved` is for statements the kernel evaluates (`decide +kernel`) and that are listed by `hrlwm audit` with no extra axiom: the integer evidence forms, the generated citation and reference theorems.
 
 ## Rules
 
@@ -69,7 +69,7 @@ This is a skeleton: the forms cover rules that exist today. A new rule adds its 
 
 ## Reason codes
 
-`reasons.tsv` has one row per code: `code`, `family`, `stage`, `definition`, `example`. The family is a function of the code. Stages: `raw` (record builder), `quote` (quote ladder), `check` (findings) and `mutation` (kill reasons). `hrlwm reasons list [--stage S]` prints the table. Add a code by adding a row, the Lean constructor in `Basis.lean` (same order) and, if it has a family not yet used, the family in both places; the test fails until all agree.
+`reasons.tsv` has one row per code: `code`, `family`, `stage`, `definition`, `example`. The family is a function of the code. Stages: `raw` (record builder), `quote` (quote ladder), `check` (findings), `mutation` (kill reasons), `world` (reference checks, [world model](world-model.md)) and `read` (reading layer, [reading layer](reading-layer.md)). `hrlwm reasons list [--stage S]` prints the table. Add a code by adding a row, the Lean constructor in `Basis.lean` (same order) and, if it has a family not yet used, the family in both places; the test fails until all agree.
 
 ## Migrated benchmark cases
 
@@ -83,9 +83,20 @@ The cases in `quality/evals/historical/pack-world/eval/bench` used `label_by` an
 
 No case has had an independent second reading, so none is above `single`. `expected.verdict` (the case's ground truth) and `provenance` are unchanged.
 
+## Content-anchored ids (`fid`)
+
+An id says "is this the same thing as in the last run?" without asking where it sits. A `fid` is the first 12 hex digits of the sha256 of `fid1/<norm>|<kind>|<subject>|<anchor>|<target>|<reason>`, where `anchor` is the sha256 of the normalised text the thing rests on (NFC, then dropping spaces, punctuation, symbols and control characters), `subject` is the source id, and `norm` (`n1`) names the normalisation. Changing a word changes the id; moving a line, renaming a file or re-flowing markup does not. Copies of identical text in one source are numbered (`#2`, `#3`); two different canonical strings with the same 12 digits stop the build (`Collision`). Code: `python/hrlwm/ids.py`; conformance: `conformance/fid.tsv`.
+
+Migration from the line-based ids:
+
+* The location id of a record (`toan-thu:本紀.txt:428`, column `ma` of `records.tsv`) and the human ids of curated rows (`lc.*`, `vh-*`) are **unchanged**; they stay the join key. The `fid` of each record is in `build/<pack>/fids-records.tsv`, of each claim in `fids-claims.tsv`.
+* `gap_id` was a hash of the subject (which holds the line number), so it changed whenever a line moved. It is now the gap's `fid`. Every existing `gap_id` therefore changes once; a verdict keyed on an old `gap_id` does not carry over. The gap table gains an eighth column `anchor_sha256`.
+* `records.tsv` and `pack.lock.json` are byte-identical to before; the pack was not re-released.
+* New reason codes and one family and two stages: stage `world` (family `reference`: `ref_dangling`, `ref_wrong_kind`, `ref_not_yet_valid`, `ref_no_longer_valid`, `ref_not_yet_known`) and stage `read` (`uncited_fact`, `jev_low_agreement`, `jev_low_probability`, `jev_request_failed`, `provision_contradicted`, `span_not_in_sentence`). The Lean `ReasonCode`, `Family` and `Stage` mirror them and the test keeps them equal.
+
 ## Not yet built
 
-The schema also names things that no code writes yet: `fid` content-anchored ids, `reviewers` with blind second readings, `carried` verdicts, `screen_flags`. They are not in the validator. Do not describe them as present.
+`reviewers` entries are written only by `hrlwm review`; `screen_flags` is named in the schema and nothing writes it. Parquet export, ingesting check findings into triage, and a human-labelled gold set are not built (the gold file is empty).
 
 ## Quote ladder
 

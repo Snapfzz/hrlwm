@@ -1,0 +1,7 @@
+scene	t	rel	ref	note
+2.1	1527	present	/world/demo/person/bao	
+2.1	1527	present	/world/demo/person/lan	
+2.1	1527	at	/world/demo/place/harbour	
+2.1	1527	uses	/world/demo/object/ring	
+2.1	1527	holds	/world/demo/custody/ring-bao	Bao has the ring now
+2.1	1527	knows	/world/demo/fact/ring-was-given	

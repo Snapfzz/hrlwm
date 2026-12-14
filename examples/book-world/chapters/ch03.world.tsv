@@ -1,0 +1,4 @@
+scene	t	rel	ref	note
+3.1	1529	present	/world/demo/person/lan	
+3.1	1529	at	/world/demo/place/mill	
+3.1	1529	knows	/world/demo/person/bao/death	

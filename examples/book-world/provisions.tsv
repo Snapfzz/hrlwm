@@ -1,0 +1,10 @@
+path	kind	valid_from	valid_to	known_from	value	forms	source	quote	basis	status	label_state	label_by
+/world/demo/person/bao	person	1510	1528		Bao, the ferryman	Bao	canon:cast/bao	Bao the ferryman, born the year of the flood	curated	confirmed	single	rule-curated
+/world/demo/person/bao/death	fact	1528		1528	Bao drowned at the harbour		canon:timeline/1528	Bao drowned crossing in the autumn storm	curated	confirmed	single	rule-curated
+/world/demo/person/lan	person	1500	1540		Lan, the miller	Lan	canon:cast/lan	Lan the miller	curated	confirmed	single	rule-curated
+/world/demo/place/harbour	place	1500			the harbour	the harbour	canon:map/harbour		curated	confirmed	single	rule-curated
+/world/demo/place/mill	place	1490			the mill	the mill	canon:map/mill		curated	confirmed	single	rule-curated
+/world/demo/object/ring	object	1520			a tin ring	the ring	canon:objects/ring	A tin ring, dull, with a notch	curated	confirmed	single	rule-curated
+/world/demo/custody/ring-lan	custody	1520	1525		Lan holds the ring		chapter:ch01#1.1	Lan turned the ring in her fingers	curated	confirmed	single	rule-curated
+/world/demo/custody/ring-bao	custody	1526	1528		Bao holds the ring		chapter:ch02#2.1	Bao kept the ring in his sleeve	curated	confirmed	single	rule-curated
+/world/demo/fact/ring-was-given	fact	1526		1526	Lan gave the ring to Bao		chapter:ch02#2.1	Lan had given him the ring	curated	confirmed	single	rule-curated

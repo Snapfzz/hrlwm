@@ -34,6 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "python"))
 from hrlwm.bind.gaps import counts_by_reason, make_gap, write_gaps  # noqa: E402
 from hrlwm.bind.quotes import RUNGS, distribution, find  # noqa: E402
+from hrlwm import ids  # noqa: E402
 from hrlwm.pack.hashing import text_sha256  # noqa: E402
 
 LC_RE = re.compile(r'\blc\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]*)"')
@@ -94,7 +95,9 @@ def main():
         return cache[path]
 
     rows, gaps = [], []
+    quotes_by_row = {}
     for table, rid, locator, quote in collect(pack_dir, lean_file, records):
+        quotes_by_row[(table, rid)] = quote
         subject = "%s:%s" % (table, rid)
         if not quote.strip():
             rows.append((table, rid, "", "", "", "none_given", ""))
@@ -117,6 +120,15 @@ def main():
         f.write("\t".join(["table", "row_id", "src_file", "src_line", "quote_sha256", "quote_match", "norm_id"]) + "\n")
         for r in sorted(rows, key=lambda r: (r[0], r[1])):
             f.write("\t".join(str(x) for x in r) + "\n")
+    # Content-anchored ids of the claims that carry a quote (rows without a quote have nothing to anchor on).
+    # subject = the table, anchor = the quote, target = the source group the cited file sits in.
+    alloc = ids.Allocator()
+    with open(os.path.join(build_dir, "fids-claims.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("table\trow_id\tfid\n")
+        for r in sorted(rows, key=lambda r: (r[0], r[1])):
+            if r[5] != "none_given":
+                f.write("%s\t%s\t%s\n" % (r[0], r[1], alloc.add("claim", r[0], quotes_by_row[(r[0], r[1])],
+                                                              (r[2].split("/")[0] if r[2] else ""))[0]))
     write_gaps(os.path.join(build_dir, "gaps-quotes.tsv"), gaps)
     tables = sorted({r[0] for r in rows})
     summary = {"stage": "quote", "quotes": sum(1 for r in rows if r[5] != "none_given"), "rows": len(rows),

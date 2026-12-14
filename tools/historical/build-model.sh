@@ -6,14 +6,18 @@
 #   4. manifest + reproduce hash inputs and outputs of steps 2-3 into build/<pack>/manifest.json, rebuild them in a
 #                           scratch directory and compare (exit 1 on any difference)
 #   5. pack.py verify       records/ and every data file must match pack.lock.json byte for byte
-#   6. lake build (core)
-#   7. lake build (pack) and lake exe check (prints "Ledger total: N parameters" last)
+#   6. gen check, world     the committed generated Lean equals a fresh generation; the pack world's references check
+#   7. rederive             the independent Rust derivation of the raw layer matches every record (needs cargo; skipped
+#                           with a notice when cargo is absent)
+#   8. lake build (core)
+#   9. lake build (pack, and DaiVietGen: the executed cross-checks), hrlwm audit all (lint and axioms of every proved theorem)
+#  10. lake exe check (prints "Ledger total: N parameters" last)
 # Exits non-zero at the first failing step. Run from any directory.
 #   bash tools/historical/build-model.sh
 set -euo pipefail
 
 case "${1:-}" in
-  -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+  -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
 esac
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -25,24 +29,39 @@ if [[ -d "$HOME/.elan/bin" ]]; then
 fi
 command -v lake >/dev/null || { echo "[STOP] lake not found (install elan first)" >&2; exit 1; }
 
-echo "== 1/7 fetch pack data"
+echo "== 1/10 fetch pack data"
 python3 -I tools/historical/pack.py fetch --pack "$PACK"
 
-echo "== 2/7 raw layer"
+echo "== 2/10 raw layer"
 python3 -I tools/historical/build-records.py
 
-echo "== 3/7 quote ladder"
+echo "== 3/10 quote ladder"
 python3 -I tools/historical/quote-ladder.py --pack "$PACK"
 
-echo "== 4/7 manifest and reproduce"
+echo "== 4/10 manifest and reproduce"
 PYTHONPATH="$ROOT/python" python3 -m hrlwm manifest write --pack "$PACK"
 PYTHONPATH="$ROOT/python" python3 -m hrlwm reproduce --pack "$PACK"
 
-echo "== 5/7 check against the lock"
+echo "== 5/10 check against the lock"
 python3 -I tools/historical/pack.py verify --pack "$PACK"
 
-echo "== 6/7 lake build (core)"
+echo "== 6/10 generated Lean in sync, pack world references"
+PYTHONPATH="$ROOT/python" python3 -m hrlwm gen check --pack "$PACK"
+PYTHONPATH="$ROOT/python" python3 -m hrlwm world check --pack "$PACK"
+
+echo "== 7/10 rederive (Rust vs Python raw layer)"
+if command -v cargo >/dev/null; then
+  PYTHONPATH="$ROOT/python" python3 -m hrlwm rederive --pack "$PACK"
+else
+  echo "[skip] cargo not found: the independent re-derivation was not run"
+fi
+
+echo "== 8/10 lake build (core)"
 (cd formal/core && lake build)
 
-echo "== 7/7 lake build and lake exe check (pack)"
-(cd "formal/packs/$PACK" && lake build && lake exe check)
+echo "== 9/10 lake build (pack) and audit"
+(cd "formal/packs/$PACK" && lake build && lake build DaiVietGen)
+PYTHONPATH="$ROOT/python" python3 -m hrlwm audit all --pack "$PACK"
+
+echo "== 10/10 lake exe check (pack)"
+(cd "formal/packs/$PACK" && lake exe check)

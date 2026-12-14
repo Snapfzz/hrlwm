@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-14
 
 * Content-anchored ids (`hrlwm.ids`, `fid1`): a record, claim, gap or provision is identified by a hash of the normalised words it rests on, not by its line. `gap_id` is now the gap's `fid` (every existing `gap_id` changes once) and gap tables gain `anchor_sha256`; `records.tsv`, `ma` ids and `pack.lock.json` are unchanged. New build files `fids-records.tsv` and `fids-claims.tsv`.
 * Kernel-checked citations and generated Lean. `Hrlwm.Cite` (typed citation, sorted chained index, validity theorem) and `hrlwm gen lean` generate the cited lines, citations and ledger of the pack as committed, sharded modules under `DaiViet/Gen/` with input hashes in the header; `hrlwm gen check` and a test keep them in sync. Handwritten `CiteCheck.lean` and `WorldCheck.lean` are the only places with `native_decide` here, are labelled `executed` and form, with the generated modules, the separate Lake target `DaiVietGen` (not imported by `DaiViet`, so the bench and mutation numbers do not move).

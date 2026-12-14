@@ -5,6 +5,9 @@ Groups
              migrate-cases FILE...   rewrite old `label_by` / `trang_thai_nhan` fields to the label block
     reasons  list [--stage S]        print the closed reason-code table
     gaps     summary FILE...         validate gap tables and print the count of each reason code
+    manifest write [--pack ID]       hash the inputs and outputs of the stages that have run into build/<pack>/manifest.json
+             verify [--pack ID]      check the manifest against the files on disk (inputs and outputs), no rebuild
+    reproduce [--pack ID]            rebuild every stage in a scratch directory and compare output hashes with the manifest
 """
 import argparse
 import csv
@@ -70,6 +73,42 @@ def _gaps_summary(args):
     return 1 if bad else 0
 
 
+def _repo_root():
+    from pathlib import Path
+    here = Path(__file__).resolve()
+    for p in here.parents:
+        if (p / "packs").is_dir() and (p / "tools" / "historical").is_dir():
+            return p
+    raise SystemExit("[STOP] run from a checkout of the repository: packs/ and tools/historical/ not found")
+
+
+def _manifest_write(args):
+    from .pack.manifest import write_manifest
+    m, p = write_manifest(_repo_root(), args.pack)
+    print(f"{p}: run {m['run_id']}, stages {', '.join(m['stages'])}")
+    return 0
+
+
+def _manifest_verify(args):
+    from .pack.manifest import load_manifest, verify_inputs, verify_outputs
+    repo = _repo_root()
+    m = load_manifest(repo, args.pack)
+    problems = verify_inputs(repo, args.pack, m) + verify_outputs(repo, args.pack, m)
+    for pr in problems:
+        print(pr)
+    print(f"manifest {m['run_id']}: " + ("matches the files on disk" if not problems else f"{len(problems)} problems"))
+    return 1 if problems else 0
+
+
+def _reproduce(args):
+    from .pack.manifest import reproduce
+    ok, problems = reproduce(_repo_root(), args.pack, scratch=args.scratch)
+    for pr in problems:
+        print("PROBLEM " + pr)
+    print("reproduce: every output rebuilt byte-identical" if ok else "reproduce: FAILED")
+    return 0 if ok else 1
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -89,6 +128,15 @@ def build_parser():
     gs = gaps.add_parser("summary")
     gs.add_argument("files", nargs="+")
     gs.set_defaults(fn=_gaps_summary)
+    man = groups.add_parser("manifest").add_subparsers(dest="cmd", required=True)
+    for name, fn in (("write", _manifest_write), ("verify", _manifest_verify)):
+        mp = man.add_parser(name)
+        mp.add_argument("--pack", default="dai-viet-1516-1631")
+        mp.set_defaults(fn=fn)
+    rp = groups.add_parser("reproduce")
+    rp.add_argument("--pack", default="dai-viet-1516-1631")
+    rp.add_argument("--scratch", help="directory for the rebuilt files (default: a temporary directory)")
+    rp.set_defaults(fn=_reproduce)
     return p
 
 

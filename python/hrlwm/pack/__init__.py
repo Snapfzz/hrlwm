@@ -1,1 +1,1 @@
-"""Hashing and build manifests for pack data (pure Python)."""
+"""Hashing, build manifests and reproduce for pack data (pure Python)."""

@@ -1,0 +1,294 @@
+{
+ "format": {
+  "sqlite": "one table per TSV, same columns, primary key = key; integers are INTEGER, empty integers are NULL",
+  "tsv": "UTF-8, NFC, LF, header row, no quoting, tabs and newlines in cells replaced by a space, rows sorted by key"
+ },
+ "schema_version": 1,
+ "tables": {
+  "gaps": {
+   "about": "everything a stage dropped or could not bind, with its reason",
+   "columns": [
+    {
+     "about": "content-anchored id of the gap",
+     "name": "gap_id",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "`raw`, `quote`, `read` or `world`",
+     "name": "stage",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "location id of the subject",
+     "name": "subject_id",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "file and line, or table row",
+     "name": "source_ref",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "sha256 of the NFC text",
+     "name": "text_sha256",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "a code of `python/hrlwm/schema/reasons.tsv`",
+     "name": "reason_code",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "free text, one line",
+     "name": "detail",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "sha256 of the normalised text",
+     "name": "anchor_sha256",
+     "source_column": null,
+     "type": "hex"
+    }
+   ],
+   "key": [
+    "gap_id"
+   ]
+  },
+  "provisions": {
+   "about": "the pack's people and chronicle claims as provisions with validity",
+   "columns": [
+    {
+     "about": "/world/<namespace>/<type>/<id>[/<attribute>]",
+     "name": "path",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "content-anchored id",
+     "name": "fid",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "person, place, object, custody, fact or claim",
+     "name": "kind",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "first point of time at which it holds",
+     "name": "valid_from",
+     "source_column": null,
+     "type": "int"
+    },
+    {
+     "about": "last point; empty = still holds",
+     "name": "valid_to",
+     "source_column": null,
+     "type": "int"
+    },
+    {
+     "about": "point from which it can be known",
+     "name": "known_from",
+     "source_column": null,
+     "type": "int"
+    },
+    {
+     "about": "what it says",
+     "name": "value",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "source locator or canon reference",
+     "name": "source",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "exact words, may be empty",
+     "name": "quote",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "label basis",
+     "name": "basis",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "label status",
+     "name": "status",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "label state",
+     "name": "label_state",
+     "source_column": null,
+     "type": "text"
+    }
+   ],
+   "key": [
+    "path"
+   ]
+  },
+  "quotes": {
+   "about": "the quote ladder result for every quote the pack keeps",
+   "columns": [
+    {
+     "about": "the pack table the quote comes from",
+     "name": "table",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "row id in that table",
+     "name": "row_id",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "content-anchored id of the claim, empty without a quote",
+     "name": "fid",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "path under `sources/`",
+     "name": "src_file",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "line number",
+     "name": "src_line",
+     "source_column": null,
+     "type": "int"
+    },
+    {
+     "about": "sha256 of the NFC quote",
+     "name": "quote_sha256",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "`exact`, `normalised`, `variant_folded`, `not_found`, `none_given`",
+     "name": "quote_match",
+     "source_column": null,
+     "type": "text"
+    },
+    {
+     "about": "which normalisation matched",
+     "name": "norm_id",
+     "source_column": null,
+     "type": "text"
+    }
+   ],
+   "key": [
+    "table",
+    "row_id"
+   ]
+  },
+  "records": {
+   "about": "the raw layer: one row per non-blank source line",
+   "columns": [
+    {
+     "about": "location id `<source>:<file>:<line>`",
+     "name": "id",
+     "source_column": "ma",
+     "type": "text"
+    },
+    {
+     "about": "content-anchored id (docs/labels.md), 12 hex digits",
+     "name": "fid",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "source group",
+     "name": "src_id",
+     "source_column": "nguon",
+     "type": "text"
+    },
+    {
+     "about": "path under `sources/`",
+     "name": "src_file",
+     "source_column": "tep",
+     "type": "text"
+    },
+    {
+     "about": "line number, from 1",
+     "name": "src_line",
+     "source_column": "dong",
+     "type": "int"
+    },
+    {
+     "about": "first year, empty if none",
+     "name": "year_from",
+     "source_column": "nam_tu",
+     "type": "int"
+    },
+    {
+     "about": "last year, empty if none",
+     "name": "year_to",
+     "source_column": "nam_den",
+     "type": "int"
+    },
+    {
+     "about": "how the year was found",
+     "name": "year_kind",
+     "source_column": "kieu_muc",
+     "type": "text"
+    },
+    {
+     "about": "`loiViet` or `khuVuc`",
+     "name": "tier",
+     "source_column": "tang",
+     "type": "text"
+    },
+    {
+     "about": "the line",
+     "name": "text",
+     "source_column": "van",
+     "type": "text"
+    },
+    {
+     "about": "sha1 of the line's bytes, 40 hex digits",
+     "name": "sha1",
+     "source_column": null,
+     "type": "hex"
+    },
+    {
+     "about": "0, 1 or 2: weak or strong Đại Việt keywords",
+     "name": "dai_viet_score",
+     "source_column": "dinh_viet",
+     "type": "int"
+    },
+    {
+     "about": "`tu_co`, `thua_ke` or `rong`",
+     "name": "year_basis",
+     "source_column": "nam_nguon",
+     "type": "text"
+    },
+    {
+     "about": "`markup`, `ngan` or `noi_dung`",
+     "name": "line_class",
+     "source_column": "loai",
+     "type": "text"
+    }
+   ],
+   "key": [
+    "id"
+   ]
+  }
+ }
+}

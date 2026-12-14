@@ -16,6 +16,8 @@ Groups
     world    check (--world DIR | --pack ID)    Python twin of the kernel's reference check, finding per reference
              gen --world DIR [--check]         write (or check) the generated Lean package of a world directory
              cite --world DIR CHAPTER          list the provisions a chapter's scene spec uses
+    export   [--pack ID] [--out DIR]   TSV and SQLite exports and the schema document (build/<pack>/export/ by default)
+    export   schema [--out DIR]        write docs/export-schema.json and .md from the table definitions
     triage   candidates --gaps FILE... --out F      candidates (fid, pattern key, anchor) from gap tables
              carry --candidates F --verdicts V --out T [--seed N]   carry earlier verdicts over where the evidence is unchanged
              record --candidates F --verdicts V --key K --verdict X --by WHO [--pattern]   append a verdict
@@ -294,6 +296,31 @@ def _review_score(args):
     return 0
 
 
+def _export(args):
+    from .export import tables
+    repo = _repo_root()
+    out = Path(args.out) if args.out else repo / "build" / args.pack / "export"
+    out.mkdir(parents=True, exist_ok=True)
+    data = tables.load(repo, args.pack)
+    for name in tables.TABLES:
+        n = tables.write_tsv(out / f"{name}.tsv", name, data[name])
+        print(f"export {name}: {n} rows")
+    tables.write_sqlite(out / "export.sqlite", data)
+    for fname, text in tables.schema_files().items():
+        (out / fname).write_text(text, encoding="utf-8", newline="\n")
+    print(f"export: wrote TSV, export.sqlite and the schema to {out}")
+    return 0
+
+
+def _export_schema(args):
+    from .export import tables
+    out = Path(args.out) if args.out else _repo_root() / "docs"
+    for fname, text in tables.schema_files().items():
+        (out / fname).write_text(text, encoding="utf-8", newline="\n")
+    print(f"export schema: wrote {', '.join(tables.schema_files())} to {out}")
+    return 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="hrlwm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     groups = p.add_subparsers(dest="group", required=True)
@@ -345,6 +372,11 @@ def build_parser():
     wt.add_argument("--world", required=True)
     wt.add_argument("chapter")
     wt.set_defaults(fn=_world_cite)
+    ex = groups.add_parser("export")
+    ex.add_argument("--pack", default="dai-viet-1516-1631")
+    ex.add_argument("--out")
+    ex.add_argument("what", nargs="?", choices=["schema"], help="`schema` writes only the schema document (to docs/)")
+    ex.set_defaults(fn=lambda a: _export_schema(a) if a.what == "schema" else _export(a))
     tri = groups.add_parser("triage").add_subparsers(dest="cmd", required=True)
     tc = tri.add_parser("candidates")
     tc.add_argument("--gaps", nargs="+", required=True)

@@ -52,7 +52,7 @@ jobs:
           key: lake-${{ hashFiles('formal/core/lean-toolchain', 'formal/**/*.lean', 'formal/**/lakefile.toml', 'formal/**/lake-manifest.json', 'quality/evals/historical/pack-world/**/*.lean', 'quality/evals/historical/pack-world/lakefile.toml') }}
           restore-keys: lake-
       - name: Build core
-        run: cd formal/core && lake build
+        run: cd formal/core && lake build && lake build audit
       - name: Conformance vectors (Lean runs sha1 and NFC; Python and Rust run all six files)
         run: |
           cd formal/core && lake build conformance && lake exe conformance
@@ -82,7 +82,7 @@ jobs:
       - name: Synthetic book world builds; seeded bad specs are rejected by the kernel; reading layer tests
         run: |
           PYTHONPATH=python python3 -m hrlwm world gen --world examples/book-world --check
-          PYTHONPATH=python python3 -m unittest quality.tests.test_world quality.tests.test_audit_gen quality.tests.test_jev quality.tests.test_rederive
+          PYTHONPATH=python python3 -m quality.evals.run --require-env quality.tests.test_world quality.tests.test_audit_gen quality.tests.test_jev quality.tests.test_rederive quality.tests.test_ids
       - name: Pack check (fails on any error)
         run: cd formal/packs/dai-viet-1516-1631 && lake exe check
       - name: Pack world (the bench world with no book) builds and checks clean

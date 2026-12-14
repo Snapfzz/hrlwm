@@ -92,7 +92,7 @@ class Allocation(unittest.TestCase):
         self.assertEqual(moved[0].gap_id, shifted[0].gap_id)  # other file, other line, spacing: same id
 
 
-@unittest.skipUnless((BUILD / "fids-records.tsv").is_file(), "pack data not built (run build-records.py)")
+@unittest.skipUnless((BUILD / "fids-records.tsv").is_file(), "needs: the built pack (run build-records.py)")
 class RealPack(unittest.TestCase):
     def test_record_ids_are_unique_and_cover_every_record(self):
         with open(BUILD / "fids-records.tsv", encoding="utf-8", newline="") as f:

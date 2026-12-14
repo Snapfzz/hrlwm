@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* CI: the formal job builds the `audit` exe before `hrlwm audit` (it printed `?` and failed), and the core gate accepts a skipped test only when its reason starts with `needs: ` (Lean, the built pack, cargo); the formal job runs those test modules with `--require-env`, where any skip fails. Other skips still fail the gate.
+
 ## 0.3.0 — 2026-12-14
 
 * Content-anchored ids (`hrlwm.ids`, `fid1`): a record, claim, gap or provision is identified by a hash of the normalised words it rests on, not by its line. `gap_id` is now the gap's `fid` (every existing `gap_id` changes once) and gap tables gain `anchor_sha256`; `records.tsv`, `ma` ids and `pack.lock.json` are unchanged. New build files `fids-records.tsv` and `fids-claims.tsv`.

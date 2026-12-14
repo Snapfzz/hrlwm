@@ -56,7 +56,7 @@ class Parse(unittest.TestCase):
         self.assertEqual(rows[1], ("C.d", "BAD", ["Lean.ofReduceBool"]))
 
 
-@unittest.skipUnless(LAKE and (ROOT / "formal/core/.lake/build/bin/audit").exists(), "audit exe not built")
+@unittest.skipUnless(LAKE and (ROOT / "formal/core/.lake/build/bin/audit").exists(), "needs: lake and the audit exe (lake build audit)")
 class Axioms(unittest.TestCase):
     def env(self):
         env = dict(os.environ)
@@ -88,7 +88,7 @@ class Axioms(unittest.TestCase):
             self.assertIn("native_decide", q.stdout)
 
 
-@unittest.skipUnless((ROOT / "build" / PACK / "fids-claims.tsv").is_file(), "pack data not built")
+@unittest.skipUnless((ROOT / "build" / PACK / "fids-claims.tsv").is_file(), "needs: the built pack (run build-records.py)")
 class GeneratedSync(unittest.TestCase):
     """The generated Lean is committed; it must be what the generator makes from the current data."""
 

@@ -9,7 +9,7 @@ Runners that measure a Lean world model built on `formal/core` and a historical 
 | `seal.py` | Seals held-out files (one sha256 file per family) and checks them, and checks that dev and held-out share no case id or payload |
 | `pack-world/` | A world with no book: a Lake package that builds the pack's own `check`, plus the bench cases for the core and pack rules (G0, G1, G2, G7) |
 | `mutation.py` | Runs a committed mutation plan; reports killed and surviving mutants |
-| `plans/dai-viet-1516-1631.json` | Mutation plan for core, pack Lean and pack data (262 entries) |
+| `plans/dai-viet-1516-1631.json` | Mutation plan for core, pack Lean and pack data (274 entries: 262 mutants and 12 neutral edits) |
 | `records/` | Old evaluation reports EVAL-02 to EVAL-09, kept verbatim (Vietnamese) |
 
 ## World directory
@@ -70,4 +70,18 @@ python3 -I quality/evals/historical/mutation.py --world DIR --xuong WORK --ra OU
 
 `--kiem-kho` is a dry run: it applies each mutation in memory and lists those that do not apply. Without it the runner copies both repositories and the world to `WORK`, builds, and runs each mutation. `--lop T,W` limits classes; `--nhanh N` sets parallel copies (at most 3).
 
-The runner does not generate mutations. It runs plans. The pack ships a plan for core and pack files; the book ships a plan for its own files. Entry ids are unique across both. A surviving mutant is not a proof of a defect. A suspected equivalent is a heuristic.
+### Kill reasons and the neutral-edit control
+
+Each result gets a reason code (stage `mutation` in [reasons.tsv](../../../python/hrlwm/schema/reasons.tsv)) and is classed by `hrlwm.bench.mutation.classify`:
+
+| Class | Reason codes | Counts toward the kill rate |
+|---|---|---|
+| right reason | `rejected_by_theorem` (a theorem or `native_decide` example that states the property is false), `rejected_by_check` (the check exits non-zero with its report lines), `output_changed` (class G: the check exits 0 but its output differs from the baseline) | yes |
+| wrong reason | `compile_error` (syntax, type or unknown-name error: the mutant is merely malformed), `check_crashed` (non-zero exit with no report) | no |
+| void or survivor | `mutant_timeout`, `mutant_survived` | no (survivors are gaps; timeouts leave the denominator) |
+
+A build failure is right-reason only when Lean says a statement is false (`proved that the proposition ... is false`, `evaluated that the proposition ... is false`, or a theorem left at `⊢ False`) and no error says the file is malformed. An unrecognised message counts as `compile_error`, so a new error text can lower the kill rate but never raise it. The report prints the right-reason rate with its Wilson interval and, beside it, the old rate that counted every kill; the gate in the evaluation protocol reads the right-reason rate.
+
+Class `N` holds neutral edits: plan entries with `"expect": "pass"` that add a comment or a blank line and must leave the build and the check green. They are not mutants and do not enter the denominator. The report lists how many passed, and the runner exits 1 if any fails (zero tolerated): a neutral edit that breaks something means the harness or a rule is reading something it should not. The plan holds 12 such edits over core and pack files.
+
+A world with no book (`pack-world`) is supported: the runner copies it to its place inside the private repository copy, so its `check` finds the pack data. The runner does not generate mutations. It runs plans. The pack ships a plan for core and pack files; the book ships a plan for its own files. Entry ids are unique across both. A surviving mutant is not a proof of a defect. A suspected equivalent is a heuristic.

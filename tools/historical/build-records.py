@@ -11,13 +11,24 @@
 
 Chỉ dùng thư viện chuẩn Python. Chạy: python3 -I tools/historical/build-records.py
 Thoát mã 1 nếu một mốc kiểm tra sai, năm ngoài khoảng, hoặc năm không đơn điệu.
+
+English note. Besides the three files above, every line the builder drops or cannot bind is written as a row with a
+reason code (docs/labels.md, python/hrlwm/schema/reasons.tsv) to <build-dir>/gaps-raw.tsv, and the counts by reason and
+the ledger identity (lines = records + blank lines + table headers) to <build-dir>/raw-summary.json. The default build
+dir is build/<pack>/ at the repository root; these files are build output, not pack data, so the pack lock is
+unaffected. Options: --out DIR writes records/, name-occurrences and warnings to DIR instead of the pack's records/
+(used by `hrlwm reproduce`); --build-dir DIR moves the gap files.
 """
 
 import hashlib
+import json
 import os
 import re
 import sys
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "python"))
+from hrlwm.bind.gaps import counts_by_reason, make_gap, write_gaps  # noqa: E402
 
 ROOT = os.environ.get("HRLWM_PACK") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "packs", "dai-viet-1516-1631")
 NGUON_DIR = os.path.join(ROOT, "sources")
@@ -135,6 +146,16 @@ class Stats(object):
         self.badcc = []         # đầu mục có can-chi không có thật
         self.mau_thuan = []     # can-chi không lọt giữa hai mốc cố định: để trống
         self.lech = []          # niên hiệu lệch can-chi nhưng được chọn (nằm đúng giữa mốc)
+        self.gaps = []          # hàng "khoảng trống" (gap rows), xem hrlwm.bind.gaps
+        self.lines_total = 0    # mọi dòng đã đọc (sau khi bỏ dòng rỗng cuối tệp)
+        self.blank_lines = 0    # dòng trống: không thành bản ghi
+        self.table_headers = 0  # dòng tiêu đề của bảng sillok
+
+
+def loc(nguon, tep, dong):
+    """(ma, đường dẫn dưới sources/:dòng) của một dòng nguồn, cùng cách đặt tên với bản ghi."""
+    tep_out = tep if nguon == GOC else "%s/%s" % (nguon, tep)
+    return "%s:%s:%d" % (nguon, tep, dong), "%s:%d" % (tep_out, dong)
 
 
 def fail(msg):
@@ -358,6 +379,7 @@ def process_text(nguon, tep, text, stats):
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
+    stats.lines_total += len(lines)
 
     heads = {}
     if mode in HEAD_RE:
@@ -369,6 +391,8 @@ def process_text(nguon, tep, text, stats):
     for i in idxs:
         if heads[i]["badcc"]:
             stats.badcc.append((nguon, tep, i + 1, heads[i]["badcc"]))
+            ma, ref = loc(nguon, tep, i + 1)
+            stats.gaps.append(make_gap("ganzhi_invalid", ma, ref, lines[i], "ganzhi=%s" % (heads[i]["badcc"],)))
     years, how = resolve_years([heads[i] for i in idxs]) if idxs else ([], [])
     year_of = {i: years[k] for k, i in enumerate(idxs)}
     # nam_nguon của đầu mục: tu_co nếu chính đầu mục khớp niên hiệu/can-chi; còn lại thua_ke.
@@ -377,10 +401,16 @@ def process_text(nguon, tep, text, stats):
     for k, i in enumerate(idxs):
         if how[k] == "mâuThuẫn":
             stats.mau_thuan.append((nguon, tep, i + 1, lines[i][:60], heads[i]["cc"]))
+            ma, ref = loc(nguon, tep, i + 1)
+            stats.gaps.append(make_gap("ganzhi_outside_anchors", ma, ref, lines[i], "ganzhi=%s" % heads[i]["cc"]))
         if how[k] == "niênHiệu(lệchCanChi)":
             stats.lech.append((nguon, tep, i + 1, lines[i][:60], years[k]))
         if heads[i]["cc"] and heads[i]["cands"] and how[k] != "khớpCanChi":
             stats.conflicts.append((nguon, tep, i + 1, lines[i][:60]))
+            if how[k] != "mâuThuẫn":
+                ma, ref = loc(nguon, tep, i + 1)
+                stats.gaps.append(make_gap("era_ganzhi_mismatch", ma, ref, lines[i], "ganzhi=%s era_years=%s kept=%s year=%s" % (
+                    heads[i]["cc"], ",".join(str(c) for c in heads[i]["cands"]), how[k], years[k])))
 
     last = None
     for k, i in enumerate(idxs):
@@ -398,6 +428,9 @@ def process_text(nguon, tep, text, stats):
     seen_head = False
     for idx, line in enumerate(lines):
         if not line.strip():
+            stats.blank_lines += 1
+            ma, ref = loc(nguon, tep, idx + 1)
+            stats.gaps.append(make_gap("blank_line", ma, ref, line))
             continue
         own = None  # năm có trong chính dòng (chỉ tệp văn tự do)
         if idx in heads:
@@ -429,11 +462,13 @@ def process_text(nguon, tep, text, stats):
     return recs
 
 
-def process_tsv(nguon, tep, text):
+def process_tsv(nguon, tep, text, stats):
     """Bảng sillok: mỗi dòng dữ liệu là một bản ghi; năm lấy từ cột nam_duong_lich."""
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
+    stats.lines_total += len(lines)
+    stats.table_headers += 1
     header = lines[0].split("\t")
     col = {name: i for i, name in enumerate(header)}
     for need in ("nam_duong_lich", "nguyen_van"):
@@ -443,6 +478,9 @@ def process_tsv(nguon, tep, text):
     for idx in range(1, len(lines)):
         line = lines[idx]
         if not line.strip():
+            stats.blank_lines += 1
+            ma, ref = loc(nguon, tep, idx + 1)
+            stats.gaps.append(make_gap("blank_line", ma, ref, line))
             continue
         cells = line.split("\t")
         yr = cells[col["nam_duong_lich"]].strip() if len(cells) > col["nam_duong_lich"] else ""
@@ -576,17 +614,43 @@ def fmt_year(y):
     return "" if y is None else str(y)
 
 
+def parse_args(argv):
+    """--out DIR, --build-dir DIR (see the English note in the module docstring)."""
+    opts = {"out": None, "build_dir": None}
+    it = iter(argv)
+    for a in it:
+        if a in ("--out", "--build-dir"):
+            try:
+                opts[a[2:].replace("-", "_")] = next(it)
+            except StopIteration:
+                fail("%s needs a directory" % a)
+        else:
+            fail("unknown argument %r (see --help)" % a)
+    return opts
+
+
 def main():
+    global BAN_GHI_DIR, OUT_BAN_GHI, OUT_TEN, OUT_CANH_BAO
     if {'-h', '--help'} & set(sys.argv[1:]):
         print(__doc__.strip())
         return
+    opts = parse_args(sys.argv[1:])
+    if opts["out"]:
+        # Rebuild into another directory (hrlwm reproduce); the hand-kept name catalogue is still read from the pack.
+        out = os.path.abspath(opts["out"])
+        OUT_BAN_GHI = os.path.join(out, "records.tsv")
+        OUT_TEN = os.path.join(out, "name-occurrences.tsv")
+        OUT_CANH_BAO = os.path.join(out, "warnings.tsv")
+        BAN_GHI_DIR = out
+    build_dir = os.path.abspath(opts["build_dir"] or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "build", os.path.basename(ROOT)))
     stats = Stats()
     files = discover(stats)
     recs = []
     for nguon, rel, path, kind in files:
         text = read_utf8(path)
         if kind == "tsv":
-            batch = process_tsv(nguon, rel, text)
+            batch = process_tsv(nguon, rel, text, stats)
         else:
             batch = process_text(nguon, rel, text, stats)
         recs.extend(batch)
@@ -607,9 +671,30 @@ def main():
                      r.kieu, tang_of(r.nguon), van, sha1, str(dinh_viet(r.text)),
                      r.src if r.nam is not None else "rong", loai_of(r.text)])
 
+    # Gap rows that need the whole table: records without a year, and records repeated by sha1 within a tier.
+    for r in recs:
+        if r.nam is None:
+            ma, ref = loc(r.nguon, r.tep, r.dong)
+            stats.gaps.append(make_gap("source_undated" if r.kieu == "khong" else "year_not_found",
+                                       ma, ref, r.line, "kieu_muc=%s" % r.kieu))
+    for rel in stats.skipped:
+        stats.gaps.append(make_gap("file_skipped", "file:%s" % rel, rel, "", "not .txt and not a sillok .tsv"))
+    first_by_sha = {}
+    for row in rows:
+        key = (row[7], row[9])
+        if key in first_by_sha:
+            stats.gaps.append(make_gap("dup_by_sha1", row[0], "%s:%s" % (row[2], row[3]), row[8],
+                                       "first=%s tier=%s" % (first_by_sha[key], row[7])))
+        else:
+            first_by_sha[key] = row[0]
+
     if bad_range:
         fail("năm ngoài [%d, %d]: %d dòng, ví dụ %r" % (YEAR_LO, YEAR_HI, len(bad_range), bad_range[:3]))
     ok_anchor = check_anchors(recs)
+
+    if stats.lines_total != len(recs) + stats.blank_lines + stats.table_headers:
+        fail("sổ dòng không khớp: %d dòng != %d bản ghi + %d dòng trống + %d tiêu đề"
+             % (stats.lines_total, len(recs), stats.blank_lines, stats.table_headers))
 
     os.makedirs(BAN_GHI_DIR, exist_ok=True)
     with open(OUT_BAN_GHI, "w", encoding="utf-8", newline="\n") as f:
@@ -642,6 +727,21 @@ def main():
             f.write("\t".join([row["ma"], row["loai"], row["ten_han"], row["ten_viet"],
                                str(n), str(dated), str(era_only), fmt_year(first), fmt_year(last)]) + "\n")
     zero_names = [row["ten_han"] for row, n, _, _, _, _ in counts if n == 0]
+    for row, n, _, _, _, _ in counts:
+        if n == 0:
+            stats.gaps.append(make_gap("name_not_in_sources", "name:%s" % row["ma"], "records/name-catalog.tsv",
+                                       row["ten_han"], "loai=%s" % row["loai"]))
+
+    os.makedirs(build_dir, exist_ok=True)
+    n_gaps = write_gaps(os.path.join(build_dir, "gaps-raw.tsv"), stats.gaps)
+    by_reason = counts_by_reason(stats.gaps)
+    summary = {"stage": "raw", "records": len(recs), "files": len(files),
+               "ledger": {"lines_total": stats.lines_total, "records": len(recs), "blank_line": stats.blank_lines,
+                          "table_headers": stats.table_headers},
+               "gaps": n_gaps, "gaps_by_reason": by_reason}
+    with open(os.path.join(build_dir, "raw-summary.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
 
     # Báo cáo kiểm tra.
     print("== Nguồn: %d tệp, %d bản ghi" % (len(files), len(recs)))
@@ -706,6 +806,11 @@ def main():
         print("   %s/%s:%d %d -> %d" % (v[0], v[1], v[2], v[3], v[4]))
     print("== Tên không xuất hiện trong nguồn: %s" % (", ".join(zero_names) or "không"))
     size_mb = os.path.getsize(OUT_BAN_GHI) / 1e6
+    print("== Khoảng trống (gap rows) -> %s: %d hàng" % (os.path.join(build_dir, "gaps-raw.tsv"), n_gaps))
+    for code, n in by_reason.items():
+        print("   %-24s %d" % (code, n))
+    print("== Sổ dòng: %d dòng = %d bản ghi + %d dòng trống + %d tiêu đề bảng"
+          % (stats.lines_total, len(recs), stats.blank_lines, stats.table_headers))
     print("== Kích thước: records.tsv %.2f MB, name-occurrences.tsv %.1f KB"
           % (size_mb, os.path.getsize(OUT_TEN) / 1e3))
     if size_mb > SIZE_WARN_MB:

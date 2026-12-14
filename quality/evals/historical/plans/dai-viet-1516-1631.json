@@ -1,7 +1,7 @@
 {
  "seed": 1,
- "so_luong": 262,
- "ghi_chu": "Pack plan: entries on hrlwm core, pack Lean and pack data. Split from the pre-migration plan of 580 entries; ids unchanged.",
+ "so_luong": 274,
+ "ghi_chu": "Pack plan: entries on hrlwm core, pack Lean and pack data. Split from the pre-migration plan of 580 entries; ids unchanged. Class N (12 entries, `expect: pass`) holds neutral edits: a comment or a blank line that must leave the build and the check green.",
  "ke_hoach": [
   {
    "lop": "D1",
@@ -2969,6 +2969,150 @@
    "mo_ta": "thang-nhuan.tsv cột dong +1 dòng 2",
    "khoa": "LP:cot+1",
    "id": "LP-007"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Gate.lean",
+   "dong": 14,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-001"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Life.lean",
+   "dong": 10,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-002"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Calendar.lean",
+   "dong": 10,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-003"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/CanChi.lean",
+   "dong": 6,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-004"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Citation.lean",
+   "dong": 22,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-005"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Source.lean",
+   "dong": 6,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-006"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Text.lean",
+   "dong": 16,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-007"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/core/Hrlwm/Evidence.lean",
+   "dong": 18,
+   "cu": "namespace Hrlwm\n",
+   "moi": "namespace Hrlwm\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-008"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Units.lean",
+   "dong": 6,
+   "cu": "namespace DaiViet.HanhChinh\n",
+   "moi": "namespace DaiViet.HanhChinh\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-009"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Geography.lean",
+   "dong": 4,
+   "cu": "namespace DaiViet\n",
+   "moi": "namespace DaiViet\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-010"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/LeapMonths.lean",
+   "dong": 10,
+   "cu": "namespace DaiViet\n",
+   "moi": "namespace DaiViet\n-- neutral edit: a comment line\n",
+   "mo_ta": "neutral: comment line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-011"
+  },
+  {
+   "lop": "N",
+   "kieu": "chuoi",
+   "tep": "hrlwm:formal/packs/dai-viet-1516-1631/DaiViet/Person.lean",
+   "dong": 16,
+   "cu": "namespace DaiViet\n",
+   "moi": "namespace DaiViet\n\n",
+   "mo_ta": "neutral: blank line after the namespace",
+   "khoa": "neutral",
+   "expect": "pass",
+   "id": "N-012"
   }
  ]
 }

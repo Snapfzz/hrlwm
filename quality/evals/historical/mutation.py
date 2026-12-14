@@ -14,6 +14,16 @@ world and book directories (see world.py). Result classes per mutation (each run
   khongBien         the old string is not found exactly once: not counted (the dry run catches it first: --kiem-kho)
   diet-van          (class G) default check exits 0 but a `check --van` pass differs from the baseline
   diet-dau-ra       (class G) default check exits 0 but its output differs from the baseline
+Each result also gets a reason code and whether the kill is for the right reason (python/hrlwm/bench/mutation.py,
+reasons.tsv stage `mutation`):
+  right reason   rejected_by_theorem (a theorem or native_decide example that states the property is false),
+                 rejected_by_check (check exits non-zero with its report), output_changed (class G)
+  wrong reason   compile_error (syntax, type or unknown-name error), check_crashed (exit non-zero, no report)
+  void / none    mutant_timeout, mutant_survived
+The kill rate that gates is the right-reason rate; the old rate (any kill) is printed beside it.
+Class N is a control: neutral edits (`"expect": "pass"` in the plan) that must not change behaviour, such as a comment
+or a blank line. One that breaks the build or the check is a failure of the harness or of a rule, zero are tolerated,
+and the runner exits 1 if any occurs. Neutral edits never count as mutants.
 Class G adds two `--van` passes (VAN_LUOT) on a chapter draft copied from the book's hoi-vi/01.md.
 
 Plans. This runner does not generate mutations; it runs plans. A plan is a JSON file with a `ke_hoach` list. Entries
@@ -49,6 +59,8 @@ from pathlib import Path
 
 import argparse
 import importlib.util
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "python"))
+from hrlwm.bench.mutation import classify, summarise  # noqa: E402
 _sp = importlib.util.spec_from_file_location("world", os.path.join(os.path.dirname(os.path.abspath(__file__)), "world.py"))
 wld = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(wld)
@@ -74,6 +86,7 @@ LOP_TEN = collections.OrderedDict([
     ("W", "Gỡ luật khỏi tatCaLoi (mỗi khoản một mutant)"),
     ("G", "Cổng Main (điều kiện, mã thoát, tổng)"),
     ("T", "Tầng thô và dữ liệu lúc chạy (ban-ghi, nguồn, văn hóa, bản thảo hồi)"),
+    ("N", "Chỉnh sửa trung tính (kiểm chứng: không được đổi hành vi)"),
 ])
 # Tổng 507. Lớp T gồm 4 nhóm con: tầng thô 20, nguồn 5, văn hóa 5, bản thảo hồi 5.
 SACH = False  # --sach: clear .lake/build before each Lean mutation (slow; the default builds incrementally)
@@ -204,7 +217,8 @@ def ghi(p: Path, data):
 def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
     rec = {"id": m["id"], "lop": m["lop"], "nhom": m.get("nhom", ""), "tep": m["tep"], "dong": m["dong"],
            "mo_ta": m["mo_ta"], "khoa": m["khoa"], "kieu": m["kieu"], "trang_thai": "", "ghi_chu": "", "xuat_giong": None,
-           "kiemtra_giong": None, "giay": 0.0}
+           "kiemtra_giong": None, "giay": 0.0, "ky_vong": m.get("expect", "reject"), "ly_do": "", "dung_ly_do": None}
+    outcome = {}
     t0 = time.time()
     phuc_hoi = []
     tmp = None
@@ -235,12 +249,14 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
             if rc != 0:
                 # Build đỏ là đã giết, kể cả lỗi cú pháp/kiểu (yêu cầu bản chuẩn). Tách nhãn để báo cáo.
                 ghi_out = out + err
+                outcome = {"build_ok": False, "build_output": ghi_out}
                 rec["ghi_chu"] = next((l for l in ghi_out.splitlines() if "error" in l.lower()), "")[:200]
                 rec["trang_thai"] = ("diet-dinh-ly" if re.search(r"native_decide|theorem|decide", ghi_out)
                                      else "diet-bien-dich")
                 return rec
         rc, out, err = sh(["lake", "exe", "check", *extra], Path(dst.world))
         kq = out + err
+        outcome = {"build_ok": True if build else None, "check_rc": rc, "check_output": out}
         if rc != 0:
             if "TỔNG:" in out or "[LỖI]" in out:
                 rec["trang_thai"] = "diet-kiemtra"
@@ -253,6 +269,7 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
         if m["lop"] == "G" and "van" in base:
             # Lớp G: đột biến diệt nếu bất kỳ lượt nào lệch đầu ra hoặc mã thoát so với gốc
             rec["kiemtra_giong"] = (out == base["kiemtra_out"])
+            outcome["output_same"] = rec["kiemtra_giong"]
             if not rec["kiemtra_giong"]:
                 rec["trang_thai"] = "diet-dau-ra"
                 rec["ghi_chu"] = "kiemtra mặc định thoát 0 nhưng đầu ra khác gốc"
@@ -260,6 +277,7 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
             for ten, (rc_g, out_g) in base["van"].items():
                 rc_v, out_v, _ = sh(["lake", "exe", "check", *van_args(ten, base["draft"])], Path(dst.world))
                 if rc_v != rc_g or out_v != out_g:
+                    outcome["output_same"] = False
                     rec["trang_thai"] = "diet-van"
                     rec["ghi_chu"] = (f"{ten}: thoát {rc_v} (gốc {rc_g}), "
                                       f"đầu ra {'khác' if out_v != out_g else 'giống'} gốc")[:200]
@@ -273,8 +291,11 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
     except subprocess.TimeoutExpired:
         rec["trang_thai"] = "khong-hop-le"
         rec["ghi_chu"] = "quá thời gian"
+        outcome = {"timed_out": True}
         return rec
     finally:
+        if outcome or rec["trang_thai"]:
+            rec["ly_do"], rec["dung_ly_do"] = classify(outcome, rec["ky_vong"]) if rec["trang_thai"] != "khongBien" else ("", None)
         for p, rel in phuc_hoi:
             ghi(p, goc_bytes[rel])
         if tmp and tmp.exists():
@@ -287,7 +308,8 @@ def chay_mot(dst: Path, m, goc_bytes, base, lock, log):
 
 
 def tao_ban_sao(live, dst: Path):
-    """Private copy: dst/hrlwm (formal, packs), dst/book (hoi-vi, book files, world); returns its Layout."""
+    """Private copy: dst/hrlwm (formal, packs), dst/book (hoi-vi, book files, world); returns its Layout.
+    A world with no book is copied into dst/hrlwm at its repository-relative place and has no book directory."""
     rc = subprocess.run([sys.executable, "-I", os.path.join(live.hr, "tools", "historical", "pack.py"), "verify",
                          "--pack", wld.PACK], cwd=live.hr).returncode
     if rc != 0:
@@ -297,6 +319,13 @@ def tao_ban_sao(live, dst: Path):
     hr = dst / "hrlwm"
     for d in ("formal", "packs"):
         shutil.copytree(os.path.join(live.hr, d), hr / d, symlinks=True, ignore=shutil.ignore_patterns(".cache"))
+    if live.book is None:
+        # A world with no book (pack-world) lives inside the repository, and `check` finds the pack data by that
+        # position: copy it to the same place inside the repository copy and point its requires there.
+        wd = hr / os.path.relpath(live.world, live.hr)
+        shutil.copytree(live.world, wd, symlinks=True)
+        wld.use_local_requires(str(wd), str(hr))
+        return wld.Layout(str(wd), None, str(hr))
     bk = dst / "book"
     bk.mkdir(parents=True)
     # the world sits inside the book dir; keep its place relative to the book dir
@@ -447,7 +476,22 @@ def main():
     tong_hop(ra, viet_xong, phien_ban, a, live)
 
 
+def ly_do_summary(recs, neutral):
+    """Counts by reason code and the right-reason kill rate (see python/hrlwm/bench/mutation.py)."""
+    by_code = collections.Counter(r["ly_do"] for r in recs + neutral if r.get("ly_do"))
+    rows = [(r["ly_do"], r["dung_ly_do"], r["ky_vong"]) for r in recs + neutral if r.get("ly_do")]
+    out = summarise(rows)
+    n = out["right"] + out["wrong"] + out["survived"]
+    out["kill_rate_right"] = wilson(out["right"], n)
+    out["kill_rate_any_kill"] = wilson(out["right"] + out["wrong"], n)
+    out["theo_ly_do"] = dict(sorted(by_code.items()))
+    return out
+
+
 def tong_hop(ra, recs, phien_ban, a, nguon):
+    neutral = [r for r in recs if r.get("ky_vong") == "pass"]
+    recs = [r for r in recs if r.get("ky_vong") != "pass"]
+    ly = ly_do_summary(recs, neutral)
     lop_rows = []
     tong = collections.Counter()
 
@@ -482,7 +526,7 @@ def tong_hop(ra, recs, phien_ban, a, nguon):
     nhom_s = thong_ke([r for r in recs if r.get("nhom")]) if nhom_nh else None
     doc = {"phienBan": phien_ban, "seed": a.seed, "sha_nguon": git_sha(nguon),
            "so_dot_bien_ke_hoach": len(recs), "tong": tong_s,
-           "lop": {lop: dict(ten=ten, **s) for lop, ten, s in lop_rows}, "chi_tiet": recs}
+           "lop": {lop: dict(ten=ten, **s) for lop, ten, s in lop_rows}, "theo_ly_do": ly, "chi_tiet": recs + neutral}
     if nhom_nh:
         doc["nhom_bo_sung"] = {"nhom": nhom_nh, **nhom_s}
     (ra / f"{phien_ban}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -512,6 +556,24 @@ def tong_hop(ra, recs, phien_ban, a, nguon):
     L.append("")
     L.append(f"Khongbien (chuỗi cũ không duy nhất, không tính): {tong_s['khong_bien']}. "
              f"Mẫu số thô {tong_s['mau_so_tho']}, trừ tương đương nghi ngờ {tong_s['mau_so_tru_tuong_duong']}.\n")
+    L.append("## Reasons (kills by the right reason)\n")
+    L.append("A kill is for the right reason when a theorem, a native_decide example or the check's own report rejects the "
+             "mutant; a build that fails on syntax, types or unknown names, or a check that crashes, is a wrong-reason kill "
+             "and does not count toward the gate. Survivors and timeouts are not kills.\n")
+    L.append("| Reason code | Count |")
+    L.append("|---|---:|")
+    for code, n in ly["theo_ly_do"].items():
+        L.append(f"| {code} | {n} |")
+    L.append("")
+    rr, rr_lo, rr_hi = ly["kill_rate_right"]
+    aa, aa_lo, aa_hi = ly["kill_rate_any_kill"]
+    L.append(f"Right-reason kills {ly['right']}, wrong-reason kills {ly['wrong']}, survivors {ly['survived']}, "
+             f"timeouts {ly['void']}. Right-reason kill rate {pct(rr)} [{pct(rr_lo)}, {pct(rr_hi)}]; "
+             f"any kill {pct(aa)} [{pct(aa_lo)}, {pct(aa_hi)}] (the old definition).\n")
+    L.append("## Neutral edits (control, zero tolerated)\n")
+    failed = ", ".join(r["id"] for r in neutral if r["ly_do"] == "neutral_edit_rejected")
+    L.append(f"{ly['neutral_total'] - ly['neutral_failed']} of {ly['neutral_total']} neutral edits left the build and the "
+             f"check green." + ("" if ly["neutral_ok"] else " FAILED: " + failed) + "\n")
     L.append("## Đột biến sống (lỗ hổng cần xử lý)\n")
     L.append("| Mã | Lớp | Tệp:dòng | Thay đổi | Xuat giống | Đầu ra kiemtra giống | Ghi chú |")
     L.append("|---|---|---|---|---|---|---|")
@@ -529,6 +591,11 @@ def tong_hop(ra, recs, phien_ban, a, nguon):
     L.append("")
     (ra / f"{phien_ban}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"Ghi {ra}/{phien_ban}.json và .md", file=sys.stderr)
+    print(f"Right-reason kills {ly['right']}, wrong-reason {ly['wrong']}, survivors {ly['survived']}; "
+          f"neutral edits {ly['neutral_total'] - ly['neutral_failed']}/{ly['neutral_total']} passed", file=sys.stderr)
+    if not ly["neutral_ok"]:
+        print("CONTROL FAILED: a neutral edit changed behaviour", file=sys.stderr)
+        sys.exit(1)
 
 
 def git_sha(lay):

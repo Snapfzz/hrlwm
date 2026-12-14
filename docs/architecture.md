@@ -1,5 +1,10 @@
 # Engine architecture
 
+## Purpose
+
+HRLWM is a kit for training a world model as efficiently as possible. Language models and decision models (for example Jev) are the reading layer: they turn sentences into structured claims (who, where, mode, custody change, knowledge). They never decide truth. Numbers, dates and arithmetic are done in code. Lean rules and cited data decide whether a claim fits the world. An independent benchmark, written without sight of the detector, measures the result. The engine, the formal layer and the pipelines below are the parts of that kit. The results reported in this repository are experimental and are given with their denominators; nothing here is a claim of general accuracy.
+
+
 ## Dependency boundaries
 
 Arrows show direct workspace dependencies. The domain, journal and forecast libraries each build independently.
@@ -37,6 +42,7 @@ flowchart TD
 * `formal/core` holds domain-neutral rules. It knows no region, period or person.
 * `formal/packs/<pack>` binds the core to one body of real-history data: a real-person type, sourced life data, evidence rules and report sections. A pack contains no fiction.
 * `packs/<pack>/` holds the data the pack reads: sources, raw records, tables. It carries its own version and provenance record in `PACK.md`.
+* `python/hrlwm/{schema,bind,pack,bench}` are pure-Python pipeline modules used by the pack tools (labels and reason codes, gap rows, quote ladder, hashing and manifest, mutation classification). They do not need the native extension and nothing in the engine depends on them; the link to Lean is the files on disk and the shared [conformance vectors](../conformance/README.md). See [labels](labels.md) and [pipeline](pipeline.md).
 * A book or other fiction layer sits outside this repository. It depends on the core and the pack, defines its own people and events, and may add rules over both. See [book integration](book-integration.md).
 
 The boundary is by data: a rule that reads only real-history data belongs to the pack, and a rule that reads fiction belongs to the book. The pack never imports a book. The checks are executable tests. `native_decide` evaluates a Boolean function; it does not prove a property of the world.

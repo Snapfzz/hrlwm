@@ -8,6 +8,9 @@ dynamic = ["version"]
 requires-python = ">=3.11"
 license = "MIT"
 
+[project.scripts]
+hrlwm = "hrlwm.cli:main"
+
 [tool.maturin]
 manifest-path = "crates/bindings/Cargo.toml"
 module-name = "hrlwm._native"

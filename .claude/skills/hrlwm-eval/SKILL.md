@@ -29,11 +29,14 @@ Every role may search the public internet. Never send private manuscripts, unpub
 
 ## Measures
 
-- **Freeze and fingerprint.** A scorecard records the model version, both SHAs, the sha256 of `records.tsv` and every `MANIFEST.tsv`, and the gold-set SHA. A missing item voids the score.
+- **Freeze and fingerprint.** A scorecard records the model version, both SHAs, the sha256 of `records.tsv` and every `MANIFEST.tsv`, and the gold-set SHA. A missing item voids the score. `python3 -m hrlwm manifest write` (with `PYTHONPATH=python`) writes `build/<pack>/manifest.json` with the sha256 of the inputs and outputs of the raw layer and the quote ladder, and `python3 -m hrlwm reproduce` rebuilds them in a scratch directory and compares; quote the manifest `run_id` in the scorecard.
+- **Labels.** Every bench case carries the label block (`docs/labels.md`) under `label`: `basis`, `status`, `label_state`, `label_by`, reviewers. Today all cases are `label_state: single` (one reader), so no family has an independent second reading; do not report them as double-blind or gold. `python3 -m hrlwm labels validate <dev.jsonl>...` checks the block.
+- **Gaps and quotes.** The pack's dropped items are rows with reason codes (`build/<pack>/gaps-*.tsv`, `python3 -m hrlwm gaps summary`); the quote ladder reports exact / normalised / variant_folded / not_found. A `not_found` quote or an unexplained gap count is a finding, not noise.
 - **Bench.** `python3 -I quality/evals/historical/bench.py --world <world> --family G5 --out <dir>`. Run G0 first; if it fails, stop, because the measurement path is broken.
 - **Dev and held-out.** Dev cases are public. For held-out, commit only `held-out.sha256`; keep the set outside the repository. The runner hashes the sealed set before running.
 - **Report N/M with a Wilson 95% interval.** Sensitivity (injected faults caught) and specificity (clean text not flagged) are separate; each family needs both. Do not merge families into one score. There is no total score for the world model.
-- **Mutation.** `quality/evals/historical/mutation.py` with the pack plan and the book plan. Kill rate = killed / (applicable − proven equivalents confirmed by another reviewer). Clear `.lake/build` before each mutant for a strict run. List every surviving mutant. Denominator at least 400; each module at least 90%.
+- **Mutation.** `quality/evals/historical/mutation.py` with the pack plan and the book plan (a world with no book, `pack-world`, also runs). Each result has a reason code. Only right-reason kills count (`rejected_by_theorem`, `rejected_by_check`, `output_changed`); `compile_error` and `check_crashed` are wrong-reason kills, reported but not counted. Kill rate = right-reason kills / (applicable − proven equivalents confirmed by another reviewer). Clear `.lake/build` before each mutant for a strict run. List every surviving mutant. Denominator at least 400; each module at least 90%.
+- **Neutral-edit control.** Class `N` of the plan (`"expect": "pass"`: a comment or blank line) must leave build and check green; zero failures tolerated, the runner exits 1 otherwise. Neutral edits are not in the denominator.
 - **Red team.** Write new cases after first reports. Run them on the current checker to record "before". Move them into held-out only after the round.
 - **No silent PASS.** A missing, failing or empty runner is NOT RUN. A test over an empty list reports "nothing to check".
 - **Gold sets** are not generated from the Lean code under test. Kappa below 0.70 means the family does not gate.
@@ -42,3 +45,5 @@ Every role may search the public internet. Never send private manuscripts, unpub
 ## Gates
 
 No unresolved critical history or causal defect; all historical anchors preserved; zero unapproved logic exceptions; build passes; mutation kill rate at least 95% with denominator and survivors listed. The historical floor is 1,000,000 meaningful atomic values (target 2,000,000), counted by the rule in `plans/historical.md`; `packs/<pack>/PACK.md` reports where the pack stands. Two consecutive passing rounds on the same frozen candidate, with independently initialised reviewers, are needed. A scope change resets the affected gates.
+
+To build the benchmark and the reading layer the model is graded against, see `hrlwm-train` (independent bench author, label review, freeze and held-out rules).

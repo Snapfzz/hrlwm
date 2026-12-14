@@ -1,0 +1,27 @@
+code	family	stage	definition	example
+file_skipped	source	raw	A file under the pack's sources is neither a .txt text nor a sillok .tsv table, so the record builder does not read it.	sources/README.md
+blank_line	source	raw	A blank or whitespace-only source line produces no record.	an empty line between two paragraphs
+source_undated	date	raw	The record is kept without a year because its source has no dating scheme the builder understands.	a line of an English-language travel text
+year_not_found	date	raw	The source has a dating scheme but no year resolves for the record, for example a line before the first dated heading.	front matter above the first year heading
+ganzhi_invalid	date	raw	A heading carries a stem-branch pair that cannot exist (stem and branch differ in parity); the pair is ignored.	a heading beginning with a non-existent pair
+ganzhi_outside_anchors	date	raw	A stem-branch heading fits between no two fixed anchor years, so the heading is left without a year.	a pair that would jump past the next anchored heading
+era_ganzhi_mismatch	date	raw	A heading's era year and its stem-branch pair disagree; the detail says which reading was kept.	an era year whose stem-branch differs from the heading's
+dup_by_sha1	identity	raw	A record repeats the sha1 of an earlier record in the same tier; the ledger counts it once.	the same line stored twice in one tier
+name_not_in_sources	entity	raw	A name in the hand-kept name catalogue occurs in no record.	a catalogue name with zero occurrences
+locator_missing	source	quote	The file or line a quote points at does not exist.	a locator naming line 9999 of a 40-line file
+quote_not_found	quote	quote	No rung of the quote ladder finds the quote in the cited line.	a quote with a character that no variant fold maps
+life_outside_span	time	check	An event is dated outside the person's life span.	a deed dated after the death year
+year_range_inverted	time	check	A year range starts after it ends.	from 1541 to 1540
+source_hash_mismatch	source	check	The sha1 stored for a source line differs from the sha1 of the line on disk.	an edited source line
+quote_missing_in_text	quote	check	A quote is not contained in the text it is attributed to.	a quote copied from the wrong line
+source_conflict	source	check	Two sources give different values for one fact. Both are kept; this is recorded, not proved.	two death years for one person
+model_reading	reading	check	A model's reading of a passage, recorded with the words it rests on; never proved.	a typed answer with its span
+rejected_by_theorem	right_reason	mutation	The mutant stops the Lean build at a theorem or a native_decide example that states the property.	a changed year makes an example false
+rejected_by_check	right_reason	mutation	The build is green and the check program exits non-zero with its report lines.	a changed record reaches the check's error list
+output_changed	right_reason	mutation	The check exits zero but its output differs from the baseline run.	a gate mutant changes the printed total
+compile_error	wrong_reason	mutation	The build fails for a syntax, type or unknown-name error, so the mutant is merely malformed.	an unbalanced parenthesis
+check_crashed	wrong_reason	mutation	The check program exits non-zero without printing a report (crash, panic).	an uncaught exception
+mutant_timeout	void	mutation	The run exceeded its time limit; outside the denominator.	a build that hangs
+mutant_survived	void	mutation	Build and check both pass; the mutant is a gap in the tests or an equivalent mutant.	a rule that no data exercises
+neutral_edit_rejected	control	mutation	A neutral edit that must not change behaviour made the build or check fail.	an added comment breaks the build
+neutral_edit_passed	control	mutation	A neutral edit left build and check green, as expected.	a comment added to a source file

@@ -11,11 +11,18 @@ The repository splits real history from fiction. Read `docs/architecture.md` (fo
 - `formal/packs/<pack>` and `packs/<pack>`: real-history rules and data, with `PACK.md` (version, provenance, rights, counts).
 - A book keeps its fiction in its own Lean package, which requires the core and the pack.
 
+## Where the pieces are
+
+- `docs/labels.md`: the label block on every claim-bearing row (basis, status, verdict, reason code, label state, reviewers) and the closed reason-code table.
+- `docs/pipeline.md`: the pack stages (fetch, records, quote ladder, check), their files under `build/<pack>/`, gap rows, the manifest and `reproduce`.
+- `python/hrlwm/{schema,bind,pack,bench}` and the `hrlwm` command line (`python3 -m hrlwm`, `PYTHONPATH=python`): pure-Python pipeline modules, separate from the engine SDK (`World`, `Drift`), which they do not need.
+- `conformance/`: test vectors shared by Lean and Python for code that exists in both.
+
 ## Principles
 
 1. **The author owns the big bang.** Motive of the world, characters, voice, themes and the large ending are the author's decisions. The agent builds canon to the author's intent, catches contradictions and offers options when asked. It does not invent in the author's place.
 2. **Lean is the source of truth** for types, rules and checks. Repeated simulation (L4) does not live in Lean: a light engine produces trajectories and Lean checks them.
-3. **Do not overstate.** `native_decide` runs a Boolean function. It is an executable test, not a proof about the world. Covering 4 of 19 error kinds is 4 of 19. Say "not found", not "nobody has done this".
+3. **Do not overstate.** `native_decide` runs a Boolean function. It is an executable test, not a proof about the world; in the label schema its basis is `executed`, and only `decide +kernel` evidence is `proved`. Covering 4 of 19 error kinds is 4 of 19. Say "not found", not "nobody has done this". A label says how a claim is known and how many readers saw it (`single` is one); it is not a probability.
 4. **A new layer must be measured.** Each new layer (places, causality, false beliefs) ships with injected faults and raises at least one cell of the coverage matrix. With no injected fault the layer does not count.
 5. **Real history stays in the pack, fiction in the book.** Do not put a fictional person or a story event into a pack. If a rule cannot be split cleanly, keep it in the book and say so.
 

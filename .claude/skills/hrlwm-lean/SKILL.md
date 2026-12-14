@@ -23,13 +23,25 @@ A book's world is its own Lake package (see `docs/book-integration.md`). There, 
 
 Read the **exit code**, not the summary line. The "N errors" line counts only some groups; other failures still exit 1.
 
-Rebuild the raw layer (deterministic): `python3 tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950] or a non-monotone source. Never edit `records.tsv` by hand. After any data change, publish a new pack version: `python3 -I tools/historical/pack.py build --version X.Y.Z` writes `dist/packs/<pack>-X.Y.Z.tar.xz` and a new `pack.lock.json`; commit the lock, attach the archive to the release `pack-<pack>-vX.Y.Z`.
+Rebuild the raw layer (deterministic): `python3 -I tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950], a non-monotone source or a broken line ledger (lines = records + blank lines + table headers). Never edit `records.tsv` by hand.
+
+The whole pipeline is `bash tools/historical/build-model.sh` (fetch, records, quote ladder, manifest and reproduce, lock check, core build, pack build and check). Its stages and files are in `docs/pipeline.md`:
+
+- `build-records.py` also writes every dropped or unbound item to `build/<pack>/gaps-raw.tsv` with a reason code (blank line, skipped file, record without a year, repeated sha1, ...) and `raw-summary.json`. These are build output, outside the pack lock.
+- `quote-ladder.py` checks every quote the pack keeps beside a `<file>:<line>` locator by rungs `exact`, `normalised`, `variant_folded`, `not_found`; misses are gap rows and exit 1.
+- `python3 -m hrlwm manifest write|verify` and `python3 -m hrlwm reproduce` (with `PYTHONPATH=python`) hash inputs and outputs of those stages and rebuild them in a scratch directory.
+- `python3 -m hrlwm gaps summary build/<pack>/gaps-*.tsv` counts gaps by reason; `reasons list` prints the closed code table.
+
+Shared Lean and Python vectors: `cd formal/core && lake exe conformance` (sha1 and NFC, files in `conformance/`). After any data change, publish a new pack version: `python3 -I tools/historical/pack.py build --version X.Y.Z` writes `dist/packs/<pack>-X.Y.Z.tar.xz` and a new `pack.lock.json`; commit the lock, attach the archive to the release `pack-<pack>-vX.Y.Z`.
 
 ## Where things live
 
 | Path | Contents |
 |---|---|
-| `formal/core/Hrlwm/` | Domain-neutral: `Calendar`, `EraNames`, `CanChi`, `Citation`, `Source`, `RawLayer`, `Sha1`, `Ledger`, `Life`, `Rules`, `Gate`, `Report`, `TimeGaps`, `Text`, `Unicode`, `Version` |
+| `formal/core/Hrlwm/` | Domain-neutral: `Calendar`, `EraNames`, `CanChi`, `Citation`, `Source`, `RawLayer`, `Sha1`, `Ledger`, `Life`, `Rules`, `Gate`, `Report`, `TimeGaps`, `Text`, `Unicode`, `Version`, and the label vocabulary `Basis` (basis, status, verdict, label state, `ReasonCode` with a total `family`) and `Evidence` (evidence forms with `check`, derived `basis` and `reason`) |
+| `formal/core/Conformance.lean` | `lake exe conformance`: runs the shared vectors in `conformance/` |
+| `python/hrlwm/schema/` | `labels.json`, `reasons.tsv` (closed reason codes), validator; a test keeps them equal to `Basis.lean` and `Evidence.lean` |
+| `python/hrlwm/{bind,pack,bench}/` | Gap rows and quote ladder, hashing and manifest, case labels and mutation classification |
 | `formal/packs/dai-viet-1516-1631/DaiViet/Person.lean` | `Person` (24 real people), life data, `persons` |
 | `.../Evidence.lean` | Source table, quotations, statements, real-history rules (`luatMa`, `luatMoc`, `luatRangBuoc`, ...) |
 | `.../Chronicles.lean` | Chronicle claims (112), each pointing to a raw record with a quotation and year; variants kept as separate entries |
@@ -51,6 +63,10 @@ A book keeps its fiction in its own package: fictional people, events, chapters,
 7. Real people's years match a chronicle claim where one exists; claims quote their record, and the year matches.
 8. Era names: parallel Lê and Mạc era names point to the same year; the twelfth month can fall in the next Gregorian year; leap months.
 9. Prose (`check --van`): chapter frame, anachronisms, declared materials present, checked numbers kept, every sign-year declared.
+
+## Labels
+
+Every row that claims something carries one label block (`docs/labels.md`): `basis` (`proved`, `executed`, `mechanical`, `model`, `human`, `curated`), `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`. `basis` is derived from the evidence form, never typed. Integer evidence forms (`outsideLife`, `yearRangeInverted`) end in `decide +kernel` and are `proved`; checks that end in `native_decide` (text, sha1) are `executed`. A new rule that files findings adds an evidence form, a reason code in `reasons.tsv` and its constructor in `Basis.lean`; `quality/tests/test_labels.py` fails until they agree. Fields the schema names but nothing writes yet (`fid`, blind second readings, carried verdicts) are not built; do not describe them as present.
 
 ## Known limits
 

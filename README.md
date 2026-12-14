@@ -44,8 +44,10 @@ See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PAC
 
 ```sh
 python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
-bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, verify, build and check
+bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, build and check
 ```
+
+Every row that makes a claim carries one [label block](docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](docs/pipeline.md).
 
 The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.
 

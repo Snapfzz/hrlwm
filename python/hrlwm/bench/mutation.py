@@ -12,22 +12,24 @@ import re
 
 from ..schema import family_of
 
-# Lean build errors that say a statement is false (the right reason), as opposed to errors that say the file is
-# malformed. `native_decide` prints "native_decide evaluated that the proposition ... is false"; `decide` prints
-# "decide failed ... evaluates to false" or "proved that the proposition ... is false".
+# Lean prints a false statement as "Tactic `decide` proved that the proposition ... is false" (also for
+# `decide +kernel`) or "Tactic `native_decide` evaluated that the proposition ... is false"; a theorem that cannot be
+# closed ends in "unsolved goals" with "⊢ False" or "omega could not prove the goal". Everything below says the file is
+# malformed or the names do not resolve: the property was never put to the test.
 _FALSE_STATEMENT = re.compile(
-    r"evaluated that the proposition|evaluates to false|proved that the proposition|"
-    r"`native_decide` failed|\bdecide\b.*\bfailed\b|failed to reduce to true|failed to synthesize.*Decidable",
-    re.S)
-_MALFORMED = re.compile(r"unknown (identifier|constant|namespace)|unexpected token|expected .*|type mismatch|"
-                        r"application type mismatch|unterminated|parse error|invalid field|function expected", re.I)
+    r"proved that the proposition|evaluated that the proposition|⊢ False|omega could not prove", re.S)
+_MALFORMED = re.compile(
+    r"unexpected token|unexpected end of input|unknown (identifier|constant|namespace|tactic|attribute|module)|"
+    r"type mismatch|failed to synthesize|function expected|invalid (field|syntax|\{)|unterminated|"
+    r"expected (term|token|identifier|command)|ambiguous|free variables|object file .* does not exist", re.I)
 
 
 def classify_build_failure(output):
-    """Reason code for a failed `lake build`."""
-    for line in output.splitlines():
-        if "error" in line.lower():
-            break
+    """Reason code for a failed `lake build`. Right reason (`rejected_by_theorem`) only when a statement was
+    evaluated to false and no error says the file is malformed; anything else is `compile_error`, a wrong-reason kill,
+    so an unrecognised message never inflates the kill rate."""
+    if _MALFORMED.search(output):
+        return "compile_error"
     if _FALSE_STATEMENT.search(output):
         return "rejected_by_theorem"
     return "compile_error"

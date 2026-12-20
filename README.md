@@ -1,3 +1,5 @@
+<p align="center"><a href="https://snapfzz.com/hrlwm"><img src="governances/assets/hrlwm.svg" width="112" height="112" alt="HRLWM Community Edition"></a></p>
+
 # HRLWM
 
 **Historical Realism & Literary World Model** · [Apache-2.0](LICENSE) · [Changelog](governances/CHANGELOG.md)

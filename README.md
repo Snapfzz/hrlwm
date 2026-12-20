@@ -1,6 +1,6 @@
 # HRLWM
 
-**Historical Realism & Literary World Model** · [MIT](LICENSE) · [Changelog](governances/CHANGELOG.md)
+**Historical Realism & Literary World Model** · [Apache-2.0](LICENSE) · [Changelog](governances/CHANGELOG.md)
 
 > **Status: experimental.** APIs, data formats, rules and pack contents may change without notice. The evaluation gates are not met yet. Do not use the model or its data as a verified historical reference.
 
@@ -161,4 +161,4 @@ make demo
 
 ## License
 
-[MIT](LICENSE) covers the code. External datasets retain their own licenses.
+[Apache-2.0](LICENSE) covers the code. External datasets retain their own licenses.

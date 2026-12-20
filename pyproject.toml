@@ -6,7 +6,7 @@ build-backend = "maturin"
 name = "hrlwm"
 dynamic = ["version"]
 requires-python = ">=3.11"
-license = "MIT"
+license = "Apache-2.0"
 
 [project.scripts]
 hrlwm = "hrlwm.cli:main"

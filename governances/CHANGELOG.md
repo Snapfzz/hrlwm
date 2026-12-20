@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Adopt Apache-2.0 for the code. Preserve the original MIT notice in NOTICE. Dataset licenses remain unchanged.
+
 * CI: the formal job builds the `audit` exe before `hrlwm audit` (it printed `?` and failed), and the core gate accepts a skipped test only when its reason starts with `needs: ` (Lean, the built pack, cargo); the formal job runs those test modules with `--require-env`, where any skip fails. Other skips still fail the gate.
 
 ## 0.3.0 — 2026-12-14

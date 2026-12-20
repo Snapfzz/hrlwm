@@ -17,8 +17,8 @@ jobs:
       - run: python -m pip install 'maturin>=1.9,<2'
       - run: cargo fmt --all --check
       - run: make check demo wheel
-      - run: PYTHONPATH=python python -m examples.optimize
-      - run: python -m quality.benchmarks.capacity
+      - run: PYTHONPATH=packages/python python -m packages.examples.optimize
+      - run: python -m benchmarks.performance.capacity
       - name: Verify installed wheel against Rust CLI
         run: |
           cargo build --locked --release --bin hrlwm-engine
@@ -41,49 +41,49 @@ jobs:
           persist-credentials: false
       - name: Install elan with the pinned toolchain
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat formal/core/lean-toolchain)"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat packages/formal/core/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
           path: |
-            formal/core/.lake
-            formal/packs/dai-viet-1516-1631/.lake
-            quality/evals/historical/pack-world/.lake
-          key: lake-${{ hashFiles('formal/core/lean-toolchain', 'formal/**/*.lean', 'formal/**/lakefile.toml', 'formal/**/lake-manifest.json', 'quality/evals/historical/pack-world/**/*.lean', 'quality/evals/historical/pack-world/lakefile.toml') }}
+            packages/formal/core/.lake
+            packages/formal/packs/dai-viet-1516-1631/.lake
+            benchmarks/evals/historical/pack-world/.lake
+          key: lake-${{ hashFiles('packages/formal/core/lean-toolchain', 'packages/formal/**/*.lean', 'packages/formal/**/lakefile.toml', 'packages/formal/**/lake-manifest.json', 'benchmarks/evals/historical/pack-world/**/*.lean', 'benchmarks/evals/historical/pack-world/lakefile.toml') }}
           restore-keys: lake-
       - name: Build core
-        run: cd formal/core && lake build && lake build audit
+        run: cd packages/formal/core && lake build && lake build audit
       - name: Conformance vectors (Lean runs sha1 and NFC; Python and Rust run all six files)
         run: |
-          cd formal/core && lake build conformance && lake exe conformance
-          cd ../.. && python3 -m unittest quality.tests.test_conformance
+          cd packages/formal/core && lake build conformance && lake exe conformance
+          cd ../../.. && python3 -m unittest benchmarks.tests.test_conformance
           rustup default stable && cargo test --locked -p hrlwm-rederive
       - name: Build pack
-        run: cd formal/packs/dai-viet-1516-1631 && lake build && lake build DaiVietGen
+        run: cd packages/formal/packs/dai-viet-1516-1631 && lake build && lake build DaiVietGen
       - name: Fetch pack data (release asset, sha256 from pack.lock.json)
-        run: python3 -I tools/historical/pack.py fetch --pack dai-viet-1516-1631
+        run: python3 -I packages/tools/historical/pack.py fetch --pack dai-viet-1516-1631
       - name: Raw layer is reproducible (fails if records differ from the lock)
         run: |
-          python3 -I tools/historical/build-records.py
-          python3 -I tools/historical/pack.py verify --pack dai-viet-1516-1631
+          python3 -I packages/tools/historical/build-records.py
+          python3 -I packages/tools/historical/pack.py verify --pack dai-viet-1516-1631
       - name: Quote ladder (fails if a quote is not found), manifest, reproduce
         run: |
-          python3 -I tools/historical/quote-ladder.py --pack dai-viet-1516-1631
-          PYTHONPATH=python python3 -m hrlwm manifest write --pack dai-viet-1516-1631
-          PYTHONPATH=python python3 -m hrlwm reproduce --pack dai-viet-1516-1631
+          python3 -I packages/tools/historical/quote-ladder.py --pack dai-viet-1516-1631
+          PYTHONPATH=packages/python python3 -m hrlwm manifest write --pack dai-viet-1516-1631
+          PYTHONPATH=packages/python python3 -m hrlwm reproduce --pack dai-viet-1516-1631
       - name: Generated Lean is in sync with the pipeline output; pack world references check
         run: |
-          PYTHONPATH=python python3 -m hrlwm gen check --pack dai-viet-1516-1631
-          PYTHONPATH=python python3 -m hrlwm world check --pack dai-viet-1516-1631
+          PYTHONPATH=packages/python python3 -m hrlwm gen check --pack dai-viet-1516-1631
+          PYTHONPATH=packages/python python3 -m hrlwm world check --pack dai-viet-1516-1631
       - name: Independent re-derivation (Rust) matches every record of the raw layer
-        run: PYTHONPATH=python python3 -m hrlwm rederive --pack dai-viet-1516-1631
+        run: PYTHONPATH=packages/python python3 -m hrlwm rederive --pack dai-viet-1516-1631
       - name: Audit (lint, axioms of every proved theorem)
-        run: PYTHONPATH=python python3 -m hrlwm audit all --pack dai-viet-1516-1631
+        run: PYTHONPATH=packages/python python3 -m hrlwm audit all --pack dai-viet-1516-1631
       - name: Synthetic book world builds; seeded bad specs are rejected by the kernel; reading layer tests
         run: |
-          PYTHONPATH=python python3 -m hrlwm world gen --world examples/book-world --check
-          PYTHONPATH=python python3 -m quality.evals.run --require-env quality.tests.test_world quality.tests.test_audit_gen quality.tests.test_jev quality.tests.test_rederive quality.tests.test_ids
+          PYTHONPATH=packages/python python3 -m hrlwm world gen --world packages/examples/book-world --check
+          PYTHONPATH=packages/python python3 -m benchmarks.evals.run --require-env benchmarks.tests.test_world benchmarks.tests.test_audit_gen benchmarks.tests.test_jev benchmarks.tests.test_rederive benchmarks.tests.test_ids
       - name: Pack check (fails on any error)
-        run: cd formal/packs/dai-viet-1516-1631 && lake exe check
+        run: cd packages/formal/packs/dai-viet-1516-1631 && lake exe check
       - name: Pack world (the bench world with no book) builds and checks clean
-        run: cd quality/evals/historical/pack-world && lake build && lake exe check
+        run: cd benchmarks/evals/historical/pack-world && lake build && lake exe check

@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli", "crates/bindings", "crates/rederive"]
-default-members = ["crates/domain", "crates/forecast", "crates/journal", "crates/core", "crates/cli", "crates/rederive"]
+members = ["packages/domain", "packages/forecast", "packages/journal", "packages/core", "packages/cli", "packages/bindings", "packages/rederive"]
+default-members = ["packages/domain", "packages/forecast", "packages/journal", "packages/core", "packages/cli", "packages/rederive"]
 resolver = "2"
 
 [workspace.package]
@@ -10,9 +10,9 @@ license = "MIT"
 repository = "https://github.com/Snapfzz/hrlwm"
 
 [workspace.dependencies]
-hrlwm-journal = { path = "crates/journal" }
-hrlwm-forecast = { path = "crates/forecast" }
-hrlwm-domain = { path = "crates/domain" }
-hrlwm = { path = "crates/core" }
+hrlwm-journal = { path = "packages/journal" }
+hrlwm-forecast = { path = "packages/forecast" }
+hrlwm-domain = { path = "packages/domain" }
+hrlwm = { path = "packages/core" }
 serde_json = "1"
 rusqlite = { version = "0.37", features = ["bundled"] }

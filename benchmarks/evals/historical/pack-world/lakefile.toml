@@ -1,0 +1,24 @@
+name = "pack-world"
+defaultTargets = ["PackWorld", "check", "export"]
+
+# The smallest world: hrlwm core and the Dai Viet pack, no book. `check` is the pack's own check program.
+# Paths are relative to this directory (benchmarks/evals/historical/pack-world); the bench runner rewrites them
+# to its temporary worktree.
+[[require]]
+name = "hrlwm"
+path = "../../../../packages/formal/core"
+
+[[require]]
+name = "dai-viet"
+path = "../../../../packages/formal/packs/dai-viet-1516-1631"
+
+[[lean_lib]]
+name = "PackWorld"
+
+[[lean_exe]]
+name = "check"
+root = "Check"
+
+[[lean_exe]]
+name = "export"
+root = "Export"

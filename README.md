@@ -1,6 +1,6 @@
 # HRLWM
 
-**Historical Realism & Literary World Model** · [MIT](LICENSE) · [Changelog](CHANGELOG.md)
+**Historical Realism & Literary World Model** · [MIT](LICENSE) · [Changelog](governances/CHANGELOG.md)
 
 > **Status: experimental.** APIs, data formats, rules and pack contents may change without notice. The evaluation gates are not met yet. Do not use the model or its data as a verified historical reference.
 
@@ -17,11 +17,11 @@ This is a method and a toolchain, not a claim of accuracy. The evaluation gates 
 
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
-[Architecture](docs/architecture.md) · [Formal layer](formal/README.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
+[Architecture](governances/docs/architecture.md) · [Formal layer](packages/formal/README.md) · [Evaluation](benchmarks/evals/README.md) · [Benchmarks](benchmarks/performance/README.md) · [Contributing](governances/CONTRIBUTING.md)
 
 ## Physical plausibility for novels · planned
 
-A book can ask whether a river could have overtopped its banks in a particular scene. HRLWM checks which places, dates and evidence apply. The proposed book adapter passes measured or explicitly assumed conditions to [PhysZ](https://github.com/Snapfzz/physz) for a separate physical assessment. A plausible mechanism cannot establish that a flood occurred. HRLWM remains usable without PhysZ. See the [integration plan](plans/README.md#physical-plausibility-for-novels).
+A book can ask whether a river could have overtopped its banks in a particular scene. HRLWM checks which places, dates and evidence apply. The proposed book adapter passes measured or explicitly assumed conditions to [PhysZ](https://github.com/Snapfzz/physz) for a separate physical assessment. A plausible mechanism cannot establish that a flood occurred. HRLWM remains usable without PhysZ. See the [integration plan](governances/plans/README.md#physical-plausibility-for-novels).
 
 ## Installation
 
@@ -49,22 +49,22 @@ The first world model is a model of Vietnamese history: **Đại Việt, 1516–
 
 The model has three parts:
 
-- A Lean 4 formal layer: the domain-neutral core in `formal/core` and the pack in `formal/packs/dai-viet-1516-1631`. It holds real people, sourced chronicle claims with their variants, calendars and era names, leap months, geography and units.
+- A Lean 4 formal layer: the domain-neutral core in `packages/formal/core` and the pack in `packages/formal/packs/dai-viet-1516-1631`. It holds real people, sourced chronicle claims with their variants, calendars and era names, leap months, geography and units.
 - The pack's data: verbatim sources and a raw layer of about 73,000 deduplicated records, each tied to its source line by sha1.
 - Executable checks over both.
 
-The checks test the data against rules; they are not proofs of world properties. The mechanical ledger counts about 325,000 parameters. That count is not audited, and the pack does not reach the one-million-value floor of [plans/historical.md](plans/historical.md).
+The checks test the data against rules; they are not proofs of world properties. The mechanical ledger counts about 325,000 parameters. That count is not audited, and the pack does not reach the one-million-value floor of [governances/plans/historical.md](governances/plans/historical.md).
 
-See [formal](formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) (scope, provenance and the rights status of each source) and [book integration](docs/book-integration.md).
+See [formal](packages/formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) (scope, provenance and the rights status of each source) and [book integration](governances/docs/book-integration.md).
 
 ```sh
-python3 -I tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
-bash tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, generated-Lean sync, Rust re-derivation, build, audit and check
+python3 -I packages/tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
+bash packages/tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, generated-Lean sync, Rust re-derivation, build, audit and check
 ```
 
-The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](docs/world-model.md), [reading layer](docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).
+The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](governances/docs/world-model.md), [reading layer](governances/docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).
 
-Every row that makes a claim carries one [label block](docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](docs/pipeline.md), which also covers the generated Lean (cited lines, citations), `hrlwm audit` (axioms of every `proved` theorem), triage with carry-over, blind review and the empty gold set, the Rust re-derivation (`hrlwm rederive`) and exports (`hrlwm export`; TSV and SQLite, no parquet).
+Every row that makes a claim carries one [label block](governances/docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](governances/docs/pipeline.md), which also covers the generated Lean (cited lines, citations), `hrlwm audit` (axioms of every `proved` theorem), triage with carry-over, blind review and the empty gold set, the Rust re-derivation (`hrlwm rederive`) and exports (`hrlwm export`; TSV and SQLite, no parquet).
 
 The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.
 
@@ -103,7 +103,7 @@ with TemporaryDirectory() as directory:
         assert compare(base, trial) == {"store": -3, "village": 3}
 ```
 
-Keep the database file to persist beyond this example. A checkpoint identifies a prefix in that database. A copied checkpoint string alone cannot reconstruct a world. The [grain demo](examples/grain.py) shows how to compute actions from live balances using `simulate`.
+Keep the database file to persist beyond this example. A checkpoint identifies a prefix in that database. A copied checkpoint string alone cannot reconstruct a world. The [grain demo](packages/examples/grain.py) shows how to compute actions from live balances using `simulate`.
 
 ### Fit and restore a model
 
@@ -119,7 +119,7 @@ assert evaluate(restored, [(4, 16), (5, 17)]) == {
 }
 ```
 
-The model stores a cutoff tick and two floating-point values in SafeTensors. The example demonstrates the interface on a short trend. Its score provides no evidence of historical accuracy. [Window selection](examples/optimize.py) performs one-off optimization in Python and calls Rust for every fit and prediction.
+The model stores a cutoff tick and two floating-point values in SafeTensors. The example demonstrates the interface on a short trend. Its score provides no evidence of historical accuracy. [Window selection](packages/examples/optimize.py) performs one-off optimization in Python and calls Rust for every fit and prediction.
 
 ## Rust CLI
 
@@ -136,16 +136,16 @@ The last command prints 9 and 11 on separate lines. Fit writes to the supplied p
 
 | Component | Responsibility |
 |---|---|
-| [Domain](crates/domain/src/) | Evidence visibility, inventory rules and step proposals |
-| [Journal](crates/journal/src/) | SQLite transactions, event integrity, checkpoints and branches |
-| [Forecast](crates/forecast/src/) | CPU training, prediction and SafeTensors codec |
-| [Core](crates/core/src/) | Public Rust API and coordination between rules and storage |
-| [CLI](crates/cli/src/) | Fit and predict from standard input |
-| [Rederive](crates/rederive/src/) | Independent Rust re-derivation of the raw layer and the shared conformance vectors |
-| [PyO3 bindings](crates/bindings/src/) | Native Python extension and batch conversion |
-| [Python SDK](python/hrlwm/) | Input preparation, experiment orchestration, policy callbacks and evaluation |
+| [Domain](packages/domain/src/) | Evidence visibility, inventory rules and step proposals |
+| [Journal](packages/journal/src/) | SQLite transactions, event integrity, checkpoints and branches |
+| [Forecast](packages/forecast/src/) | CPU training, prediction and SafeTensors codec |
+| [Core](packages/core/src/) | Public Rust API and coordination between rules and storage |
+| [CLI](packages/cli/src/) | Fit and predict from standard input |
+| [Rederive](packages/rederive/src/) | Independent Rust re-derivation of the raw layer and the shared conformance vectors |
+| [PyO3 bindings](packages/bindings/src/) | Native Python extension and batch conversion |
+| [Python SDK](packages/python/hrlwm/) | Input preparation, experiment orchestration, policy callbacks and evaluation |
 
-The [event journal](docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](docs/research/related-work.md) compare the semantics with other simulation frameworks.
+The [event journal](governances/docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](governances/docs/research/related-work.md) compare the semantics with other simulation frameworks.
 
 ## Verification
 
@@ -157,7 +157,7 @@ make check
 make demo
 ```
 
-`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](quality/benchmarks/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
+`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](benchmarks/performance/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
 
 ## License
 

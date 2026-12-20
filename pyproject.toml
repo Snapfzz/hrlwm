@@ -12,6 +12,6 @@ license = "MIT"
 hrlwm = "hrlwm.cli:main"
 
 [tool.maturin]
-manifest-path = "crates/bindings/Cargo.toml"
+manifest-path = "packages/bindings/Cargo.toml"
 module-name = "hrlwm._native"
-python-source = "python"
+python-source = "packages/python"

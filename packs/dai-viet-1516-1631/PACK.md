@@ -6,16 +6,16 @@
 | Pack version | `0.1.1` |
 | Versioning | Independent of the engine and of the Lean core. Bump the pack version when data or rules change. |
 | Scope | Đại Việt (Lê, Mạc and the Trịnh–Nguyễn period), 1516–1631 inclusive, with the neighbouring Ming, Champa, Joseon, Ryukyu and European sources that mention it. Real history only. |
-| Lean | `formal/packs/dai-viet-1516-1631` (package `dai-viet`, library `DaiViet`, depends on `formal/core`) |
-| Data | this directory, not committed. Release asset `dai-viet-1516-1631-<version>.tar.xz` on the GitHub release `pack-dai-viet-1516-1631-v<version>`; name, URL and sha256 in `pack.lock.json`. Get it with `python3 -I tools/historical/pack.py fetch`. |
-| Check | `python3 -I tools/historical/pack.py fetch && cd formal/packs/dai-viet-1516-1631 && lake build && lake exe check` (exit 0, last line `TỔNG: 0 lỗi (...)`) |
+| Lean | `packages/formal/packs/dai-viet-1516-1631` (package `dai-viet`, library `DaiViet`, depends on `packages/formal/core`) |
+| Data | this directory, not committed. Release asset `dai-viet-1516-1631-<version>.tar.xz` on the GitHub release `pack-dai-viet-1516-1631-v<version>`; name, URL and sha256 in `pack.lock.json`. Get it with `python3 -I packages/tools/historical/pack.py fetch`. |
+| Check | `python3 -I packages/tools/historical/pack.py fetch && cd packages/formal/packs/dai-viet-1516-1631 && lake build && lake exe check` (exit 0, last line `TỔNG: 0 lỗi (...)`) |
 
 ## What the pack contains
 
 | Directory | Contents | Used by |
 |---|---|---|
 | `sources/` | Verbatim source texts (Wikisource, Kanripo, EEBO-TCP, Gutenberg and archive.org extracts, Sillok). Each group has a `MANIFEST.tsv` or `catalog.tsv`. | raw layer |
-| `records/` | `records.tsv` (one row per non-empty source line, with sha1), `name-occurrences.tsv`, `name-catalog.tsv`, `warnings.tsv`. Built by `tools/historical/build-records.py`; never edited by hand. | raw layer, `DaiViet.Report` |
+| `records/` | `records.tsv` (one row per non-empty source line, with sha1), `name-occurrences.tsv`, `name-catalog.tsv`, `warnings.tsv`. Built by `packages/tools/historical/build-records.py`; never edited by hand. | raw layer, `DaiViet.Report` |
 | `calendar/leap-months.tsv` | Leap-month table 1525–1601 with source lines. | `DaiViet.LeapMonths` |
 | `chronicles/` | `proposal-v9.tsv`, a proposed chronicle table. | research input |
 | `culture/` | Culture catalog with sources and dates, plus notes. `check-citations.py` checks citations against `sources/`. | book-side Lean (through the world) |
@@ -51,7 +51,7 @@ Some data files and directory READMEs (`culture/README.md`, `economy/README.md`,
 
 ## Counting formula
 
-`plans/historical.md` sets the rule: count only deduplicated, sourced values that a query or check consumes. Exclude padding, unknowns, generated defaults, synthetic data, derived fields, test fixtures, opaque IDs, repeated editions and training weights. The floor is 1,000,000 values with a 2,000,000 target; each expansion round must add at least 1,000 net values.
+`governances/plans/historical.md` sets the rule: count only deduplicated, sourced values that a query or check consumes. Exclude padding, unknowns, generated defaults, synthetic data, derived fields, test fixtures, opaque IDs, repeated editions and training weights. The floor is 1,000,000 values with a 2,000,000 target; each expansion round must add at least 1,000 net values.
 
 What the Lean ledger computes today (`Hrlwm.Ledger`, printed by `check`) is a mechanical count, not that audited count:
 

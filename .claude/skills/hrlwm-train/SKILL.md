@@ -7,13 +7,13 @@ description: How to train a world model with an LLM and a decision model (for ex
 
 This is the process that came out of six rounds on a novel world. It is a method, with the numbers that justify each rule. The numbers come from one small world (95 to 99 dev edits, 8 families) and say nothing about accuracy in general. Report misses as misses.
 
-Blind second labelling and the (empty) gold set: `hrlwm review`, `quality/gold/README.md`. Carrying a verdict over while the evidence is unchanged: `hrlwm triage`.
+Blind second labelling and the (empty) gold set: `hrlwm review`, `benchmarks/gold/README.md`. Carrying a verdict over while the evidence is unchanged: `hrlwm triage`.
 
-Related: `hrlwm` (layers, starting a book), `hrlwm-lean` (rules and labels), `hrlwm-eval` (held-out sets, scorecards). Label fields and reason codes: `docs/labels.md`.
+Related: `hrlwm` (layers, starting a book), `hrlwm-lean` (rules and labels), `hrlwm-eval` (held-out sets, scorecards). Label fields and reason codes: `governances/docs/labels.md`.
 
 ## 0. Write from the world model
 
-A world model is like the law: prose is flexible but must be based on the world model. Draft the scene spec first (which provisions the scene uses, at which story point), then the prose. The spec is checked by the kernel; the prose is checked by the reading layer in a narrower job than extraction: check spans against the cited provisions (`hrlwm jev`, group `consistency`) and flag facts that prose mentions without a cited provision (`hrlwm world uncited`, gap row `uncited_fact`). See `docs/world-model.md`.
+A world model is like the law: prose is flexible but must be based on the world model. Draft the scene spec first (which provisions the scene uses, at which story point), then the prose. The spec is checked by the kernel; the prose is checked by the reading layer in a narrower job than extraction: check spans against the cited provisions (`hrlwm jev`, group `consistency`) and flag facts that prose mentions without a cited provision (`hrlwm world uncited`, gap row `uncited_fact`). See `governances/docs/world-model.md`.
 
 ## 1. World first
 
@@ -47,11 +47,11 @@ A rule that Python decides and Lean only prints is a thin wrapper; say so in the
 - **Cost cap and pilot.** Set a spend cap; run a small pilot on a few scenes before a full run; count tokens in the pilot log.
 - **Key handling.** Read the key from a file or secret at run time. Never print, log, cache or commit it, and keep it out of the request record.
 
-The reading layer exists as `python/hrlwm/jev` (`docs/reading-layer.md`): `hrlwm jev plan|run|replay`, model version pinned in config, key from an environment variable or a file at run time, cache keyed by the sha256 of the body, 3 readings with a 2-of-3 vote and `k/n` stored, span contract, cost cap, pilot mode. It has been tested on a synthetic recorded fixture only; it has not been run against a real model, so no accuracy figure exists for it. Question groups are in `groups.default.json` (mode, subject, place, consistency); custody and knowledge groups are not built.
+The reading layer exists as `packages/python/hrlwm/jev` (`governances/docs/reading-layer.md`): `hrlwm jev plan|run|replay`, model version pinned in config, key from an environment variable or a file at run time, cache keyed by the sha256 of the body, 3 readings with a 2-of-3 vote and `k/n` stored, span contract, cost cap, pilot mode. It has been tested on a synthetic recorded fixture only; it has not been run against a real model, so no accuracy figure exists for it. Question groups are in `groups.default.json` (mode, subject, place, consistency); custody and knowledge groups are not built.
 
 ## 4. Labels and gaps
 
-- Every claim carries `basis` (model, linked, parsed, curated), `agree` and `span`. Every sentence that could not be bound, or whose span is missing, is a row in a gap table with a reason code from the closed table. See `docs/labels.md`.
+- Every claim carries `basis` (model, linked, parsed, curated), `agree` and `span`. Every sentence that could not be bound, or whose span is missing, is a row in a gap table with a reason code from the closed table. See `governances/docs/labels.md`.
 - Gap rows are data: count them by reason and report them next to the hits.
 
 ## 5. Anti-overfitting

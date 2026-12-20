@@ -19,6 +19,10 @@ HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world
 
 [Architecture](docs/architecture.md) · [Formal layer](formal/README.md) · [Evaluation](quality/evals/README.md) · [Benchmarks](quality/benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
+## Physical plausibility for novels · planned
+
+A book can ask whether a river could have overtopped its banks in a particular scene. HRLWM checks which places, dates and evidence apply. The proposed book adapter passes measured or explicitly assumed conditions to [PhysZ](https://github.com/Snapfzz/physz) for a separate physical assessment. A plausible mechanism cannot establish that a flood occurred. HRLWM remains usable without PhysZ. See the [integration plan](plans/README.md#physical-plausibility-for-novels).
+
 ## Installation
 
 Building from source requires Python 3.11 or later, stable Rust with Cargo and a C compiler for bundled SQLite. The following commands install the SDK in a virtual environment on Unix.

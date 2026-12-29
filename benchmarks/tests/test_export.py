@@ -51,7 +51,7 @@ class Exports(unittest.TestCase):
 
     def test_committed_schema_documents_are_current(self):
         for fname, text in T.schema_files().items():
-            self.assertEqual((ROOT / "governances/docs" / fname).read_text(encoding="utf-8"), text,
+            self.assertEqual((ROOT / "docs" / fname).read_text(encoding="utf-8"), text,
                              f"docs/{fname} is stale: run `hrlwm export schema`")
 
     def test_every_table_has_a_key_among_its_columns_and_known_types(self):

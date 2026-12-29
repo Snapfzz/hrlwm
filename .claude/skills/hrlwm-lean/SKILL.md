@@ -19,13 +19,13 @@ lake build                            # theorems and examples (native_decide: ru
 lake exe check                        # prints the report; exit 1 if any rule reports an error
 ```
 
-A book's world is its own Lake package (see `governances/docs/book-integration.md`). There, `lake build`, `lake exe check` (reports on the book and the pack together) and `lake exe export` (model as JSON, input to the bench) run in the world directory. Options: `check --ban-ghi <file>` swaps the raw layer for a copy (to test faults); `check --van <file> --hoi N` checks one chapter draft without placing it in the book.
+A book's world is its own Lake package (see `docs/book-integration.md`). There, `lake build`, `lake exe check` (reports on the book and the pack together) and `lake exe export` (model as JSON, input to the bench) run in the world directory. Options: `check --ban-ghi <file>` swaps the raw layer for a copy (to test faults); `check --van <file> --hoi N` checks one chapter draft without placing it in the book.
 
 Read the **exit code**, not the summary line. The "N errors" line counts only some groups; other failures still exit 1.
 
 Rebuild the raw layer (deterministic): `python3 -I packages/tools/historical/build-records.py`. It writes `packs/dai-viet-1516-1631/records/records.tsv` and exits 1 on a bad anchor, a year outside [-300, 1950], a non-monotone source or a broken line ledger (lines = records + blank lines + table headers). Never edit `records.tsv` by hand.
 
-The whole pipeline is `bash packages/tools/historical/build-model.sh` (fetch, records, quote ladder, manifest and reproduce, lock check, generated-Lean sync and world check, Rust re-derivation, core build, pack build, audit, check). Its stages and files are in `governances/docs/pipeline.md`:
+The whole pipeline is `bash packages/tools/historical/build-model.sh` (fetch, records, quote ladder, manifest and reproduce, lock check, generated-Lean sync and world check, Rust re-derivation, core build, pack build, audit, check). Its stages and files are in `docs/pipeline.md`:
 
 - `build-records.py` also writes every dropped or unbound item to `build/<pack>/gaps-raw.tsv` with a reason code (blank line, skipped file, record without a year, repeated sha1, ...) and `raw-summary.json`. These are build output, outside the pack lock.
 - `quote-ladder.py` checks every quote the pack keeps beside a `<file>:<line>` locator by rungs `exact`, `normalised`, `variant_folded`, `not_found`; misses are gap rows and exit 1.
@@ -70,7 +70,7 @@ A book keeps its fiction in its own package: fictional people, events, chapters,
 
 ## Labels
 
-Every row that claims something carries one label block (`governances/docs/labels.md`): `basis` (`proved`, `executed`, `mechanical`, `model`, `human`, `curated`), `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`. `basis` is derived from the evidence form, never typed. Integer evidence forms (`outsideLife`, `yearRangeInverted`) end in `decide +kernel` and are `proved`; checks that end in `native_decide` (text, sha1) are `executed`. A new rule that files findings adds an evidence form, a reason code in `reasons.tsv` and its constructor in `Basis.lean`; `benchmarks/tests/test_labels.py` fails until they agree. `fid` (content-anchored ids), blind second readings (`hrlwm review`) and carried verdicts (`hrlwm triage`) exist; `screen_flags` and a human-labelled gold set do not (the gold file is empty). Do not describe them as present.
+Every row that claims something carries one label block (`docs/labels.md`): `basis` (`proved`, `executed`, `mechanical`, `model`, `human`, `curated`), `status`, `verdict`, `reason_code`, `label_state`, `label_by`, `agree`, `reviewers`. `basis` is derived from the evidence form, never typed. Integer evidence forms (`outsideLife`, `yearRangeInverted`) end in `decide +kernel` and are `proved`; checks that end in `native_decide` (text, sha1) are `executed`. A new rule that files findings adds an evidence form, a reason code in `reasons.tsv` and its constructor in `Basis.lean`; `benchmarks/tests/test_labels.py` fails until they agree. `fid` (content-anchored ids), blind second readings (`hrlwm review`) and carried verdicts (`hrlwm triage`) exist; `screen_flags` and a human-labelled gold set do not (the gold file is empty). Do not describe them as present.
 
 ## Known limits
 
@@ -80,7 +80,7 @@ Every row that claims something carries one label block (`governances/docs/label
 
 ## The world as provisions
 
-A fact is a provision with a validity interval; references between provisions are typed and kernel-checked (`Hrlwm.World`): `present` needs a person valid at that point, `holds` a custody valid then, `uses` an object valid then, `at` a place, `knows` a fact with `known_from` not after the point. Before changing a person, date, object or secret, change the provisions table, run `hrlwm world check`, then `hrlwm world gen` and `lake build`. See `governances/docs/world-model.md`.
+A fact is a provision with a validity interval; references between provisions are typed and kernel-checked (`Hrlwm.World`): `present` needs a person valid at that point, `holds` a custody valid then, `uses` an object valid then, `at` a place, `knows` a fact with `known_from` not after the point. Before changing a person, date, object or secret, change the provisions table, run `hrlwm world check`, then `hrlwm world gen` and `lake build`. See `docs/world-model.md`.
 
 ## Working rules
 

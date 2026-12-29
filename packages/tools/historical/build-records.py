@@ -13,7 +13,7 @@ Chỉ dùng thư viện chuẩn Python. Chạy: python3 -I packages/tools/histor
 Thoát mã 1 nếu một mốc kiểm tra sai, năm ngoài khoảng, hoặc năm không đơn điệu.
 
 English note. Besides the three files above, every line the builder drops or cannot bind is written as a row with a
-reason code (governances/docs/labels.md, packages/python/hrlwm/schema/reasons.tsv) to <build-dir>/gaps-raw.tsv, and the counts by reason and
+reason code (docs/labels.md, packages/python/hrlwm/schema/reasons.tsv) to <build-dir>/gaps-raw.tsv, and the counts by reason and
 the ledger identity (lines = records + blank lines + table headers) to <build-dir>/raw-summary.json. The default build
 dir is build/<pack>/ at the repository root; these files are build output, not pack data, so the pack lock is
 unaffected. Options: --out DIR writes records/, name-occurrences and warnings to DIR instead of the pack's records/

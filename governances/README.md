@@ -1,5 +1,5 @@
 # HRLWM governance
 
-See [contributing](CONTRIBUTING.md), [architecture](docs/architecture.md), [plans](plans/README.md) and [estimates](ESTIMATES.md).
+How HRLWM is run: [contributing](CONTRIBUTING.md), [architecture](docs/architecture.md), [plans](plans/README.md), [estimates](ESTIMATES.md) and [changelog](CHANGELOG.md).
 
-When upgrading a source checkout, replace crates/ with packages/ and use packages/python on PYTHONPATH. Update Lake dependencies to packages/formal/core and packages/formal/packs before refreshing manifests. Examples and tools also moved under packages. Historical pack data remains in packs. Rebuild generated artifacts after updating file references.
+Usage lives in the root [docs](../docs/book-integration.md): guides, commands and file formats for people who use HRLWM. Decisions, architecture, plans and research stay here. Split a page that would serve both. PhysZ uses the same layout.

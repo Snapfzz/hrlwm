@@ -69,7 +69,8 @@ fn norm_vectors() {
 #[test]
 fn span_vectors() {
     let fold = load_fold(
-        &fs::read_to_string(dir().join("../../packages/python/hrlwm/bind/variant-fold.tsv")).unwrap(),
+        &fs::read_to_string(dir().join("../../packages/python/hrlwm/bind/variant-fold.tsv"))
+            .unwrap(),
     )
     .unwrap();
     let v = rows("span.tsv");

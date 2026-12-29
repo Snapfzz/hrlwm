@@ -1,6 +1,6 @@
 """Move the per-case label fields of the benchmark files to the label block.
 
-Before: top-level `label_by` and `trang_thai_nhan` on each case. After: a `label` object (governances/docs/labels.md) at the place
+Before: top-level `label_by` and `trang_thai_nhan` on each case. After: a `label` object (docs/labels.md) at the place
 `label_by` was. The mapping is one to one, so `unmigrate_case` restores the old form exactly.
 
     label_by                       basis        reviewer role

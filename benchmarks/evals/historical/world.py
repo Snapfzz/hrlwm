@@ -90,7 +90,7 @@ def hrlwm_repo(world):
     if config(world).get("book") is None and not os.path.exists(link):
         return os.path.realpath(git_top(world))  # a world without a book lives in the hrlwm checkout itself
     if not os.path.exists(link):
-        raise SystemExit(f"[STOP] {link} is missing: link the hrlwm checkout there (see governances/docs/book-integration.md)")
+        raise SystemExit(f"[STOP] {link} is missing: link the hrlwm checkout there (see docs/book-integration.md)")
     return os.path.realpath(link)
 
 

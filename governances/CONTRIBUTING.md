@@ -16,6 +16,8 @@ python -m benchmarks.performance.capacity
 
 Make builds a release extension into the SDK directory and sets PYTHONPATH for its commands. Run `make native` after Rust edits and export `PYTHONPATH=packages/python` when invoking the checkout directly. Unset it when testing a wheel outside the repository.
 
+`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](../benchmarks/performance/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
+
 ## Repository map
 
 | Location | Contents |
@@ -42,7 +44,8 @@ Make builds a release extension into the SDK directory and sets PYTHONPATH for i
 | benchmarks/performance | Workloads, capacity estimates and reference results |
 | benchmarks/evals | Acceptance protocol and executable gate |
 | packages/examples | Runnable synthetic experiments |
-| governances/docs | Implemented behavior and persisted formats |
+| docs | Usage: guides, commands, implemented behavior and persisted formats |
+| governances/docs | Architecture |
 | governances/docs/research | Literature comparisons and sizing analysis |
 | [plans](plans/) | Pending work, design proposals and roadmap |
 
@@ -56,9 +59,9 @@ cd ../packs/dai-viet-1516-1631 && lake build && lake exe check
 cd ../../../.. && PYTHONPATH=packages/python python3 -m hrlwm audit all && PYTHONPATH=packages/python python3 -m hrlwm gen check
 ```
 
-A pack change must keep `check` at exit 0. Add a counterexample to `packages/formal/packs/dai-viet-1516-1631/counterexamples` with each new rule that reads a file. Bump the pack version in `PACK.md` when data or rules change, and record provenance and usage rights for each new source; mark rights **unverified** rather than guessing. Do not put fictional people or story events into a pack. Rebuild `packs/*/records/records.tsv` with `packages/tools/historical/build-records.py`, never by hand. A new drop or skip in a stage needs a reason code in `packages/python/hrlwm/schema/reasons.tsv` (and the Lean constructor in `packages/formal/core/Hrlwm/Basis.lean`); see [labels](docs/labels.md) and [pipeline](docs/pipeline.md). Generated Lean (`DaiViet/Gen*`, an example world's `Gen/`) is never edited by hand: run `hrlwm gen lean` (or `hrlwm world gen --world DIR`) and commit the result; a test fails when it is stale. New Lean code must pass `hrlwm audit all` (no `sorry`, `axiom`, `implemented_by`, `extern`; no `native_decide` in generated files; `@[proved]` theorems with no extra axiom). Code that exists in two languages gets a vector in `benchmarks/conformance/`. Tag releases as before: the pack version does not move the engine tag.
+A pack change must keep `check` at exit 0. Add a counterexample to `packages/formal/packs/dai-viet-1516-1631/counterexamples` with each new rule that reads a file. Bump the pack version in `PACK.md` when data or rules change, and record provenance and usage rights for each new source; mark rights **unverified** rather than guessing. Do not put fictional people or story events into a pack. Rebuild `packs/*/records/records.tsv` with `packages/tools/historical/build-records.py`, never by hand. A new drop or skip in a stage needs a reason code in `packages/python/hrlwm/schema/reasons.tsv` (and the Lean constructor in `packages/formal/core/Hrlwm/Basis.lean`); see [labels](../docs/labels.md) and [pipeline](../docs/pipeline.md). Generated Lean (`DaiViet/Gen*`, an example world's `Gen/`) is never edited by hand: run `hrlwm gen lean` (or `hrlwm world gen --world DIR`) and commit the result; a test fails when it is stale. New Lean code must pass `hrlwm audit all` (no `sorry`, `axiom`, `implemented_by`, `extern`; no `native_decide` in generated files; `@[proved]` theorems with no extra axiom). Code that exists in two languages gets a vector in `benchmarks/conformance/`. Tag releases as before: the pack version does not move the engine tag.
 
-The skills in `.claude/skills` document the workflow for agents: `hrlwm` (layers and principles), `hrlwm-lean` (Lean model and checks), `hrlwm-eval` (independent evaluation, bench and mutation runs), `hrlwm-train` (training with a reading layer). A book is written from the [world model](docs/world-model.md): scene spec first, then prose. Fiction layers outside this repository follow the [book integration](docs/book-integration.md) guide.
+The skills in `.claude/skills` document the workflow for agents: `hrlwm` (layers and principles), `hrlwm-lean` (Lean model and checks), `hrlwm-eval` (independent evaluation, bench and mutation runs), `hrlwm-train` (training with a reading layer). A book is written from the [world model](../docs/world-model.md): scene spec first, then prose. Fiction layers outside this repository follow the [book integration](../docs/book-integration.md) guide.
 
 ## Changes and review
 

@@ -1,7 +1,7 @@
 /-!
 # HRLWM · Labels: basis, status, verdict, label state, reason codes
 
-The closed vocabularies of the label block (`governances/docs/labels.md`). The Python validator reads the same lists from
+The closed vocabularies of the label block (`docs/labels.md`). The Python validator reads the same lists from
 `packages/python/hrlwm/schema/labels.json` and `reasons.tsv`; a test in `benchmarks/tests` fails when the constructors below and
 those files differ. `Basis` says how a claim is known; it is derived from the evidence form (see `Hrlwm.Evidence`),
 never typed by hand.

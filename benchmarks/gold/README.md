@@ -1,7 +1,7 @@
 # Gold set
 
 `gold.jsonl` is the human-verified gold set: items whose label was decided by an arbiter and confirmed by a named human
-reviewer (`label_state = gold`, see `governances/docs/labels.md` and `packages/python/hrlwm/review.py`). **It is empty.** No human has labelled
+reviewer (`label_state = gold`, see `docs/labels.md` and `packages/python/hrlwm/review.py`). **It is empty.** No human has labelled
 anything yet, and nothing here is invented to fill it. Precision and recall against gold (`hrlwm review score`) report
 `null` until it has rows.
 

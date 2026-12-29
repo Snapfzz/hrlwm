@@ -26,7 +26,7 @@ A reference points from a scene (or a claim) to a provision. It has a relation, 
 | `uses` | an object | the object is valid at `t` |
 | `knows` | a fact | `known_from` is not after `t` (nobody knows it before it can be known) |
 
-Build failures, each with a reason code in [`reasons.tsv`](../../packages/python/hrlwm/schema/reasons.tsv) (stage `world`, family `reference`): `ref_dangling` (no such path), `ref_wrong_kind`, `ref_not_yet_valid`, `ref_no_longer_valid`, `ref_not_yet_known`.
+Build failures, each with a reason code in [`reasons.tsv`](../packages/python/hrlwm/schema/reasons.tsv) (stage `world`, family `reference`): `ref_dangling` (no such path), `ref_wrong_kind`, `ref_not_yet_valid`, `ref_no_longer_valid`, `ref_not_yet_known`.
 
 ## Where the kernel comes in
 

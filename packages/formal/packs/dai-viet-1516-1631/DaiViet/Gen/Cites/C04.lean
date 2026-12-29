@@ -2,7 +2,7 @@
 -- pack: dai-viet-1516-1631 0.1.1, content_sha256 042871c743432b3071feca276efc70a707f9eea62b97878eab2855b9cfd96631
 -- generator: 4aa5ffc3f7fbd1991a0bacf3b200568bce90bffa80c485833af11e195c46bb85
 -- input DaiViet/Chronicles.lean: c1d35da13a95d924eb8ae5bd80868a043e0a795ddfe0dc6e83f2424a5e8cad8b
--- input DaiViet/Person.lean: fd9a40eaeda01370ca7e7e126bd8508ebe6c73e52172c2d8ea5be21026d2a7b0
+-- input DaiViet/Person.lean: 2f804f02843dc2d234abfe496b492068338a1b2a11db91328d4bd0878f16dfbd
 -- input fids-claims.tsv: 144f75cc3993331dbad83356733ec951de040224e4368c7aa9cf924c91e01309
 -- input quote-ladder.tsv: 525aa6709a638997493ca26c4d569bc43666e9d7c1a86a3430dde01c7d1b1689
 -- input raw-summary.json: 5e11e7b1dc556b389884d20324a0bec39f6453d68521c9571cc4e8bcf230b320

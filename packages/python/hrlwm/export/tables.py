@@ -20,7 +20,7 @@ TYPES = ("text", "int", "hex")
 
 # source column -> exported column for the raw layer (the Vietnamese names are the pack's; both are documented)
 RECORD_COLUMNS = [("ma", "id", "text", "location id `<source>:<file>:<line>`"),
-                  ("fid", "fid", "hex", "content-anchored id (governances/docs/labels.md), 12 hex digits"),
+                  ("fid", "fid", "hex", "content-anchored id (docs/labels.md), 12 hex digits"),
                   ("nguon", "src_id", "text", "source group"),
                   ("tep", "src_file", "text", "path under `sources/`"),
                   ("dong", "src_line", "int", "line number, from 1"),

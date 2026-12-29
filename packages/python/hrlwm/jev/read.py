@@ -5,7 +5,7 @@ in the cache (only when the client is live), votes, applies the span contract an
 
     claims   one row per kept answer: sentence id, group, question, value, span, the sentence as the quote, basis `model`,
              `agree` k/n (the confidence), label state `single`, status `candidate`
-    gaps     `read`-stage gap rows (governances/docs/labels.md): jev_low_agreement, jev_low_probability, jev_request_failed,
+    gaps     `read`-stage gap rows (docs/labels.md): jev_low_agreement, jev_low_probability, jev_request_failed,
              span_not_in_sentence, provision_contradicted
     stats    counts of sentences, requests, groups asked and reasons
 

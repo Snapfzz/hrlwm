@@ -12,7 +12,7 @@ A future differentiable backend must keep forward, backward, gradient clipping a
 
 ## Physical plausibility for novels
 
-Planned optional integration owned by the [book application](../docs/book-integration.md). Keep HRLWM, historical packs and the formal checker independent of PhysZ. Start after direct assessments pass the [PhysZ scene contract](https://github.com/Snapfzz/physz/blob/4d4de38dd0a5088f9b54ca9e960d27d6bf9dcfce/governances/docs/WORLD-MODELS.md).
+Planned optional integration owned by the [book application](../../docs/book-integration.md). Keep HRLWM, historical packs and the formal checker independent of PhysZ. Start after direct assessments pass the [PhysZ scene contract](https://github.com/Snapfzz/physz/blob/4d4de38dd0a5088f9b54ca9e960d27d6bf9dcfce/governances/docs/WORLD-MODELS.md).
 
 1. **Select evidence.** Use a synthetic scene with a validated location and time. Resolve provision IDs and validity intervals at the selected checkpoint and branch. Keep manuscript text private. Pass a span ID and a literal claim.
 2. **Map physical inputs.** Attach a versioned annotation with units, time conversion, source IDs, uncertainty and origin (observed, inferred or assumed). Keep seasonal climate separate from local weather and river observations. Leave unknowns open.

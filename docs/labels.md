@@ -2,7 +2,7 @@
 
 Every row that says something about truth or about an error carries one label block. The block answers four questions: how is this known (`basis`), where does it stand (`status`, `verdict`), who looked (`label_state`, `label_by`, `reviewers`, `agree`), and why was it filed (`reason_code`). The vocabularies are closed: a value outside them is a validation error.
 
-The machine-readable form is [`packages/python/hrlwm/schema/labels.json`](../../packages/python/hrlwm/schema/labels.json) (enums) and [`packages/python/hrlwm/schema/reasons.tsv`](../../packages/python/hrlwm/schema/reasons.tsv) (reason codes). The Lean mirror is [`packages/formal/core/Hrlwm/Basis.lean`](../../packages/formal/core/Hrlwm/Basis.lean) and [`Evidence.lean`](../../packages/formal/core/Hrlwm/Evidence.lean). A unit test (`benchmarks/tests/test_labels.py`) fails when the Lean constructors and the Python files differ, so there is one vocabulary, not three.
+The machine-readable form is [`packages/python/hrlwm/schema/labels.json`](../packages/python/hrlwm/schema/labels.json) (enums) and [`packages/python/hrlwm/schema/reasons.tsv`](../packages/python/hrlwm/schema/reasons.tsv) (reason codes). The Lean mirror is [`packages/formal/core/Hrlwm/Basis.lean`](../packages/formal/core/Hrlwm/Basis.lean) and [`Evidence.lean`](../packages/formal/core/Hrlwm/Evidence.lean). A unit test (`benchmarks/tests/test_labels.py`) fails when the Lean constructors and the Python files differ, so there is one vocabulary, not three.
 
 ## Where the block lives
 
@@ -100,6 +100,6 @@ Migration from the line-based ids:
 
 ## Quote ladder
 
-`quote_match` records which rung of the ladder found a quote in the line it is cited from. Rungs are tried in order: `exact` (verbatim substring), `normalised` (equal after Unicode NFC and dropping spaces, punctuation, symbols and control characters), `variant_folded` (equal after also folding the character variants in [`variant-fold.tsv`](../../packages/python/hrlwm/bind/variant-fold.tsv), for example 爲 and 為), `not_found`. A row with no quote is `none_given`, which is not a miss. A `not_found` quote becomes a `quote_not_found` gap row; a locator that names no existing line becomes `locator_missing`.
+`quote_match` records which rung of the ladder found a quote in the line it is cited from. Rungs are tried in order: `exact` (verbatim substring), `normalised` (equal after Unicode NFC and dropping spaces, punctuation, symbols and control characters), `variant_folded` (equal after also folding the character variants in [`variant-fold.tsv`](../packages/python/hrlwm/bind/variant-fold.tsv), for example 爲 and 為), `not_found`. A row with no quote is `none_given`, which is not a miss. A `not_found` quote becomes a `quote_not_found` gap row; a locator that names no existing line becomes `locator_missing`.
 
 The ladder checks that words occur in a line, not that they support a claim, and it never looks at a translation or gloss. Run it with `python3 -I packages/tools/historical/quote-ladder.py`; see [pipeline](pipeline.md).

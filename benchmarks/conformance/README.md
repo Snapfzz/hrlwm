@@ -17,4 +17,4 @@ Code points and hex are used instead of literal text so that no editor or tool c
 
 Known divergence: `Hrlwm.nfc` composes marks pairwise from left to right and does not reorder marks into canonical order, so a letter followed by an acute and then a dot below is not composed the way the standard says. The sha1 of source lines is over raw bytes and is unaffected.
 
-The Rust implementation lives in `packages/rederive`, together with the independent re-derivation of the raw layer (`hrlwm rederive`, governances/docs/pipeline.md). Rust runs `nfc.tsv` against the standard NFC, so its `differs` rows (which document Lean's pairwise composition) are checked there as ordinary equality with the expected form. The other Rust crates duplicate nothing listed here.
+The Rust implementation lives in `packages/rederive`, together with the independent re-derivation of the raw layer (`hrlwm rederive`, docs/pipeline.md). Rust runs `nfc.tsv` against the standard NFC, so its `differs` rows (which document Lean's pairwise composition) are checked there as ordinary equality with the expected form. The other Rust crates duplicate nothing listed here.

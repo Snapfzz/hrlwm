@@ -44,7 +44,7 @@ def Rel.kind : Rel → Kind
   | .knows => .fact
 
 /-- A provision. `validFrom`..`validTo` is the span in which it holds (inclusive; `none` = still holds). `known` is the
-point from which it can be known. The label block is the part of `governances/docs/labels.md` the kernel needs. -/
+point from which it can be known. The label block is the part of `docs/labels.md` the kernel needs. -/
 structure Provision where
   path : String
   fid : String

@@ -5,7 +5,7 @@ import Hrlwm.Life
 
 Kiểu `Person` liệt kê người thật có mặt trong dữ liệu của gói; `persons` ghi năm sinh, năm mất của từng
 người, lấy từ sử liệu trong `packs/dai-viet-1516-1631/sources/`. Không có người hư cấu ở đây: sách
-mở rộng gói bằng kiểu người của riêng nó, bọc `Person` (xem `governances/docs/book-integration.md`).
+mở rộng gói bằng kiểu người của riêng nó, bọc `Person` (xem `docs/book-integration.md`).
 
 Năm là năm dương lịch của năm âm lịch tương ứng (năm Đinh Hợi = 1527). Tuổi tính theo kiểu tây.
 `none` nghĩa là sử không chép năm ấy. Người thật thiếu năm sinh phải khai `hienTu`, thiếu năm mất phải

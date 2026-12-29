@@ -14,7 +14,7 @@ the raw layer: one row per non-blank source line. Key: id.
 | Column | Type | Pack column | Meaning |
 |---|---|---|---|
 | `id` | text | `ma` | location id `<source>:<file>:<line>` |
-| `fid` | hex |  | content-anchored id (governances/docs/labels.md), 12 hex digits |
+| `fid` | hex |  | content-anchored id (docs/labels.md), 12 hex digits |
 | `src_id` | text | `nguon` | source group |
 | `src_file` | text | `tep` | path under `sources/` |
 | `src_line` | int | `dong` | line number, from 1 |

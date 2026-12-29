@@ -21,7 +21,7 @@ Groups
                                        replay (offline from the cache); writes claims.tsv, gaps-read.tsv, summary.json
     world    uncited --world DIR CHAPTER   sentences that mention a provision the scene spec does not cite (no model)
     export   [--pack ID] [--out DIR]   TSV and SQLite exports and the schema document (build/<pack>/export/ by default)
-    export   schema [--out DIR]        write governances/docs/export-schema.json and .md from the table definitions
+    export   schema [--out DIR]        write docs/export-schema.json and .md from the table definitions
     triage   candidates --gaps FILE... --out F      candidates (fid, pattern key, anchor) from gap tables
              carry --candidates F --verdicts V --out T [--seed N]   carry earlier verdicts over where the evidence is unchanged
              record --candidates F --verdicts V --key K --verdict X --by WHO [--pattern]   append a verdict
@@ -318,7 +318,7 @@ def _export(args):
 
 def _export_schema(args):
     from .export import tables
-    out = Path(args.out) if args.out else _repo_root() / "governances/docs"
+    out = Path(args.out) if args.out else _repo_root() / "docs"
     for fname, text in tables.schema_files().items():
         (out / fname).write_text(text, encoding="utf-8", newline="\n")
     print(f"export schema: wrote {', '.join(tables.schema_files())} to {out}")

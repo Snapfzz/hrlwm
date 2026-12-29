@@ -208,7 +208,7 @@
      "type": "text"
     },
     {
-     "about": "content-anchored id (governances/docs/labels.md), 12 hex digits",
+     "about": "content-anchored id (docs/labels.md), 12 hex digits",
      "name": "fid",
      "source_column": null,
      "type": "hex"

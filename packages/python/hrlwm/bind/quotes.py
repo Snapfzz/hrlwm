@@ -1,6 +1,6 @@
 """The quote ladder: does a quote occur in the line it is cited from, and by which rung?
 
-Rungs, tried in order; the first that matches names the bucket (`quote_match` in governances/docs/labels.md):
+Rungs, tried in order; the first that matches names the bucket (`quote_match` in docs/labels.md):
 
     exact           the quote is a verbatim substring of the line
     normalised      equal after Unicode NFC and dropping spaces, punctuation, symbols and control characters

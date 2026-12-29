@@ -12,7 +12,7 @@ A provisions table is a TSV with the columns
     source       where it comes from: a source locator `<path under sources/>:<line>`, `canon:<ref>`, or
                  `chapter:<file>#<scene>`
     quote        the exact words it rests on (may be empty for a curated table row)
-    basis, status, label_state, label_by    the label block (governances/docs/labels.md)
+    basis, status, label_state, label_by    the label block (docs/labels.md)
 
 The table is sorted by path; a provision's position in that order is the `pid` the Lean references carry. The content id
 (`fid`, kind `provision`) is computed from the namespace, the normalised quote and value, and `type/attribute`; the path

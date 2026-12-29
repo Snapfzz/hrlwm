@@ -1,6 +1,6 @@
 # Pack pipeline: stages, files and commands
 
-The pack tools run as stages. Each stage reads files, writes files and prints counts by reason. Pack data is not committed (see [packages/formal/README.md](../../packages/formal/README.md)); stage output goes to `build/<pack>/`, which is git-ignored, and is not part of the pack lock.
+The pack tools run as stages. Each stage reads files, writes files and prints counts by reason. Pack data is not committed (see [packages/formal/README.md](../packages/formal/README.md)); stage output goes to `build/<pack>/`, which is git-ignored, and is not part of the pack lock.
 
 | Stage | Command | Reads | Writes (in `build/<pack>/` unless noted) |
 |---|---|---|---|
@@ -17,7 +17,7 @@ The pack tools run as stages. Each stage reads files, writes files and prints co
 
 ## Gaps as rows
 
-Everything a stage drops or cannot bind is a row in `gaps-<stage>.tsv`, with a reason code from [`reasons.tsv`](../../packages/python/hrlwm/schema/reasons.tsv) ([label schema](labels.md)). Columns: `gap_id`, `stage`, `subject_id`, `source_ref`, `text_sha256`, `reason_code`, `detail`. Files are sorted and carry no timestamps; the same input gives the same bytes.
+Everything a stage drops or cannot bind is a row in `gaps-<stage>.tsv`, with a reason code from [`reasons.tsv`](../packages/python/hrlwm/schema/reasons.tsv) ([label schema](labels.md)). Columns: `gap_id`, `stage`, `subject_id`, `source_ref`, `text_sha256`, `reason_code`, `detail`. Files are sorted and carry no timestamps; the same input gives the same bytes.
 
 `hrlwm gaps summary build/<pack>/gaps-*.tsv` validates the tables and prints the count of each reason.
 
@@ -87,7 +87,7 @@ The Lean kernel checks what the pipeline cites: for every cited source line, tha
 
 ## Export
 
-`hrlwm export` writes `records`, `gaps`, `quotes` and `provisions` as deterministic TSV and as one SQLite file (stdlib `sqlite3`, byte-identical across runs) under `build/<pack>/export/`, and `governances/docs/export-schema.{json,md}` from the table definitions ([export schema](export-schema.md)); a test fails when the committed schema is stale. Parquet is **not built**: it needs `pyarrow`, and the SDK has no dependencies. TSV is the stable format; add parquet only if a consumer needs it and a dependency is accepted.
+`hrlwm export` writes `records`, `gaps`, `quotes` and `provisions` as deterministic TSV and as one SQLite file (stdlib `sqlite3`, byte-identical across runs) under `build/<pack>/export/`, and `docs/export-schema.{json,md}` from the table definitions ([export schema](export-schema.md)); a test fails when the committed schema is stale. Parquet is **not built**: it needs `pyarrow`, and the SDK has no dependencies. TSV is the stable format; add parquet only if a consumer needs it and a dependency is accepted.
 
 ## Reading layer
 
@@ -95,4 +95,4 @@ The Lean kernel checks what the pipeline cites: for every cited source line, tha
 
 ## Conformance vectors
 
-Code that exists in two languages is tested with shared vectors in [`benchmarks/conformance/`](../../benchmarks/conformance/README.md): sha1, sha256, Unicode NFC, text normalisation, quote-ladder spans and content-anchored ids, in Python and Rust (`cargo test -p hrlwm-rederive`); Lean runs sha1 and NFC only (`lake exe conformance` in `packages/formal/core`). The table in the README says which language runs which file. `benchmarks/tests/test_conformance.py` is the Python side.
+Code that exists in two languages is tested with shared vectors in [`benchmarks/conformance/`](../benchmarks/conformance/README.md): sha1, sha256, Unicode NFC, text normalisation, quote-ladder spans and content-anchored ids, in Python and Rust (`cargo test -p hrlwm-rederive`); Lean runs sha1 and NFC only (`lake exe conformance` in `packages/formal/core`). The table in the README says which language runs which file. `benchmarks/tests/test_conformance.py` is the Python side.

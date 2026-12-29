@@ -19,7 +19,9 @@ This is a method and a toolchain, not a claim of accuracy. The evaluation gates 
 
 HRLWM is a Rust engine with a Python SDK for recording evidence, replaying world state and comparing simulations. A checkpoint fixes the information available to an experiment. Branches let you try different decisions from that checkpoint while preserving the original history.
 
-[Architecture](governances/docs/architecture.md) · [Formal layer](packages/formal/README.md) · [Evaluation](benchmarks/evals/README.md) · [Benchmarks](benchmarks/performance/README.md) · [Contributing](governances/CONTRIBUTING.md)
+**Use HRLWM:** [Install](#installation) · [Quickstart](#quickstart) · [Write a book on it](docs/book-integration.md) · [World model](docs/world-model.md) · [Labels](docs/labels.md) · [Pack pipeline](docs/pipeline.md) · [Reading layer](docs/reading-layer.md) · [Storage formats](docs/storage.md) · [Export schema](docs/export-schema.md)
+
+**How the project is run:** [Governance](governances/README.md) · [Contributing](governances/CONTRIBUTING.md) · [Evaluation](benchmarks/evals/README.md) · [Benchmarks](benchmarks/performance/README.md)
 
 ## Physical plausibility for novels · planned
 
@@ -57,16 +59,16 @@ The model has three parts:
 
 The checks test the data against rules; they are not proofs of world properties. The mechanical ledger counts about 325,000 parameters. That count is not audited, and the pack does not reach the one-million-value floor of [governances/plans/historical.md](governances/plans/historical.md).
 
-See [formal](packages/formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) (scope, provenance and the rights status of each source) and [book integration](governances/docs/book-integration.md).
+See [formal](packages/formal/README.md), the [pack manifest](packs/dai-viet-1516-1631/PACK.md) (scope, provenance and the rights status of each source) and [book integration](docs/book-integration.md).
 
 ```sh
 python3 -I packages/tools/historical/pack.py fetch    # pack data: release asset, checked against pack.lock.json
 bash packages/tools/historical/build-model.sh         # fetch, rebuild the raw layer, quote ladder, manifest, verify, generated-Lean sync, Rust re-derivation, build, audit and check
 ```
 
-The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](governances/docs/world-model.md), [reading layer](governances/docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).
+The world is written as a code of provisions: each fact has a path id, a content id, a quote, a label and a validity interval, and references between them (a person present must be alive, an object held needs custody at that scene, knowledge needs a fact known by then) are checked by the Lean kernel. A book writes a scene spec first and prose second; the spec is checked by the kernel, the prose by the reading layer ([world model](docs/world-model.md), [reading layer](docs/reading-layer.md); the reading layer has only been run on synthetic fixtures).
 
-Every row that makes a claim carries one [label block](governances/docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](governances/docs/pipeline.md), which also covers the generated Lean (cited lines, citations), `hrlwm audit` (axioms of every `proved` theorem), triage with carry-over, blind review and the empty gold set, the Rust re-derivation (`hrlwm rederive`) and exports (`hrlwm export`; TSV and SQLite, no parquet).
+Every row that makes a claim carries one [label block](docs/labels.md) with closed vocabularies and reason codes; the pack tools write what they drop as gap rows, check quotes by a ladder, and record a manifest that `hrlwm reproduce` rebuilds and compares. See [pipeline](docs/pipeline.md), which also covers the generated Lean (cited lines, citations), `hrlwm audit` (axioms of every `proved` theorem), triage with carry-over, blind review and the empty gold set, the Rust re-derivation (`hrlwm rederive`) and exports (`hrlwm export`; TSV and SQLite, no parquet).
 
 The pack's data is not committed. It ships as a release asset (`pack-dai-viet-1516-1631-v<version>`) whose sha256 is pinned in `packs/dai-viet-1516-1631/pack.lock.json`.
 
@@ -147,19 +149,7 @@ The last command prints 9 and 11 on separate lines. Fit writes to the supplied p
 | [PyO3 bindings](packages/bindings/src/) | Native Python extension and batch conversion |
 | [Python SDK](packages/python/hrlwm/) | Input preparation, experiment orchestration, policy callbacks and evaluation |
 
-The [event journal](governances/docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](governances/docs/research/related-work.md) compare the semantics with other simulation frameworks.
-
-## Verification
-
-From the checkout with the virtual environment active, run the following commands.
-
-```sh
-python -m pip install 'maturin>=1.9,<2'
-make check
-make demo
-```
-
-`make check` builds the extension, runs Rust and Python tests, measures three independent databases and evaluates the core contract. The [reference run](benchmarks/performance/reference.json) records the environment and raw timings for 1,000 synthetic claims per database. The tests cover restart, branch isolation, delivery timing, rollback and forecast accuracy on synthetic data.
+The [event journal](docs/storage.md) stores world history in SQLite. The Drift model uses separate SafeTensors files. The [research notes](governances/docs/research/related-work.md) compare the semantics with other simulation frameworks.
 
 ## License
 

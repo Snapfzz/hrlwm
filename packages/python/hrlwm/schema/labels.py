@@ -2,7 +2,7 @@
 
 Rows are dicts. In JSON the label block may be nested under `label` (see `validate_case`); in TSV it is flat.
 `validate_row` returns a list of `Problem`; an empty list means the row follows the schema. It checks values against
-`labels.json` and `reasons.tsv` and the cross-field rules of governances/docs/labels.md.
+`labels.json` and `reasons.tsv` and the cross-field rules of docs/labels.md.
 """
 import json
 import re

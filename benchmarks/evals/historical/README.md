@@ -14,7 +14,7 @@ Runners that measure a Lean world model built on `packages/formal/core` and a hi
 
 ## World directory
 
-A world is a Lean package with `book.json` (`{"id": "...", "book": ".."}`), a `.hrlwm` symlink to this repository, and an `eval/` directory with `bench/G<n>/dev.jsonl`, `red-team/`, `mutation/plan.json` and `path-aliases.json`. See [book integration](../../../governances/docs/book-integration.md). Pass it with `--world DIR` or `HRLWM_WORLD`.
+A world is a Lean package with `book.json` (`{"id": "...", "book": ".."}`), a `.hrlwm` symlink to this repository, and an `eval/` directory with `bench/G<n>/dev.jsonl`, `red-team/`, `mutation/plan.json` and `path-aliases.json`. See [book integration](../../../docs/book-integration.md). Pass it with `--world DIR` or `HRLWM_WORLD`.
 
 ### Pack world (no book)
 

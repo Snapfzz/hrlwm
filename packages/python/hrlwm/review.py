@@ -10,7 +10,7 @@ Files (JSONL, one object per line):
     reviews/<who>.jsonl    one labeller's answers: {"id", "by", "role", "label", "reason_code"?, "packet_sha256", "ts"?}.
                            `role` is first, second, third or arbiter; `label` is a string from the task's label set.
 
-Label states (governances/docs/labels.md): `unreviewed` (no review) -> `single` (one) -> `double_blind` (a first and a second review
+Label states (docs/labels.md): `unreviewed` (no review) -> `single` (one) -> `double_blind` (a first and a second review
 agree; neither saw the other's) -> `adjudicated` (they disagreed and an arbiter decided, or an arbiter confirmed) ->
 `gold` (adjudicated and a human reviewer is among the entries, promoted by `promote`). A disagreement without an arbiter
 stays `single` and is flagged `needs_adjudication`.
@@ -112,7 +112,7 @@ def promote(merged_row):
 
 
 def label_row(merged_row):
-    """A label block (governances/docs/labels.md) for a merged item, validated by the schema; returns (row, problems)."""
+    """A label block (docs/labels.md) for a merged item, validated by the schema; returns (row, problems)."""
     row = {"kind": "case", "layer": "bench", "basis": "human" if any(r["by"].startswith("human") for r in
                                                                        merged_row["reviewers"]) else "model",
            "status": "confirmed" if merged_row["label_state"] in ("double_blind", "adjudicated", "gold") else "candidate",
